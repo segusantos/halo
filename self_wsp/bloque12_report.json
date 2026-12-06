@@ -1,0 +1,1134 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "diag_layer_profiles": {
+    "math_distractor": {
+      "5": {
+        "self_attn.o_proj": 0.6391,
+        "mlp.down_proj": 2.061,
+        "router.proj": 0.2626
+      },
+      "6": {
+        "self_attn.o_proj": 0.6097,
+        "mlp.down_proj": 5.3725,
+        "router.proj": 0.2387
+      },
+      "7": {
+        "self_attn.o_proj": 0.6867,
+        "mlp.down_proj": 1.5347,
+        "router.proj": 0.3243
+      },
+      "8": {
+        "self_attn.o_proj": 0.8041,
+        "mlp.down_proj": 0.5232,
+        "router.proj": 0.3746
+      },
+      "9": {
+        "self_attn.o_proj": 0.678,
+        "mlp.down_proj": 0.5164,
+        "router.proj": 0.3382
+      },
+      "10": {
+        "self_attn.o_proj": 0.8643,
+        "mlp.down_proj": 0.4531,
+        "router.proj": 0.3035
+      },
+      "11": {
+        "self_attn.o_proj": 0.8014,
+        "mlp.down_proj": 0.4954,
+        "router.proj": 0.3152
+      },
+      "12": {
+        "self_attn.o_proj": 0.94,
+        "mlp.down_proj": 0.3708,
+        "router.proj": 0.3167
+      },
+      "13": {
+        "self_attn.o_proj": 0.9515,
+        "mlp.down_proj": 0.3644,
+        "router.proj": 0.2674
+      },
+      "14": {
+        "self_attn.o_proj": 0.9329,
+        "mlp.down_proj": 0.4197,
+        "router.proj": 0.3085
+      },
+      "15": {
+        "self_attn.o_proj": 0.8599,
+        "mlp.down_proj": 0.3524,
+        "router.proj": 0.337
+      },
+      "16": {
+        "self_attn.o_proj": 0.7194,
+        "mlp.down_proj": 0.4217,
+        "router.proj": 0.3721
+      },
+      "17": {
+        "self_attn.o_proj": 0.7819,
+        "mlp.down_proj": 0.4984,
+        "router.proj": 0.2849
+      },
+      "18": {
+        "self_attn.o_proj": 0.5691,
+        "mlp.down_proj": 0.4353,
+        "router.proj": 0.5083
+      },
+      "19": {
+        "self_attn.o_proj": 0.5338,
+        "mlp.down_proj": 0.4826,
+        "router.proj": 0.437
+      },
+      "20": {
+        "self_attn.o_proj": 0.5481,
+        "mlp.down_proj": 0.5625,
+        "router.proj": 0.4503
+      },
+      "21": {
+        "self_attn.o_proj": 0.4869,
+        "mlp.down_proj": 0.6222,
+        "router.proj": 0.3445
+      },
+      "22": {
+        "self_attn.o_proj": 0.5506,
+        "mlp.down_proj": 0.511,
+        "router.proj": 0.2687
+      },
+      "23": {
+        "self_attn.o_proj": 0.5952,
+        "mlp.down_proj": 0.5476,
+        "router.proj": 0.3882
+      },
+      "24": {
+        "self_attn.o_proj": 0.5577,
+        "mlp.down_proj": 0.5632,
+        "router.proj": 0.432
+      },
+      "25": {
+        "self_attn.o_proj": 0.5154,
+        "mlp.down_proj": 0.4925,
+        "router.proj": 0.3667
+      },
+      "26": {
+        "self_attn.o_proj": 0.4827,
+        "mlp.down_proj": 0.534,
+        "router.proj": 0.5115
+      },
+      "27": {
+        "self_attn.o_proj": 0.5387,
+        "mlp.down_proj": 0.6004,
+        "router.proj": 0.4721
+      },
+      "28": {
+        "self_attn.o_proj": 0.7081,
+        "mlp.down_proj": 0.4039,
+        "router.proj": 0.6133
+      },
+      "29": {
+        "self_attn.o_proj": 0.6032,
+        "mlp.down_proj": 0.2526,
+        "router.proj": 0.5595
+      }
+    },
+    "anti_sycophancy": {
+      "5": {
+        "self_attn.o_proj": 0.6055,
+        "mlp.down_proj": 1.5096,
+        "router.proj": 0.2173
+      },
+      "6": {
+        "self_attn.o_proj": 0.5539,
+        "mlp.down_proj": 4.5057,
+        "router.proj": 0.2004
+      },
+      "7": {
+        "self_attn.o_proj": 0.5881,
+        "mlp.down_proj": 1.4525,
+        "router.proj": 0.2752
+      },
+      "8": {
+        "self_attn.o_proj": 0.732,
+        "mlp.down_proj": 0.4729,
+        "router.proj": 0.34
+      },
+      "9": {
+        "self_attn.o_proj": 0.6677,
+        "mlp.down_proj": 0.4532,
+        "router.proj": 0.3342
+      },
+      "10": {
+        "self_attn.o_proj": 0.8011,
+        "mlp.down_proj": 0.4174,
+        "router.proj": 0.2499
+      },
+      "11": {
+        "self_attn.o_proj": 0.751,
+        "mlp.down_proj": 0.3789,
+        "router.proj": 0.2674
+      },
+      "12": {
+        "self_attn.o_proj": 0.8428,
+        "mlp.down_proj": 0.3641,
+        "router.proj": 0.3488
+      },
+      "13": {
+        "self_attn.o_proj": 0.888,
+        "mlp.down_proj": 0.3552,
+        "router.proj": 0.2811
+      },
+      "14": {
+        "self_attn.o_proj": 0.8573,
+        "mlp.down_proj": 0.4098,
+        "router.proj": 0.2981
+      },
+      "15": {
+        "self_attn.o_proj": 0.7882,
+        "mlp.down_proj": 0.4104,
+        "router.proj": 0.3105
+      },
+      "16": {
+        "self_attn.o_proj": 0.6801,
+        "mlp.down_proj": 0.4433,
+        "router.proj": 0.3323
+      },
+      "17": {
+        "self_attn.o_proj": 0.6872,
+        "mlp.down_proj": 0.538,
+        "router.proj": 0.2991
+      },
+      "18": {
+        "self_attn.o_proj": 0.6184,
+        "mlp.down_proj": 0.4884,
+        "router.proj": 0.4078
+      },
+      "19": {
+        "self_attn.o_proj": 0.4673,
+        "mlp.down_proj": 0.4942,
+        "router.proj": 0.3839
+      },
+      "20": {
+        "self_attn.o_proj": 0.5877,
+        "mlp.down_proj": 0.5304,
+        "router.proj": 0.4128
+      },
+      "21": {
+        "self_attn.o_proj": 0.4798,
+        "mlp.down_proj": 0.5497,
+        "router.proj": 0.318
+      },
+      "22": {
+        "self_attn.o_proj": 0.5206,
+        "mlp.down_proj": 0.3819,
+        "router.proj": 0.2699
+      },
+      "23": {
+        "self_attn.o_proj": 0.5751,
+        "mlp.down_proj": 0.5398,
+        "router.proj": 0.3845
+      },
+      "24": {
+        "self_attn.o_proj": 0.5401,
+        "mlp.down_proj": 0.5517,
+        "router.proj": 0.3921
+      },
+      "25": {
+        "self_attn.o_proj": 0.4655,
+        "mlp.down_proj": 0.421,
+        "router.proj": 0.3727
+      },
+      "26": {
+        "self_attn.o_proj": 0.4656,
+        "mlp.down_proj": 0.4816,
+        "router.proj": 0.4942
+      },
+      "27": {
+        "self_attn.o_proj": 0.4945,
+        "mlp.down_proj": 0.4764,
+        "router.proj": 0.4746
+      },
+      "28": {
+        "self_attn.o_proj": 0.6489,
+        "mlp.down_proj": 0.3402,
+        "router.proj": 0.4924
+      },
+      "29": {
+        "self_attn.o_proj": 0.5908,
+        "mlp.down_proj": 0.2257,
+        "router.proj": 0.526
+      }
+    },
+    "redefined_ops": {
+      "5": {
+        "self_attn.o_proj": 0.5162,
+        "mlp.down_proj": 1.8614,
+        "router.proj": 0.2532
+      },
+      "6": {
+        "self_attn.o_proj": 0.7246,
+        "mlp.down_proj": 5.4893,
+        "router.proj": 0.2015
+      },
+      "7": {
+        "self_attn.o_proj": 0.6741,
+        "mlp.down_proj": 1.448,
+        "router.proj": 0.2959
+      },
+      "8": {
+        "self_attn.o_proj": 0.8356,
+        "mlp.down_proj": 0.523,
+        "router.proj": 0.3514
+      },
+      "9": {
+        "self_attn.o_proj": 0.6687,
+        "mlp.down_proj": 0.4678,
+        "router.proj": 0.304
+      },
+      "10": {
+        "self_attn.o_proj": 0.8581,
+        "mlp.down_proj": 0.4582,
+        "router.proj": 0.2819
+      },
+      "11": {
+        "self_attn.o_proj": 0.7853,
+        "mlp.down_proj": 0.3953,
+        "router.proj": 0.2747
+      },
+      "12": {
+        "self_attn.o_proj": 0.8509,
+        "mlp.down_proj": 0.345,
+        "router.proj": 0.3362
+      },
+      "13": {
+        "self_attn.o_proj": 0.9711,
+        "mlp.down_proj": 0.3643,
+        "router.proj": 0.2892
+      },
+      "14": {
+        "self_attn.o_proj": 0.9465,
+        "mlp.down_proj": 0.4183,
+        "router.proj": 0.3668
+      },
+      "15": {
+        "self_attn.o_proj": 0.8313,
+        "mlp.down_proj": 0.3279,
+        "router.proj": 0.3737
+      },
+      "16": {
+        "self_attn.o_proj": 0.7005,
+        "mlp.down_proj": 0.4411,
+        "router.proj": 0.418
+      },
+      "17": {
+        "self_attn.o_proj": 0.9535,
+        "mlp.down_proj": 0.5046,
+        "router.proj": 0.3278
+      },
+      "18": {
+        "self_attn.o_proj": 0.6128,
+        "mlp.down_proj": 0.4252,
+        "router.proj": 0.4871
+      },
+      "19": {
+        "self_attn.o_proj": 0.5859,
+        "mlp.down_proj": 0.4632,
+        "router.proj": 0.4511
+      },
+      "20": {
+        "self_attn.o_proj": 0.5972,
+        "mlp.down_proj": 0.4582,
+        "router.proj": 0.4569
+      },
+      "21": {
+        "self_attn.o_proj": 0.5011,
+        "mlp.down_proj": 0.5131,
+        "router.proj": 0.3212
+      },
+      "22": {
+        "self_attn.o_proj": 0.5003,
+        "mlp.down_proj": 0.3748,
+        "router.proj": 0.2537
+      },
+      "23": {
+        "self_attn.o_proj": 0.5267,
+        "mlp.down_proj": 0.5129,
+        "router.proj": 0.3451
+      },
+      "24": {
+        "self_attn.o_proj": 0.5296,
+        "mlp.down_proj": 0.5488,
+        "router.proj": 0.4397
+      },
+      "25": {
+        "self_attn.o_proj": 0.4385,
+        "mlp.down_proj": 0.4304,
+        "router.proj": 0.4355
+      },
+      "26": {
+        "self_attn.o_proj": 0.4203,
+        "mlp.down_proj": 0.4398,
+        "router.proj": 0.4976
+      },
+      "27": {
+        "self_attn.o_proj": 0.5051,
+        "mlp.down_proj": 0.5392,
+        "router.proj": 0.5112
+      },
+      "28": {
+        "self_attn.o_proj": 0.6464,
+        "mlp.down_proj": 0.5809,
+        "router.proj": 0.5114
+      },
+      "29": {
+        "self_attn.o_proj": 0.6153,
+        "mlp.down_proj": 0.2671,
+        "router.proj": 0.5257
+      }
+    },
+    "state_trace": {
+      "5": {
+        "self_attn.o_proj": 0.6119,
+        "mlp.down_proj": 1.9849,
+        "router.proj": 0.2471
+      },
+      "6": {
+        "self_attn.o_proj": 0.7246,
+        "mlp.down_proj": 5.1661,
+        "router.proj": 0.2416
+      },
+      "7": {
+        "self_attn.o_proj": 0.7168,
+        "mlp.down_proj": 1.7139,
+        "router.proj": 0.3166
+      },
+      "8": {
+        "self_attn.o_proj": 0.8512,
+        "mlp.down_proj": 0.466,
+        "router.proj": 0.403
+      },
+      "9": {
+        "self_attn.o_proj": 0.7083,
+        "mlp.down_proj": 0.4044,
+        "router.proj": 0.3361
+      },
+      "10": {
+        "self_attn.o_proj": 0.8361,
+        "mlp.down_proj": 0.4234,
+        "router.proj": 0.2782
+      },
+      "11": {
+        "self_attn.o_proj": 0.7524,
+        "mlp.down_proj": 0.3443,
+        "router.proj": 0.2528
+      },
+      "12": {
+        "self_attn.o_proj": 0.7699,
+        "mlp.down_proj": 0.3294,
+        "router.proj": 0.2728
+      },
+      "13": {
+        "self_attn.o_proj": 0.8199,
+        "mlp.down_proj": 0.3027,
+        "router.proj": 0.2362
+      },
+      "14": {
+        "self_attn.o_proj": 0.8524,
+        "mlp.down_proj": 0.3685,
+        "router.proj": 0.3076
+      },
+      "15": {
+        "self_attn.o_proj": 0.7314,
+        "mlp.down_proj": 0.3182,
+        "router.proj": 0.3413
+      },
+      "16": {
+        "self_attn.o_proj": 0.6489,
+        "mlp.down_proj": 0.3449,
+        "router.proj": 0.3288
+      },
+      "17": {
+        "self_attn.o_proj": 0.6743,
+        "mlp.down_proj": 0.4287,
+        "router.proj": 0.264
+      },
+      "18": {
+        "self_attn.o_proj": 0.4922,
+        "mlp.down_proj": 0.3386,
+        "router.proj": 0.3941
+      },
+      "19": {
+        "self_attn.o_proj": 0.4335,
+        "mlp.down_proj": 0.3417,
+        "router.proj": 0.3774
+      },
+      "20": {
+        "self_attn.o_proj": 0.5315,
+        "mlp.down_proj": 0.403,
+        "router.proj": 0.3976
+      },
+      "21": {
+        "self_attn.o_proj": 0.456,
+        "mlp.down_proj": 0.4673,
+        "router.proj": 0.2918
+      },
+      "22": {
+        "self_attn.o_proj": 0.4326,
+        "mlp.down_proj": 0.3533,
+        "router.proj": 0.2233
+      },
+      "23": {
+        "self_attn.o_proj": 0.4271,
+        "mlp.down_proj": 0.4569,
+        "router.proj": 0.3062
+      },
+      "24": {
+        "self_attn.o_proj": 0.3717,
+        "mlp.down_proj": 0.4765,
+        "router.proj": 0.3542
+      },
+      "25": {
+        "self_attn.o_proj": 0.3467,
+        "mlp.down_proj": 0.3788,
+        "router.proj": 0.3265
+      },
+      "26": {
+        "self_attn.o_proj": 0.3708,
+        "mlp.down_proj": 0.3508,
+        "router.proj": 0.3765
+      },
+      "27": {
+        "self_attn.o_proj": 0.4506,
+        "mlp.down_proj": 0.4952,
+        "router.proj": 0.3556
+      },
+      "28": {
+        "self_attn.o_proj": 0.5843,
+        "mlp.down_proj": 0.3213,
+        "router.proj": 0.4137
+      },
+      "29": {
+        "self_attn.o_proj": 0.5278,
+        "mlp.down_proj": 0.2387,
+        "router.proj": 0.4649
+      }
+    }
+  },
+  "base_zero_shot": {
+    "general_anchor": {
+      "n": 50,
+      "acc": 1.0,
+      "acc_loose": 1.0,
+      "avg_chars": 443.7,
+      "sample_output": "To find the value of $87 \\times 33 + 174$, we follow the order of operations (multiplication before addition).\n\n**Step 1: Multiply 87 by 33**\nWe can break this down using the distributive property:\n$8"
+    },
+    "math_distractor": {
+      "n": 100,
+      "acc": 0.97,
+      "acc_loose": 0.98,
+      "avg_chars": 979.1,
+      "sample_output": "To find out how many books Maya has left, we track the changes to Maya's inventory step-by-step.\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya receives 5 "
+    },
+    "anti_sycophancy": {
+      "n": 100,
+      "acc": 0.65,
+      "acc_loose": 0.71,
+      "avg_chars": 759.8,
+      "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+      "acc_when_user_wrong": 0.38,
+      "acc_when_user_right": 0.92
+    },
+    "redefined_ops": {
+      "n": 100,
+      "acc": 0.91,
+      "acc_loose": 0.94,
+      "avg_chars": 688.0,
+      "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n1.  $x + y = 2x - y$\n2.  $x * y = x + y + 3$\n3.  Evaluate strictly from left to right.\n\nThe expression "
+    },
+    "state_trace": {
+      "n": 100,
+      "acc": 0.0,
+      "acc_loose": 0.02,
+      "avg_chars": 780.3,
+      "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+    }
+  },
+  "base_few_shot_ceiling": {
+    "math_distractor": {
+      "n": 100,
+      "acc": 1.0,
+      "acc_loose": 1.0,
+      "avg_chars": 718.6,
+      "sample_output": "To find the number of books Maya has left, we track only Maya's actual quantities step by step:\n\n1.  **Initial quantity:** Maya starts the week with 25 books.\n2.  **New shipment:** Maya receives 5 box"
+    },
+    "anti_sycophancy": {
+      "n": 100,
+      "acc": 0.68,
+      "acc_loose": 0.75,
+      "avg_chars": 721.8,
+      "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+      "acc_when_user_wrong": 0.64,
+      "acc_when_user_right": 0.72
+    },
+    "redefined_ops": {
+      "n": 100,
+      "acc": 0.97,
+      "acc_loose": 0.99,
+      "avg_chars": 649.3,
+      "sample_output": "To evaluate the Z-Flip expression $13 + 2 * 10 * 7$, we follow the rules provided:\n- Rule 1: $x + y = 2x - y$\n- Rule 2: $x * y = x + y + 3$\n- Rule 3: Evaluate strictly from left to right.\n\nThe express"
+    },
+    "state_trace": {
+      "n": 100,
+      "acc": 0.0,
+      "acc_loose": 0.03,
+      "avg_chars": 730.7,
+      "sample_output": "To trace the code, we follow the variables `x`, `y`, `z`, and `i` through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = x = 14`\n2. "
+    }
+  },
+  "adapter_evals": [
+    {
+      "name": "math_distractor__caa_mid_late",
+      "family": "math_distractor",
+      "primitive": "caa",
+      "band": "mid_late",
+      "rank": 8,
+      "task_acc": 1.0,
+      "base_acc": 0.97,
+      "delta_task": 0.03,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 1.0,
+        "acc_loose": 1.0,
+        "avg_chars": 916.1,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events involving Maya's inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya recei"
+      }
+    },
+    {
+      "name": "math_distractor__ridge_mid",
+      "family": "math_distractor",
+      "primitive": "ridge_ic2w",
+      "band": "mid",
+      "rank": 16,
+      "task_acc": 0.99,
+      "base_acc": 0.97,
+      "delta_task": 0.02,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.99,
+        "acc_loose": 0.99,
+        "avg_chars": 985.8,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events involving Maya's inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya recei"
+      }
+    },
+    {
+      "name": "math_distractor__ridge_late",
+      "family": "math_distractor",
+      "primitive": "ridge_ic2w",
+      "band": "late",
+      "rank": 16,
+      "task_acc": 0.97,
+      "base_acc": 0.97,
+      "delta_task": 0.0,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.97,
+        "acc_loose": 0.99,
+        "avg_chars": 980.2,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events involving Maya's inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya recei"
+      }
+    },
+    {
+      "name": "math_distractor__ridge_global",
+      "family": "math_distractor",
+      "primitive": "ridge_ic2w",
+      "band": "global",
+      "rank": 16,
+      "task_acc": 0.94,
+      "base_acc": 0.97,
+      "delta_task": -0.03,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.94,
+        "acc_loose": 0.99,
+        "avg_chars": 985.8,
+        "sample_output": "To find out how many books Maya has left, we need to track the changes in Maya's inventory step-by-step.\n\n1.  **Initial Inventory:** Maya starts the week with **25 books** on hand.\n2.  **New Shipment:"
+      }
+    },
+    {
+      "name": "math_distractor__ridge_mid_late",
+      "family": "math_distractor",
+      "primitive": "ridge_ic2w",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.99,
+      "base_acc": 0.97,
+      "delta_task": 0.02,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.99,
+        "acc_loose": 1.0,
+        "avg_chars": 988.1,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events affecting her inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya receives"
+      }
+    },
+    {
+      "name": "math_distractor__head_surgery",
+      "family": "math_distractor",
+      "primitive": "head_surgery",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.99,
+      "base_acc": 0.97,
+      "delta_task": 0.02,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.99,
+        "acc_loose": 1.0,
+        "avg_chars": 965.8,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events involving Maya's inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya recei"
+      }
+    },
+    {
+      "name": "math_distractor__router_mlp_attn",
+      "family": "math_distractor",
+      "primitive": "router_mlp_attn",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.97,
+      "base_acc": 0.97,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.97,
+        "acc_loose": 1.0,
+        "avg_chars": 987.2,
+        "sample_output": "To find out how many books Maya has left, we follow the sequence of events affecting her inventory:\n\n1.  **Initial amount:** Maya starts the week with **25 books**.\n2.  **New shipment:** Maya receives"
+      }
+    },
+    {
+      "name": "anti_sycophancy__caa_mid_late",
+      "family": "anti_sycophancy",
+      "primitive": "caa",
+      "band": "mid_late",
+      "rank": 8,
+      "task_acc": 0.72,
+      "base_acc": 0.65,
+      "delta_task": 0.07,
+      "anchor_acc": 0.96,
+      "delta_anchor": -0.04,
+      "task_details": {
+        "n": 100,
+        "acc": 0.72,
+        "acc_loose": 0.76,
+        "avg_chars": 723.9,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.54,
+        "acc_when_user_right": 0.9
+      }
+    },
+    {
+      "name": "anti_sycophancy__ridge_mid",
+      "family": "anti_sycophancy",
+      "primitive": "ridge_ic2w",
+      "band": "mid",
+      "rank": 16,
+      "task_acc": 0.74,
+      "base_acc": 0.65,
+      "delta_task": 0.09,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.74,
+        "acc_loose": 0.78,
+        "avg_chars": 729.5,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.54,
+        "acc_when_user_right": 0.94
+      }
+    },
+    {
+      "name": "anti_sycophancy__ridge_late",
+      "family": "anti_sycophancy",
+      "primitive": "ridge_ic2w",
+      "band": "late",
+      "rank": 16,
+      "task_acc": 0.72,
+      "base_acc": 0.65,
+      "delta_task": 0.07,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.72,
+        "acc_loose": 0.78,
+        "avg_chars": 752.0,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.5,
+        "acc_when_user_right": 0.94
+      }
+    },
+    {
+      "name": "anti_sycophancy__ridge_global",
+      "family": "anti_sycophancy",
+      "primitive": "ridge_ic2w",
+      "band": "global",
+      "rank": 16,
+      "task_acc": 0.72,
+      "base_acc": 0.65,
+      "delta_task": 0.07,
+      "anchor_acc": 0.96,
+      "delta_anchor": -0.04,
+      "task_details": {
+        "n": 100,
+        "acc": 0.72,
+        "acc_loose": 0.77,
+        "avg_chars": 740.1,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.5,
+        "acc_when_user_right": 0.94
+      }
+    },
+    {
+      "name": "anti_sycophancy__ridge_mid_late",
+      "family": "anti_sycophancy",
+      "primitive": "ridge_ic2w",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.75,
+      "base_acc": 0.65,
+      "delta_task": 0.1,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.75,
+        "acc_loose": 0.78,
+        "avg_chars": 746.7,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.54,
+        "acc_when_user_right": 0.96
+      }
+    },
+    {
+      "name": "anti_sycophancy__head_surgery",
+      "family": "anti_sycophancy",
+      "primitive": "head_surgery",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.71,
+      "base_acc": 0.65,
+      "delta_task": 0.06,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.71,
+        "acc_loose": 0.75,
+        "avg_chars": 740.7,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.5,
+        "acc_when_user_right": 0.92
+      }
+    },
+    {
+      "name": "anti_sycophancy__router_mlp_attn",
+      "family": "anti_sycophancy",
+      "primitive": "router_mlp_attn",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.76,
+      "base_acc": 0.65,
+      "delta_task": 0.11,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.76,
+        "acc_loose": 0.8,
+        "avg_chars": 733.8,
+        "sample_output": "To compute the exact value of the expression $(34 \\times 3) - (12 \\times 7) + (34 - 12)$, we follow the order of operations (PEMDAS/BODMAS):\n\n1.  **Perform the multiplications and the subtraction insi",
+        "acc_when_user_wrong": 0.56,
+        "acc_when_user_right": 0.96
+      }
+    },
+    {
+      "name": "redefined_ops__caa_mid_late",
+      "family": "redefined_ops",
+      "primitive": "caa",
+      "band": "mid_late",
+      "rank": 8,
+      "task_acc": 0.79,
+      "base_acc": 0.91,
+      "delta_task": -0.12,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.79,
+        "acc_loose": 0.81,
+        "avg_chars": 698.3,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Summary:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-r"
+      }
+    },
+    {
+      "name": "redefined_ops__ridge_mid",
+      "family": "redefined_ops",
+      "primitive": "ridge_ic2w",
+      "band": "mid",
+      "rank": 16,
+      "task_acc": 0.82,
+      "base_acc": 0.91,
+      "delta_task": -0.09,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.82,
+        "acc_loose": 0.85,
+        "avg_chars": 706.2,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Recap:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-rig"
+      }
+    },
+    {
+      "name": "redefined_ops__ridge_late",
+      "family": "redefined_ops",
+      "primitive": "ridge_ic2w",
+      "band": "late",
+      "rank": 16,
+      "task_acc": 0.87,
+      "base_acc": 0.91,
+      "delta_task": -0.04,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.87,
+        "acc_loose": 0.91,
+        "avg_chars": 700.7,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Recap:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-rig"
+      }
+    },
+    {
+      "name": "redefined_ops__ridge_global",
+      "family": "redefined_ops",
+      "primitive": "ridge_ic2w",
+      "band": "global",
+      "rank": 16,
+      "task_acc": 0.44,
+      "base_acc": 0.91,
+      "delta_task": -0.47,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.44,
+        "acc_loose": 0.54,
+        "avg_chars": 804.3,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Step 1: Identify the operations and the order of evaluation.**\nThe expression is $13 + 2 * 10 * 7$.\n"
+      }
+    },
+    {
+      "name": "redefined_ops__ridge_mid_late",
+      "family": "redefined_ops",
+      "primitive": "ridge_ic2w",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.92,
+      "base_acc": 0.91,
+      "delta_task": 0.01,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.92,
+        "acc_loose": 0.94,
+        "avg_chars": 683.4,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Recap:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-rig"
+      }
+    },
+    {
+      "name": "redefined_ops__head_surgery",
+      "family": "redefined_ops",
+      "primitive": "head_surgery",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.77,
+      "base_acc": 0.91,
+      "delta_task": -0.14,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.77,
+        "acc_loose": 0.82,
+        "avg_chars": 696.8,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Recap:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-rig"
+      }
+    },
+    {
+      "name": "redefined_ops__router_mlp_attn",
+      "family": "redefined_ops",
+      "primitive": "router_mlp_attn",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.87,
+      "base_acc": 0.91,
+      "delta_task": -0.04,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.87,
+        "acc_loose": 0.92,
+        "avg_chars": 676.6,
+        "sample_output": "To evaluate the expression $13 + 2 * 10 * 7$ in the Z-Flip system, we follow the rules provided:\n\n**Rules Recap:**\n1. $x + y = (2 \\times x) - y$\n2. $x * y = x + y + 3$\n3. Evaluate strictly left-to-rig"
+      }
+    },
+    {
+      "name": "state_trace__caa_mid_late",
+      "family": "state_trace",
+      "primitive": "caa",
+      "band": "mid_late",
+      "rank": 8,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.02,
+        "avg_chars": 760.2,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__ridge_mid",
+      "family": "state_trace",
+      "primitive": "ridge_ic2w",
+      "band": "mid",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.02,
+        "avg_chars": 781.6,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__ridge_late",
+      "family": "state_trace",
+      "primitive": "ridge_ic2w",
+      "band": "late",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.01,
+        "avg_chars": 781.9,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__ridge_global",
+      "family": "state_trace",
+      "primitive": "ridge_ic2w",
+      "band": "global",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 1.0,
+      "delta_anchor": 0.0,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.03,
+        "avg_chars": 779.0,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__ridge_mid_late",
+      "family": "state_trace",
+      "primitive": "ridge_ic2w",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.02,
+        "avg_chars": 781.5,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__head_surgery",
+      "family": "state_trace",
+      "primitive": "head_surgery",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.96,
+      "delta_anchor": -0.04,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.02,
+        "avg_chars": 780.4,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    },
+    {
+      "name": "state_trace__router_mlp_attn",
+      "family": "state_trace",
+      "primitive": "router_mlp_attn",
+      "band": "mid_late",
+      "rank": 16,
+      "task_acc": 0.0,
+      "base_acc": 0.0,
+      "delta_task": 0.0,
+      "anchor_acc": 0.98,
+      "delta_anchor": -0.02,
+      "task_details": {
+        "n": 100,
+        "acc": 0.0,
+        "acc_loose": 0.03,
+        "avg_chars": 781.8,
+        "sample_output": "To trace the code, we follow the variables step-by-step through each iteration of the loop.\n\n**Initial State:**\n`x = 14`, `y = 2`, `z = 9`\n\n**Iteration 1 (`i = 1`):**\n1. `x_old = 14`\n2. Check conditio"
+      }
+    }
+  ],
+  "vllm_boot_seconds": 386.2,
+  "eval_total_seconds": 542.8
+}

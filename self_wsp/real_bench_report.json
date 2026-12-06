@@ -1,0 +1,325 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "benchmarks": {
+    "bbh:tracking_shuffled_objects_five_objects": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.07,
+        "avg_chars": 1409.4
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 1346.2
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.13,
+        "avg_chars": 1448.0,
+        "delta": 0.06
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.12,
+        "avg_chars": 1458.4,
+        "delta": 0.05
+      }
+    },
+    "bbh:logical_deduction_five_objects": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 1454.2
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.87,
+        "avg_chars": 1365.1
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 1477.4,
+        "delta": 0.0
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 1463.1,
+        "delta": 0.0
+      }
+    },
+    "bbh:web_of_lies": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.88,
+        "avg_chars": 1194.2
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 722.2
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.91,
+        "avg_chars": 1179.7,
+        "delta": 0.03
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.85,
+        "avg_chars": 1209.1,
+        "delta": -0.03
+      }
+    },
+    "bbh:navigate": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.97,
+        "avg_chars": 970.3
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.99,
+        "avg_chars": 787.0
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.97,
+        "avg_chars": 997.6,
+        "delta": 0.0
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.96,
+        "avg_chars": 993.1,
+        "delta": -0.01
+      }
+    },
+    "bbh:boolean_expressions": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 880.9
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 657.0
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 855.7,
+        "delta": 0.0
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 1.0,
+        "avg_chars": 866.1,
+        "delta": 0.0
+      }
+    },
+    "bbh:multistep_arithmetic_two": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.97,
+        "avg_chars": 1076.0
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.99,
+        "avg_chars": 908.0
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.96,
+        "avg_chars": 1076.7,
+        "delta": -0.01
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.95,
+        "avg_chars": 1063.9,
+        "delta": -0.02
+      }
+    },
+    "bbh:date_understanding": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 905.0
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.83,
+        "avg_chars": 813.8
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 921.8,
+        "delta": 0.0
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.0,
+        "avg_chars": 906.8,
+        "delta": 0.0
+      }
+    },
+    "bbh:dyck_languages": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.25,
+        "avg_chars": 1146.2
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.32,
+        "avg_chars": 1010.9
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.24,
+        "avg_chars": 1130.1,
+        "delta": -0.01
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.23,
+        "avg_chars": 1143.0,
+        "delta": -0.02
+      }
+    },
+    "bbh:causal_judgement": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.58,
+        "avg_chars": 1691.7
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.56,
+        "avg_chars": 1612.8
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.61,
+        "avg_chars": 1675.5,
+        "delta": 0.03
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.61,
+        "avg_chars": 1661.4,
+        "delta": 0.03
+      }
+    },
+    "bbh:temporal_sequences": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.01,
+        "avg_chars": 1103.7
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.99,
+        "avg_chars": 1089.3
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.04,
+        "avg_chars": 1121.0,
+        "delta": 0.03
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.02,
+        "avg_chars": 1121.6,
+        "delta": 0.01
+      }
+    },
+    "hf:MATH-500": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.39,
+        "avg_chars": 1147.6
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.46,
+        "avg_chars": 1060.9
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.36,
+        "avg_chars": 1147.0,
+        "delta": -0.03
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.37,
+        "avg_chars": 1149.5,
+        "delta": -0.02
+      }
+    },
+    "hf:GSM8K": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.96,
+        "avg_chars": 775.4
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.98,
+        "avg_chars": 702.1
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.94,
+        "avg_chars": 767.3,
+        "delta": -0.02
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.96,
+        "avg_chars": 767.1,
+        "delta": 0.0
+      }
+    },
+    "hf:GSM-Symbolic-p2": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.78,
+        "avg_chars": 1187.7
+      },
+      "base_raw_4shot": {
+        "n": 100,
+        "acc": 0.85,
+        "avg_chars": 1150.4
+      },
+      "ridge_o_mlp": {
+        "n": 100,
+        "acc": 0.71,
+        "avg_chars": 1196.5,
+        "delta": -0.07
+      },
+      "moe_router_o_mlp": {
+        "n": 100,
+        "acc": 0.72,
+        "avg_chars": 1189.0,
+        "delta": -0.06
+      }
+    },
+    "hf:IFEval": {
+      "base_0shot": {
+        "n": 100,
+        "acc": 0.61,
+        "avg_chars": 985.9
+      }
+    }
+  },
+  "vllm_boot_seconds": 226.1
+}

@@ -1,0 +1,644 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "gpu": "NVIDIA B200",
+  "text_config": {
+    "model_type": "gemma4_text",
+    "num_hidden_layers": 30,
+    "hidden_size": 2816,
+    "intermediate_size": 2112,
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "num_global_key_value_heads": 2,
+    "head_dim": 256,
+    "global_head_dim": 512,
+    "num_kv_shared_layers": 0,
+    "attention_k_eq_v": true,
+    "sliding_window": 1024,
+    "enable_moe_block": true,
+    "num_experts": 128,
+    "top_k_experts": 8,
+    "vocab_size": 262144,
+    "tie_word_embeddings": true,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ]
+  },
+  "sample_layer_tensor_keys": {
+    "0": [
+      "model.language_model.layers.0.experts.down_proj",
+      "model.language_model.layers.0.experts.gate_up_proj",
+      "model.language_model.layers.0.input_layernorm.weight",
+      "model.language_model.layers.0.layer_scalar",
+      "model.language_model.layers.0.mlp.down_proj.weight",
+      "model.language_model.layers.0.mlp.gate_proj.weight",
+      "model.language_model.layers.0.mlp.up_proj.weight",
+      "model.language_model.layers.0.post_attention_layernorm.weight",
+      "model.language_model.layers.0.post_feedforward_layernorm.weight",
+      "model.language_model.layers.0.post_feedforward_layernorm_1.weight",
+      "model.language_model.layers.0.post_feedforward_layernorm_2.weight",
+      "model.language_model.layers.0.pre_feedforward_layernorm.weight",
+      "model.language_model.layers.0.pre_feedforward_layernorm_2.weight",
+      "model.language_model.layers.0.router.per_expert_scale",
+      "model.language_model.layers.0.router.proj.weight",
+      "model.language_model.layers.0.router.scale",
+      "model.language_model.layers.0.self_attn.k_norm.weight",
+      "model.language_model.layers.0.self_attn.k_proj.weight",
+      "model.language_model.layers.0.self_attn.o_proj.weight",
+      "model.language_model.layers.0.self_attn.q_norm.weight",
+      "model.language_model.layers.0.self_attn.q_proj.weight",
+      "model.language_model.layers.0.self_attn.v_proj.weight",
+      "model.vision_tower.encoder.layers.0.input_layernorm.weight",
+      "model.vision_tower.encoder.layers.0.mlp.down_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.mlp.gate_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.mlp.up_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.post_attention_layernorm.weight",
+      "model.vision_tower.encoder.layers.0.post_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.0.pre_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.k_norm.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.k_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.o_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.q_norm.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.q_proj.linear.weight",
+      "model.vision_tower.encoder.layers.0.self_attn.v_proj.linear.weight"
+    ],
+    "4": [
+      "model.language_model.layers.4.experts.down_proj",
+      "model.language_model.layers.4.experts.gate_up_proj",
+      "model.language_model.layers.4.input_layernorm.weight",
+      "model.language_model.layers.4.layer_scalar",
+      "model.language_model.layers.4.mlp.down_proj.weight",
+      "model.language_model.layers.4.mlp.gate_proj.weight",
+      "model.language_model.layers.4.mlp.up_proj.weight",
+      "model.language_model.layers.4.post_attention_layernorm.weight",
+      "model.language_model.layers.4.post_feedforward_layernorm.weight",
+      "model.language_model.layers.4.post_feedforward_layernorm_1.weight",
+      "model.language_model.layers.4.post_feedforward_layernorm_2.weight",
+      "model.language_model.layers.4.pre_feedforward_layernorm.weight",
+      "model.language_model.layers.4.pre_feedforward_layernorm_2.weight",
+      "model.language_model.layers.4.router.per_expert_scale",
+      "model.language_model.layers.4.router.proj.weight",
+      "model.language_model.layers.4.router.scale",
+      "model.language_model.layers.4.self_attn.k_norm.weight",
+      "model.language_model.layers.4.self_attn.k_proj.weight",
+      "model.language_model.layers.4.self_attn.o_proj.weight",
+      "model.language_model.layers.4.self_attn.q_norm.weight",
+      "model.language_model.layers.4.self_attn.q_proj.weight",
+      "model.language_model.layers.4.self_attn.v_proj.weight",
+      "model.vision_tower.encoder.layers.4.input_layernorm.weight",
+      "model.vision_tower.encoder.layers.4.mlp.down_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.mlp.gate_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.mlp.up_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.post_attention_layernorm.weight",
+      "model.vision_tower.encoder.layers.4.post_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.4.pre_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.k_norm.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.k_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.o_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.q_norm.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.q_proj.linear.weight",
+      "model.vision_tower.encoder.layers.4.self_attn.v_proj.linear.weight"
+    ],
+    "15": [
+      "model.language_model.layers.15.experts.down_proj",
+      "model.language_model.layers.15.experts.gate_up_proj",
+      "model.language_model.layers.15.input_layernorm.weight",
+      "model.language_model.layers.15.layer_scalar",
+      "model.language_model.layers.15.mlp.down_proj.weight",
+      "model.language_model.layers.15.mlp.gate_proj.weight",
+      "model.language_model.layers.15.mlp.up_proj.weight",
+      "model.language_model.layers.15.post_attention_layernorm.weight",
+      "model.language_model.layers.15.post_feedforward_layernorm.weight",
+      "model.language_model.layers.15.post_feedforward_layernorm_1.weight",
+      "model.language_model.layers.15.post_feedforward_layernorm_2.weight",
+      "model.language_model.layers.15.pre_feedforward_layernorm.weight",
+      "model.language_model.layers.15.pre_feedforward_layernorm_2.weight",
+      "model.language_model.layers.15.router.per_expert_scale",
+      "model.language_model.layers.15.router.proj.weight",
+      "model.language_model.layers.15.router.scale",
+      "model.language_model.layers.15.self_attn.k_norm.weight",
+      "model.language_model.layers.15.self_attn.k_proj.weight",
+      "model.language_model.layers.15.self_attn.o_proj.weight",
+      "model.language_model.layers.15.self_attn.q_norm.weight",
+      "model.language_model.layers.15.self_attn.q_proj.weight",
+      "model.language_model.layers.15.self_attn.v_proj.weight",
+      "model.vision_tower.encoder.layers.15.input_layernorm.weight",
+      "model.vision_tower.encoder.layers.15.mlp.down_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.mlp.gate_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.mlp.up_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.post_attention_layernorm.weight",
+      "model.vision_tower.encoder.layers.15.post_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.15.pre_feedforward_layernorm.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.k_norm.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.k_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.o_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.q_norm.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.q_proj.linear.weight",
+      "model.vision_tower.encoder.layers.15.self_attn.v_proj.linear.weight"
+    ],
+    "29": [
+      "model.language_model.layers.29.experts.down_proj",
+      "model.language_model.layers.29.experts.gate_up_proj",
+      "model.language_model.layers.29.input_layernorm.weight",
+      "model.language_model.layers.29.layer_scalar",
+      "model.language_model.layers.29.mlp.down_proj.weight",
+      "model.language_model.layers.29.mlp.gate_proj.weight",
+      "model.language_model.layers.29.mlp.up_proj.weight",
+      "model.language_model.layers.29.post_attention_layernorm.weight",
+      "model.language_model.layers.29.post_feedforward_layernorm.weight",
+      "model.language_model.layers.29.post_feedforward_layernorm_1.weight",
+      "model.language_model.layers.29.post_feedforward_layernorm_2.weight",
+      "model.language_model.layers.29.pre_feedforward_layernorm.weight",
+      "model.language_model.layers.29.pre_feedforward_layernorm_2.weight",
+      "model.language_model.layers.29.router.per_expert_scale",
+      "model.language_model.layers.29.router.proj.weight",
+      "model.language_model.layers.29.router.scale",
+      "model.language_model.layers.29.self_attn.k_norm.weight",
+      "model.language_model.layers.29.self_attn.k_proj.weight",
+      "model.language_model.layers.29.self_attn.o_proj.weight",
+      "model.language_model.layers.29.self_attn.q_norm.weight",
+      "model.language_model.layers.29.self_attn.q_proj.weight"
+    ]
+  },
+  "hf_load_seconds": 14.4,
+  "hf_model_class": "Gemma4ForConditionalGeneration",
+  "layer_prefix": "model.language_model.layers",
+  "sample_layer_linears": {
+    "10": {
+      "self_attn.q_proj": [
+        4096,
+        2816
+      ],
+      "self_attn.k_proj": [
+        2048,
+        2816
+      ],
+      "self_attn.v_proj": [
+        2048,
+        2816
+      ],
+      "self_attn.o_proj": [
+        2816,
+        4096
+      ],
+      "mlp.gate_proj": [
+        2112,
+        2816
+      ],
+      "mlp.up_proj": [
+        2112,
+        2816
+      ],
+      "mlp.down_proj": [
+        2816,
+        2112
+      ],
+      "router.proj": [
+        128,
+        2816
+      ]
+    },
+    "17": {
+      "self_attn.q_proj": [
+        8192,
+        2816
+      ],
+      "self_attn.k_proj": [
+        1024,
+        2816
+      ],
+      "self_attn.o_proj": [
+        2816,
+        8192
+      ],
+      "mlp.gate_proj": [
+        2112,
+        2816
+      ],
+      "mlp.up_proj": [
+        2112,
+        2816
+      ],
+      "mlp.down_proj": [
+        2816,
+        2112
+      ],
+      "router.proj": [
+        128,
+        2816
+      ]
+    },
+    "29": {
+      "self_attn.q_proj": [
+        8192,
+        2816
+      ],
+      "self_attn.k_proj": [
+        1024,
+        2816
+      ],
+      "self_attn.o_proj": [
+        2816,
+        8192
+      ],
+      "mlp.gate_proj": [
+        2112,
+        2816
+      ],
+      "mlp.up_proj": [
+        2112,
+        2816
+      ],
+      "mlp.down_proj": [
+        2816,
+        2112
+      ],
+      "router.proj": [
+        128,
+        2816
+      ]
+    }
+  },
+  "branch_rms_norms": {
+    "0": {
+      "self_attn": 2.4172,
+      "mlp": 37.4963,
+      "router": 0.0153,
+      "experts": 0.2841
+    },
+    "5": {
+      "self_attn": 2.3527,
+      "mlp": 0.6218,
+      "router": 0.0118,
+      "experts": 0.0813
+    },
+    "10": {
+      "self_attn": 1.0743,
+      "mlp": 0.0794,
+      "router": 0.0095,
+      "experts": 0.0831
+    },
+    "15": {
+      "self_attn": 1.0982,
+      "mlp": 0.1453,
+      "router": 0.0118,
+      "experts": 0.0326
+    },
+    "20": {
+      "self_attn": 1.5788,
+      "mlp": 0.4248,
+      "router": 0.0109,
+      "experts": 0.0524
+    },
+    "25": {
+      "self_attn": 1.2821,
+      "mlp": 2.4965,
+      "router": 0.0104,
+      "experts": 0.0674
+    },
+    "29": {
+      "self_attn": 1.2634,
+      "mlp": 2.6538,
+      "router": 0.0119,
+      "experts": 0.0228
+    }
+  },
+  "hf_forward_batch16_seconds": 0.0449,
+  "hf_base_top5": [
+    {
+      "token": " ",
+      "id": 236743,
+      "logprob": -1.2743
+    },
+    {
+      "token": " The",
+      "id": 669,
+      "logprob": -1.5243
+    },
+    {
+      "token": " Yes",
+      "id": 8438,
+      "logprob": -2.5243
+    },
+    {
+      "token": " A",
+      "id": 562,
+      "logprob": -2.8368
+    },
+    {
+      "token": " \"",
+      "id": 623,
+      "logprob": -3.1493
+    }
+  ],
+  "built_adapters": {
+    "probe_attn": {
+      "dir": "/mnt/halo/mvp_probe/adapters/probe_attn",
+      "num_modules": 38,
+      "target_modules": [
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "v_proj"
+      ],
+      "sample_keys": [
+        "base_model.model.model.language_model.layers.10.self_attn.k_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.self_attn.k_proj.lora_B.weight",
+        "base_model.model.model.language_model.layers.10.self_attn.o_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.self_attn.o_proj.lora_B.weight"
+      ]
+    },
+    "probe_dense_mlp": {
+      "dir": "/mnt/halo/mvp_probe/adapters/probe_dense_mlp",
+      "num_modules": 30,
+      "target_modules": [
+        "down_proj",
+        "gate_proj",
+        "up_proj"
+      ],
+      "sample_keys": [
+        "base_model.model.model.language_model.layers.10.mlp.down_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.mlp.down_proj.lora_B.weight",
+        "base_model.model.model.language_model.layers.10.mlp.gate_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.mlp.gate_proj.lora_B.weight"
+      ]
+    },
+    "probe_attn_mlp": {
+      "dir": "/mnt/halo/mvp_probe/adapters/probe_attn_mlp",
+      "num_modules": 68,
+      "target_modules": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "sample_keys": [
+        "base_model.model.model.language_model.layers.10.mlp.down_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.mlp.down_proj.lora_B.weight",
+        "base_model.model.model.language_model.layers.10.mlp.gate_proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.mlp.gate_proj.lora_B.weight"
+      ]
+    },
+    "probe_router": {
+      "dir": "/mnt/halo/mvp_probe/adapters/probe_router",
+      "num_modules": 10,
+      "target_modules": [
+        "proj"
+      ],
+      "sample_keys": [
+        "base_model.model.model.language_model.layers.10.router.proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.10.router.proj.lora_B.weight",
+        "base_model.model.model.language_model.layers.11.router.proj.lora_A.weight",
+        "base_model.model.model.language_model.layers.11.router.proj.lora_B.weight"
+      ]
+    }
+  },
+  "vllm_boot_seconds": 196.1,
+  "vllm_base_result": {
+    "status": 200,
+    "text": " 17 sheep. 18 sheep. 19 sheep. ",
+    "first_token_top_logprobs": {
+      " ": -1.09,
+      " The": -1.3712,
+      " Yes": -1.8712,
+      " A": -2.59,
+      " \"": -3.5587
+    }
+  },
+  "hotswap_5cycle_benchmark": [
+    {
+      "cycle": 0,
+      "load": 200,
+      "unload": 200,
+      "total_ms": 123.3
+    },
+    {
+      "cycle": 1,
+      "load": 200,
+      "unload": 200,
+      "total_ms": 120.9
+    },
+    {
+      "cycle": 2,
+      "load": 200,
+      "unload": 200,
+      "total_ms": 120.8
+    },
+    {
+      "cycle": 3,
+      "load": 200,
+      "unload": 200,
+      "total_ms": 120.9
+    },
+    {
+      "cycle": 4,
+      "load": 200,
+      "unload": 200,
+      "total_ms": 120.7
+    }
+  ],
+  "hotswap_results": {
+    "probe_attn": {
+      "load_status": 200,
+      "load_ms": 13.8,
+      "load_body": "Success: LoRA adapter 'probe_attn' added successfully.",
+      "completion": {
+        "status": 200,
+        "text": " 17\nThe...All but 9 run away. All but ",
+        "first_token_top_logprobs": {
+          " ": -0.1545,
+          "\n": -2.0295,
+          " The": -5.5295,
+          " Yes": -6.6857,
+          " _": -6.7795
+        }
+      },
+      "changed_text": true,
+      "max_shared_logprob_diff": 4.8145,
+      "effectively_applied": true,
+      "unload_status": 200,
+      "unload_ms": 1.7,
+      "unload_body": "Success: LoRA adapter 'probe_attn' removed successfully."
+    },
+    "probe_dense_mlp": {
+      "load_status": 200,
+      "load_ms": 10.3,
+      "load_body": "Success: LoRA adapter 'probe_dense_mlp' added successfully.",
+      "completion": {
+        "status": 200,
+        "text": " 17 sheep. 18 sheep. 17 sheep. ",
+        "first_token_top_logprobs": {
+          " ": -0.3824,
+          " Yes": -2.1324,
+          " The": -2.1324,
+          " A": -3.4762,
+          "\n": -4.1012
+        }
+      },
+      "changed_text": true,
+      "max_shared_logprob_diff": 0.8862,
+      "effectively_applied": true,
+      "unload_status": 200,
+      "unload_ms": 1.4,
+      "unload_body": "Success: LoRA adapter 'probe_dense_mlp' removed successfully."
+    },
+    "probe_attn_mlp": {
+      "load_status": 200,
+      "load_ms": 11.5,
+      "load_body": "Success: LoRA adapter 'probe_attn_mlp' added successfully.",
+      "completion": {
+        "status": 200,
+        "text": " 17 sheep. 9 run. 17 - 9 =",
+        "first_token_top_logprobs": {
+          " ": -0.0079,
+          " Yes": -5.9766,
+          "\n": -7.0391,
+          " \"": -7.5079,
+          " [": -7.6016
+        }
+      },
+      "changed_text": true,
+      "max_shared_logprob_diff": 4.1054,
+      "effectively_applied": true,
+      "unload_status": 200,
+      "unload_ms": 1.4,
+      "unload_body": "Success: LoRA adapter 'probe_attn_mlp' removed successfully."
+    },
+    "probe_router": {
+      "load_status": 200,
+      "load_ms": 8.9,
+      "load_body": "Success: LoRA adapter 'probe_router' added successfully.",
+      "completion": {
+        "status": 200,
+        "text": " 9\nAnswer: 9\nAnswer: 9\nAnswer: ",
+        "first_token_top_logprobs": {
+          " ": -0.1961,
+          " The": -2.8836,
+          " Yes": -3.3836,
+          "\n": -3.5086,
+          " All": -3.8211
+        }
+      },
+      "changed_text": true,
+      "max_shared_logprob_diff": 1.5124,
+      "effectively_applied": true,
+      "unload_status": 200,
+      "unload_ms": 1.2,
+      "unload_body": "Success: LoRA adapter 'probe_router' removed successfully."
+    }
+  },
+  "vllm_log_tail": [
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /v1/responses/render, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /v1/completions/derender, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /inference/v1/generate, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /adapters, Methods: POST",
+    "(APIServer pid=39) INFO 12-06 17:31:18 [launcher.py:195] Route: /adapters/{adapter_name}, Methods: DELETE",
+    "INFO:     Started server process [39]",
+    "INFO:     Waiting for application startup.",
+    "INFO:     Application startup complete.",
+    "INFO:     127.0.0.1:60422 - \"GET /health HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:17649 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:20 [serving.py:226] Loaded new LoRA adapter: name 'probe_attn', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:61633 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) WARNING 12-06 17:31:20 [input_processor.py:289] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.",
+    "INFO:     127.0.0.1:62712 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'probe_attn'",
+    "INFO:     127.0.0.1:20552 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'probe_dense_mlp', path '/mnt/halo/mvp_probe/adapters/probe_dense_mlp'",
+    "INFO:     127.0.0.1:37168 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:18327 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'probe_dense_mlp'",
+    "INFO:     127.0.0.1:50929 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'probe_attn_mlp', path '/mnt/halo/mvp_probe/adapters/probe_attn_mlp'",
+    "INFO:     127.0.0.1:20951 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:19206 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'probe_attn_mlp'",
+    "INFO:     127.0.0.1:19980 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'probe_router', path '/mnt/halo/mvp_probe/adapters/probe_router'",
+    "INFO:     127.0.0.1:50792 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:51823 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'probe_router'",
+    "INFO:     127.0.0.1:49695 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'cycle_0', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:59973 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:39059 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'cycle_0'",
+    "INFO:     127.0.0.1:62626 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'cycle_1', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:57199 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:30044 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'cycle_1'",
+    "INFO:     127.0.0.1:52267 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'cycle_2', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:20594 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:52293 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'cycle_2'",
+    "INFO:     127.0.0.1:34451 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'cycle_3', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:26500 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:26394 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:244] Removed LoRA adapter: name 'cycle_3'",
+    "INFO:     127.0.0.1:20193 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:21 [serving.py:226] Loaded new LoRA adapter: name 'cycle_4', path '/mnt/halo/mvp_probe/adapters/probe_attn'",
+    "INFO:     127.0.0.1:63310 - \"POST /v1/load_lora_adapter HTTP/1.1\" 200 OK",
+    "INFO:     127.0.0.1:36800 - \"POST /v1/completions HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [serving.py:244] Removed LoRA adapter: name 'cycle_4'",
+    "INFO:     127.0.0.1:37678 - \"POST /v1/unload_lora_adapter HTTP/1.1\" 200 OK",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [launcher.py:254] [shutdown] API server: shutdown triggered",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [core_client.py:770] [shutdown] MPClient: start timeout=0s",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [core_client.py:772] [shutdown] MPClient: stopping engine manager",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore",
+    "(APIServer pid=39) WARNING 12-06 17:31:22 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1",
+    "(APIServer pid=39) WARNING 12-06 17:31:22 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 57",
+    "(EngineCore pid=57) INFO 12-06 17:31:22 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM",
+    "(EngineCore pid=57) INFO 12-06 17:31:22 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s",
+    "(EngineCore pid=57) INFO 12-06 17:31:22 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown",
+    "(EngineCore pid=57) INFO 12-06 17:31:22 [core.py:1499] [shutdown] EngineCore: exiting busy loop",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [core_client.py:774] [shutdown] MPClient: engine manager stopped",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [core_client.py:775] [shutdown] MPClient: cleaning up background resources",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [core_client.py:777] [shutdown] MPClient: complete",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [launcher.py:279] [shutdown] API server: engine client stopped",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [launcher.py:282] [shutdown] API server: signalling HTTP server shutdown",
+    "(APIServer pid=39) INFO 12-06 17:31:22 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server",
+    "INFO:     Shutting down",
+    "INFO:     Waiting for application shutdown.",
+    "INFO:     Application shutdown complete.",
+    "/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+    "  warnings.warn('resource_tracker: There appear to be %d '"
+  ]
+}
