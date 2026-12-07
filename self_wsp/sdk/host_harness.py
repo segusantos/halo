@@ -892,19 +892,145 @@ class SelfWSPHostHarness:
             if ev.get("call") in ("diagnose_support", "infer_strategy", "eval_strategy_on_support", "introspect_layer_shifts")
         )
 
-        if not exec_res["ok"] or exec_res["plan"] is None:
+        return self.execute_validated_plan(
+            ep_rec=ep_rec,
+            exec_res=exec_res,
+            run_tag=run_tag,
+            anchor_name=anchor_name,
+            anchor_items=anchor_items,
+            gen_s=gen_s,
+            prog_s=prog_s,
+        )
+
+    @staticmethod
+    def _sanitize_error_for_repair(stage: str, errors: list[str]) -> str:
+        """Returns concise, sanitized error text (category + generated-code message; NEVER host paths/secrets)."""
+        cleaned = []
+        for err in errors[:3]:
+            s = re.sub(r"/(?:root|home|mnt|tmp|usr|workspace)/[^\s\"',:)]+", "<sandbox>", str(err))
+            cleaned.append(s[:240])
+        return f"[{stage}] " + " | ".join(cleaned)
+
+    def dry_run_program_with_format_check(
+        self,
+        ep_rec: dict[str, Any],
+        code: str,
+        *,
+        validate_format: bool = True,
+    ) -> dict[str, Any]:
+        """CPU-only OS-sandbox dry-run + D-only structural format validator (NEVER touches GPU or V!)."""
+        from self_wsp.sdk.practice_validator import validate_practice_prompts_against_d
+
+        t_prog = time.perf_counter()
+        if not code or not code.strip():
             return {
                 "ok": False,
-                "stage": exec_res["stage"],
-                "errors": exec_res["errors"],
+                "stage": "parse",
+                "errors": ["missing ```python block"],
+                "sanitized_feedback": (
+                    "[parse] Missing valid ```python ... ``` code block defining synthesize_adapter(env). "
+                    "Emit one complete, concise ```python ... ``` block (under 1400 tokens) and close it cleanly."
+                ),
+                "exec_res": None,
+                "format_check": None,
+                "program_s": round(time.perf_counter() - t_prog, 2),
+                "diag_calls": 0,
+            }
+
+        env = self.make_env(ep_rec)
+        exec_res = execute_programmer_code(code, env, timeout_seconds=90)
+        prog_s = round(time.perf_counter() - t_prog, 2)
+        diag_calls = sum(
+            1 for ev in exec_res.get("transcript", [])
+            if ev.get("call") in ("diagnose_support", "infer_strategy", "eval_strategy_on_support", "introspect_layer_shifts")
+        )
+
+        if not exec_res["ok"] or exec_res["plan"] is None:
+            raw_stage = exec_res.get("stage", "runtime")
+            norm_stage = "parse" if raw_stage in ("ast", "syntax", "no_code_block") else "runtime"
+            errs = list(exec_res.get("errors") or ["unknown execution error"])
+            return {
+                "ok": False,
+                "stage": norm_stage,
+                "errors": errs,
+                "sanitized_feedback": self._sanitize_error_for_repair(norm_stage, errs),
+                "exec_res": exec_res,
+                "format_check": None,
+                "program_s": prog_s,
+                "diag_calls": diag_calls,
+            }
+
+        plan: AdapterPlan = exec_res["plan"]
+        fmt_res: dict[str, Any] | None = None
+        if validate_format and plan.action == "run_micro_lora":
+            support_prompts = [x["prompt"] for x in ep_rec["D"]]
+            practice = plan.params.get("practice_prompts", [])
+            inc_d = bool(plan.params.get("include_d_support", True))
+            fmt_res = validate_practice_prompts_against_d(support_prompts, practice, include_d_support=inc_d)
+            if not fmt_res["ok"]:
+                d_samps = fmt_res.get("d_reference_samples_first2", [])
+                bad_samps = fmt_res.get("bad_practice_samples_first2", [])
+                fb = (
+                    f"[format] Practice prompts failed structural check against support D: {fmt_res['reason']}. "
+                    f"Inferred D contract: {json.dumps(fmt_res['contract'])}. "
+                    f"Example D prompts: {json.dumps(d_samps)}. "
+                    f"Example failing generated prompts: {json.dumps(bad_samps)}. "
+                    "Fix your generator so generated prompts match the exact syntax/keys/delimiters of support D."
+                )
+                return {
+                    "ok": False,
+                    "stage": "format",
+                    "errors": [fmt_res["reason"]],
+                    "sanitized_feedback": fb,
+                    "exec_res": exec_res,
+                    "format_check": fmt_res,
+                    "program_s": prog_s,
+                    "diag_calls": diag_calls,
+                }
+
+        return {
+            "ok": True,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "exec_res": exec_res,
+            "format_check": fmt_res,
+            "program_s": prog_s,
+            "diag_calls": diag_calls,
+        }
+
+    def execute_validated_plan(
+        self,
+        ep_rec: dict[str, Any],
+        exec_res: dict[str, Any],
+        run_tag: str,
+        anchor_name: str,
+        anchor_items: list[dict[str, Any]],
+        gen_s: float = 0.0,
+        prog_s: float = 0.0,
+    ) -> dict[str, Any]:
+        """Executes ONE final validated AdapterPlan (noop / compile_c1 / run_micro_lora) and scores with Reward v2."""
+        base_v = self.get_base_v_eval(ep_rec)
+        base_a = self.get_base_anchor_eval(anchor_name, anchor_items)
+        diag_calls = sum(
+            1 for ev in exec_res.get("transcript", [])
+            if ev.get("call") in ("diagnose_support", "infer_strategy", "eval_strategy_on_support", "introspect_layer_shifts")
+        )
+        if not exec_res.get("ok") or exec_res.get("plan") is None:
+            return {
+                "ok": False,
+                "stage": exec_res.get("stage", "runtime"),
+                "errors": exec_res.get("errors", ["invalid plan"]),
                 "action": "error",
-                "transcript": exec_res["transcript"],
+                "transcript": exec_res.get("transcript", []),
                 "base_V_acc": base_v["content_acc"],
                 "after_V_acc": base_v["content_acc"],
                 "delta_V_pp": 0.0,
                 "base_A_acc": base_a["content_acc"],
                 "after_A_acc": base_a["content_acc"],
                 "delta_A_pp": 0.0,
+                "base_V_vec": base_v["vec"],
+                "after_V_vec": base_v["vec"],
                 "reward": -0.5,
                 "reward_components": {"reward_version": REWARD_VERSION, "error_penalty": -0.5},
                 "diag_calls": diag_calls,
@@ -1122,6 +1248,8 @@ class SelfWSPHostHarness:
         anchor_items: list[dict[str, Any]],
         n_practice: int = 48,
         steps: int = 60,
+        validate_format: bool = False,
+        max_selfplay_attempts: int = 1,
     ) -> dict[str, Any]:
         """Strong deterministic 3-regime router (Codex's decisive fixed competitor!):
           - First diagnoses D; if base_acc >= 0.90 -> NO-OP.
@@ -1152,10 +1280,38 @@ class SelfWSPHostHarness:
 
         if ep_rec.get("spec_text"):
             action = "run_micro_lora"
-            prompts, sp_toks, sp_s = self._synthesize_llm_selfplay_prompts(ep_rec, n_target=n_practice)
-            extra_synth_s, extra_synth_toks = sp_s, sp_toks
+            from self_wsp.sdk.practice_validator import _check_single_prompt, infer_d_format_contract, validate_practice_prompts_against_d
+
+            support_prompts = [x["prompt"] for x in ep_rec["D"]]
+            contract = infer_d_format_contract(support_prompts) if validate_format else None
+            valid_pool: list[str] = []
+            seen_norm: set[str] = {" ".join(x.strip().split()) for x in support_prompts}
+            sp_toks_total = 0
+            sp_s_total = 0.0
+            attempts_used = 0
+            for att in range(max(1, int(max_selfplay_attempts))):
+                attempts_used += 1
+                need = max(n_practice - len(valid_pool), 12) if validate_format else n_practice
+                batch_p, b_toks, b_s = self._synthesize_llm_selfplay_prompts(ep_rec, n_target=need)
+                sp_toks_total += b_toks
+                sp_s_total += b_s
+                if not validate_format:
+                    valid_pool = batch_p
+                    break
+                for cand in batch_p:
+                    nk = " ".join(cand.strip().split())
+                    if nk in seen_norm:
+                        continue
+                    if not _check_single_prompt(cand, contract):
+                        seen_norm.add(nk)
+                        valid_pool.append(cand)
+                if len(valid_pool) >= n_practice:
+                    break
+            prompts = valid_pool[:n_practice]
+            fmt_report = validate_practice_prompts_against_d(support_prompts, prompts, include_d_support=True) if validate_format else None
+            extra_synth_s, extra_synth_toks = round(sp_s_total, 2), sp_toks_total
             params = {"practice_prompts": prompts, "steps": steps, "lr": 3e-4, "anchor_kl": 0.5, "rank": 16, "layer_band": "mid_late", "include_d_support": True}
-            transcript.append({"call": "fixed_llm_selfplay_micro_lora", "n_practice_prompts": len(prompts), "steps": steps, "sp_gen_s": sp_s})
+            transcript.append({"call": "fixed_llm_selfplay_micro_lora", "n_practice_prompts": len(prompts), "steps": steps, "sp_gen_s": extra_synth_s, "selfplay_attempts": attempts_used, "format_ok": (fmt_report["ok"] if fmt_report else None)})
             build_info = self._run_micro_lora_adapter(ep_rec, params, ad_dir)
             build_info["synth_s"] = round(build_info["synth_s"] + extra_synth_s, 2)
             build_info["synth_decode_tokens"] = int(build_info["synth_decode_tokens"]) + extra_synth_toks
