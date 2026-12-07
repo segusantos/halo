@@ -1,0 +1,124 @@
+{
+  "selected": "pooled",
+  "dev": {
+    "hybrid": {
+      "acc": 0.6984567901234567,
+      "strict": 0.6984567901234567,
+      "control": 1.0,
+      "net": 0.08433641975308641,
+      "invalid": 0,
+      "skip": 0.18055555555555555,
+      "harm": 0
+    },
+    "self": {
+      "acc": 0.5715277777777777,
+      "strict": 0.5715277777777777,
+      "control": 1.0,
+      "net": -0.0425925925925926,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    },
+    "direct": {
+      "acc": 0.5715277777777777,
+      "strict": 0.5715277777777777,
+      "control": 1.0,
+      "net": -0.0425925925925926,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    },
+    "distilled": {
+      "acc": 0.6885030864197531,
+      "strict": 0.6885030864197531,
+      "control": 1.0,
+      "net": 0.07438271604938272,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    },
+    "evolved": {
+      "acc": 0.6272376543209877,
+      "strict": 0.6272376543209877,
+      "control": 1.0,
+      "net": 0.013117283950617281,
+      "invalid": 0,
+      "skip": 0.8888888888888888,
+      "harm": 0
+    },
+    "refined": {
+      "acc": 0.7145061728395061,
+      "strict": 0.7145061728395061,
+      "control": 1.0,
+      "net": 0.1003858024691358,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    },
+    "pooled": {
+      "acc": 0.7158179012345679,
+      "strict": 0.7158179012345679,
+      "control": 1.0,
+      "net": 0.10169753086419754,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    },
+    "poolrl": {
+      "acc": 0.7146604938271606,
+      "strict": 0.7146604938271606,
+      "control": 1.0,
+      "net": 0.10054012345679011,
+      "invalid": 0,
+      "skip": 0,
+      "harm": 0
+    }
+  },
+  "fixed": "residual",
+  "by_mode": {
+    "ids": "residual",
+    "named": "fit-clean(X)-1-48"
+  },
+  "evolved_fixed": "def edit(X, Y, L):\n    return protect(ridge(clean(X), sub(Y, sub(L, scale(Y, 16))), 0.1))",
+  "threshold": 1.05,
+  "pooled_fixed": "def edit(X, Y, L):\n    return protect(ridge(clean(X), add(sub(Y, sub(L, relative(scale(Y, 16)))), add(Y, scale(Y, 4))), 0.1))",
+  "pooled_mode": {
+    "ids": "def edit(X, Y, L):\n    return ridge(relative(clean(X)), sub(scale(Y, 16), relative(L)), 0.01)",
+    "named": "def edit(X, Y, L):\n    return ridge(clean(X), sub(scale(Y, 16), L), 0.5)"
+  },
+  "time_utc": "2026-12-07T05:05:14.978668+00:00",
+  "sha256": {
+    "protocol.md": "586ffc801dc4f6e4d8be825460b03b9cd10c6ab31f2cf430f5135446f5e6dedc",
+    "prepared/episodes.json": "87b62133195758e632c128c2fbaa74e7edb78bd7b5d212256271f1f6252c265c",
+    "../../../../self_wsp/routing/analysis_report.py": "1218585bbebcab1a29532b760a104651c491e7f85bdd7d3ad304754b76e10c23",
+    "../../../../self_wsp/routing/audit.py": "5089e6721bd29c271fa634257bd7ad4740e1f295dd67154790d755b9320ae8eb",
+    "../../../../self_wsp/routing/combine.py": "831714beaf7e4c727801ea64fa0c0a240551d0e0eea0b3f40c5bf4a7ea1c198e",
+    "../../../../self_wsp/routing/download.py": "07679dcc0ea20de90137117fa2658f3f840c2ca13685cc6da47656547839d7d9",
+    "../../../../self_wsp/routing/episodes.py": "335a6884e63a80d9f48e2cb2776c2deb1099106f12914bab6574d59e8d438643",
+    "../../../../self_wsp/routing/evaluate.py": "bcb4661a48c4d1a9ae7bba37f4907cb9ed27e71c59ad405ee8cd47b6c596015f",
+    "../../../../self_wsp/routing/evolve.py": "8846c07765acc2b91a3a9b0e66df705ac70b285ab3f39dc7706535471773bb3e",
+    "../../../../self_wsp/routing/features.py": "41a949b51b95f14c562e9e8e2a24f820daa599be0dd069e43073b8dc26dd17fc",
+    "../../../../self_wsp/routing/freeze.py": "137b8550fc765468ce675b7ed7894765c03905aac209f2f702cdfda7fdbdacde",
+    "../../../../self_wsp/routing/game.py": "7cbd16ab0830f41e732c5d56a1a964a107145841078df7a95b6f4690d4e6c74a",
+    "../../../../self_wsp/routing/generate.py": "ebe6c2d036a4cac1e5e0bf75ee810ae441dffcc37f4828939be3d977b7c5553f",
+    "../../../../self_wsp/routing/judge.py": "b5c52bf12b3c7f70e466263bacd9d7f9508e3b842a3d7683fcb7473251fa8284",
+    "../../../../self_wsp/routing/language.py": "ce9f8c47e76a0b0ee617dd3095eb1139bb41999d403322dcbbd165083686f477",
+    "../../../../self_wsp/routing/measure.py": "46f7db941cf3950f134981a1b9fb6268009291cad2d30dbb5e11b3d598c68a87",
+    "../../../../self_wsp/routing/pool.py": "732d02d4a35ee82d14d1da2113a9271265355e5482305536888c0d0b25b1f9e9",
+    "../../../../self_wsp/routing/publish_data.py": "47c2a4ab400289ca9128169cadf895f20f2459ff4abc82e980fe294323c0ff98",
+    "../../../../self_wsp/routing/reproduce.py": "299f5c532d7a5a048228fc082964751ec1d231302a70508002fa6dbeead36bca",
+    "../../../../self_wsp/routing/select_data.py": "9fcdf2d90cb5ef92facd4c4f76c913e2e35d6b882639b3fa1b4e8a00d5f5229a",
+    "../../../../self_wsp/routing/serving.py": "c40ce8e693fe2454285b654b8432e483286a6834f1b090177f8240105e9365fb",
+    "../../../../self_wsp/routing/test_game.py": "bc9d8f14de0e383222ba14ec79a5db4ddcf2ff3974f95cc08adfe6b6187e6c59",
+    "../../../../self_wsp/routing/train.py": "b44fe24eaf29962a13f5896d02ce06ae668136371d0646d51ffeec604ac2e7c6",
+    "../../../../self_wsp/routing/verify.py": "b7066d3b795c3622e292e1d2d6426ee0e67c8d357fff061511f3ed6b530bf02f",
+    "metrics-hybrid.json": "2985022a8540c365805be7b26198db5474b275b09e5231af79521e39af1623e2",
+    "metrics-self.json": "9d2351660c03be0f7f04a7aeb934d6321bc5d808dacdf2d301a7f0c827011546",
+    "metrics-direct.json": "ec6bc802255566cd04a52b22b3fc59ccd5a9d884eec0384c7b8b77f825a53b7b",
+    "metrics-distilled.json": "1edc642d7fd50b5809a4e5a8ace0ab3789a2fa70c76d880b8128f861ea04a3d1",
+    "metrics-evolved.json": "c24d4ff3cbc968e0059313f1055dd8f32b9c4382177d06ae42dc34727c8157eb",
+    "metrics-refined.json": "d36a4bb1f184c4816f3a299757103fdd0c0cd7c1e24ef766cc30f267de9e50a9",
+    "metrics-pooled.json": "e047a3fd254af849c3d459f714164f6b896c1d365ddc9a75c97499b8ed89b1f5",
+    "metrics-poolrl.json": "96ac56dd3467774ef212938cc7f60d7a1ad48b492a88762a9dc9873d6339ec86"
+  }
+}
