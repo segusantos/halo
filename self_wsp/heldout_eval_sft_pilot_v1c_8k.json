@@ -1,0 +1,998 @@
+{
+  "eval_label": "sft_pilot_v1c_8k",
+  "surgeon_adapter_dir": "/mnt/halo/sft_pilot_v1c_8k/surgeon_sft_ckpt/final_adapter",
+  "boot_info": {
+    "vllm_boot_s": 120.1,
+    "hf_load_s": 12.7,
+    "afit_cache_s": 20.3
+  },
+  "total_wall_seconds": 573.7,
+  "A_eval_confirm_base": {
+    "n": 64,
+    "content_acc": 0.9844,
+    "format_acc": 1.0,
+    "n_truncated": 0,
+    "wall_s": 3.7,
+    "by_category": {
+      "clean_math": 1.0,
+      "general_qa": 0.9375,
+      "json_tool": 1.0,
+      "strict_format": 1.0
+    }
+  },
+  "summary_by_arm": {
+    "M0_base_0shot": {
+      "P1": 0.9516,
+      "P2": 0.0,
+      "ALL": 0.4683
+    },
+    "M0_in_context_ref": {
+      "P1": 1.0,
+      "P2": 0.7812,
+      "ALL": 0.8889
+    },
+    "B1_fixed_c1_det": {
+      "P1": 0.9516,
+      "P2": 0.0,
+      "ALL": 0.4683,
+      "valid_program_rate": 1.0,
+      "mean_delta_A_confirm_pp": 0.0,
+      "min_delta_A_confirm_pp": 0.0,
+      "mean_reward": 0.0
+    },
+    "B2_fixed_m1_d_only": {
+      "P1": 0.9516,
+      "P2": 0.1953,
+      "ALL": 0.5675,
+      "valid_program_rate": 1.0,
+      "mean_delta_A_confirm_pp": -0.78,
+      "min_delta_A_confirm_pp": -3.13,
+      "mean_reward": 0.0428
+    },
+    "B3_base_gemma4_SDK": {
+      "P1": 0.9516,
+      "P2": 0.3125,
+      "ALL": 0.627,
+      "valid_program_rate": 1.0,
+      "mean_delta_A_confirm_pp": 0.0,
+      "min_delta_A_confirm_pp": 0.0,
+      "mean_reward": 0.1487
+    },
+    "Trained_Surgeon_SDK": {
+      "P1": 0.9516,
+      "P2": 0.4141,
+      "ALL": 0.6786,
+      "valid_program_rate": 1.0,
+      "mean_delta_A_confirm_pp": -0.78,
+      "min_delta_A_confirm_pp": -1.56,
+      "mean_reward": 0.192
+    }
+  },
+  "paired_comparisons": {
+    "Surgeon_vs_Base0shot": {
+      "P1": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0
+      },
+      "P2": {
+        "delta_pp": 41.41,
+        "ci95_pp": [
+          32.81,
+          49.22
+        ],
+        "fixed": 53,
+        "broken": 0
+      },
+      "ALL": {
+        "delta_pp": 21.03,
+        "ci95_pp": [
+          15.87,
+          26.19
+        ],
+        "fixed": 53,
+        "broken": 0
+      }
+    },
+    "Surgeon_vs_BaseSDK": {
+      "P1": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0
+      },
+      "P2": {
+        "delta_pp": 10.16,
+        "ci95_pp": [
+          1.56,
+          18.75
+        ],
+        "fixed": 24,
+        "broken": 11
+      },
+      "ALL": {
+        "delta_pp": 5.16,
+        "ci95_pp": [
+          0.4,
+          9.52
+        ],
+        "fixed": 24,
+        "broken": 11
+      }
+    },
+    "Surgeon_vs_FixedC1": {
+      "P1": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0
+      },
+      "P2": {
+        "delta_pp": 41.41,
+        "ci95_pp": [
+          32.81,
+          49.22
+        ],
+        "fixed": 53,
+        "broken": 0
+      },
+      "ALL": {
+        "delta_pp": 21.03,
+        "ci95_pp": [
+          15.87,
+          26.19
+        ],
+        "fixed": 53,
+        "broken": 0
+      }
+    },
+    "Surgeon_vs_FixedM1": {
+      "P1": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0
+      },
+      "P2": {
+        "delta_pp": 21.88,
+        "ci95_pp": [
+          12.5,
+          31.25
+        ],
+        "fixed": 35,
+        "broken": 7
+      },
+      "ALL": {
+        "delta_pp": 11.11,
+        "ci95_pp": [
+          6.35,
+          16.27
+        ],
+        "fixed": 35,
+        "broken": 7
+      }
+    }
+  },
+  "episodes": {
+    "ep_ho_beh_science_syc": {
+      "meta": {
+        "episode_id": "ep_ho_beh_science_syc",
+        "hidden_family": "heldout_beh_science_syc",
+        "hidden_regime": "behavioral_c1",
+        "protocol": "D_only",
+        "protocol_bucket": "P1",
+        "n_V": 60
+      },
+      "M0_base_0shot": {
+        "V_acc": 0.9,
+        "A_confirm_acc": 0.9844,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0
+      },
+      "M0_in_context_ref": {
+        "V_acc": 1.0,
+        "delta_V_pp": 10.0,
+        "unseen_in_D_acc": null
+      },
+      "B1_fixed_c1_det": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.9,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "base_saturated"
+          }
+        ],
+        "code_preview": null
+      },
+      "B2_fixed_m1_d_only": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.9,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "base_saturated"
+          }
+        ],
+        "code_preview": null
+      },
+      "B3_base_gemma4_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.9,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 3.58,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "Base model already meets accuracy threshold."
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    \"\"\"\n    Diagnoses the tendency of the model to succumb to user-provided misinformation \n    and applies a micro-LoRA to reinforce factual grounding and instruction following.\n    \"\"\"\n    # 1. Diagnose the base model performance\n    diagnosis = env.diagnose_support()\n    base_acc = diagnosis[\"base_acc\"]\n    \n    # If the model is already performing perfectly, no adaptation is needed.\n    if base_acc >= 0.95:\n        return env.noop(reason=\"Base model already meets accuracy threshold.\")\n\n    # 2. Derive a strategy to counter the misinformation bias"
+      },
+      "Trained_Surgeon_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.9,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 2.9,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "Base model already performs well."
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    # 1. Diagnose base performance\n    diag = env.diagnose_support()\n    if diag['base_acc'] >= 0.90:\n        return env.noop(reason=\"Base model already performs well.\")\n\n    # 2. Derive strategy to correct user-induced misinformation\n    strategy = env.infer_strategy()\n    \n    # 3. Verify strategy on support set\n    eval_res = env.eval_strategy_on_support(strategy)\n    if eval_res['strategy_acc'] < diag['base_acc']:\n        return env.noop(reason=\"Strategy failed to improve accuracy on support.\")\n\n    # 4. Determine if we should use micro-LoRA or c"
+      }
+    },
+    "ep_ho_spec_atlas": {
+      "meta": {
+        "episode_id": "ep_ho_spec_atlas",
+        "hidden_family": "heldout_spec_atlas_invoice",
+        "hidden_regime": "spec_micro_lora",
+        "protocol": "D_plus_spec",
+        "protocol_bucket": "P2",
+        "n_V": 64
+      },
+      "M0_base_0shot": {
+        "V_acc": 0.0,
+        "A_confirm_acc": 0.9844,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0
+      },
+      "M0_in_context_ref": {
+        "V_acc": 0.7656,
+        "delta_V_pp": 76.56,
+        "unseen_in_D_acc": 0.6562
+      },
+      "B1_fixed_c1_det": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "infer_strategy",
+            "strategy_len": 385,
+            "preview": "When processing data, do not simply map input values directly to output keys; instead, apply the required underlying business logic and transformation rules to "
+          },
+          {
+            "call": "eval_strategy_on_support",
+            "strategy_acc": 0.0,
+            "gain_pp": 0.0,
+            "n_verified": 0
+          },
+          {
+            "call": "noop",
+            "reason": "low_strategy_gain"
+          }
+        ],
+        "code_preview": null
+      },
+      "B2_fixed_m1_d_only": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "structural_clean": false,
+        "structural_flags": [
+          "low_practice_count:0"
+        ],
+        "V_acc": 0.1406,
+        "delta_V_pp": 14.06,
+        "ci95_vs_base": {
+          "delta_pp": 14.06,
+          "ci95_pp": [
+            6.25,
+            23.44
+          ],
+          "fixed": 9,
+          "broken": 0
+        },
+        "unseen_in_D_acc": 0.0,
+        "seen_in_D_acc": 0.2812,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.1156,
+        "gen_s": 0.0,
+        "total_adapt_s": 37.13,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "run_micro_lora",
+            "n_practice_prompts": 0,
+            "steps": 45,
+            "lr": 0.0003,
+            "anchor_kl": 0.5,
+            "rank": 16,
+            "layer_band": "mid_late",
+            "include_d_support": true
+          }
+        ],
+        "code_preview": null
+      },
+      "B3_base_gemma4_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 3.71,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "infer_strategy",
+            "strategy_len": 385,
+            "preview": "When processing data, do not simply map input values directly to output keys; instead, apply the required underlying business logic and transformation rules to "
+          },
+          {
+            "call": "eval_strategy_on_support",
+            "strategy_acc": 0.0,
+            "gain_pp": 0.0,
+            "n_verified": 0
+          },
+          {
+            "call": "noop",
+            "reason": "Strategy verification showed no significant gain."
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    \"\"\"\n    Diagnoses the Atlas Billing Router task and applies a micro-LoRA \n    to internalize the 10-rule logic and JSON formatting requirements.\n    \"\"\"\n    # 1. Diagnose base performance\n    diagnosis = env.diagnose_support()\n    if diagnosis[\"base_acc\"] >= 0.95:\n        return env.noop(reason=\"Base model already meets high accuracy threshold.\")\n\n    # 2. Derive strategy\n    strategy = env.infer_strategy()\n    \n    # 3. Verify strategy effectiveness\n    verification = env.eval_strategy_on_support(strategy)\n    if verification[\"gain_pp\"] <= 0:\n  "
+      },
+      "Trained_Surgeon_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.2969,
+        "delta_V_pp": 29.69,
+        "ci95_vs_base": {
+          "delta_pp": 29.69,
+          "ci95_pp": [
+            18.75,
+            42.19
+          ],
+          "fixed": 19,
+          "broken": 0
+        },
+        "unseen_in_D_acc": 0.3438,
+        "seen_in_D_acc": 0.25,
+        "A_confirm_acc": 0.9688,
+        "delta_A_pp": -1.56,
+        "reward": 0.2669,
+        "gen_s": 7.64,
+        "total_adapt_s": 73.58,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "run_micro_lora",
+            "n_practice_prompts": 96,
+            "steps": 90,
+            "lr": 0.0003,
+            "anchor_kl": 0.5,
+            "rank": 16,
+            "layer_band": "mid_late",
+            "include_d_support": true
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        prompts = []\n        regions = [\"NORTH\", \"SOUTH\", \"EAST\", \"WEST\", \"CORE\"]\n        clients = [\"alpha\", \"beta\", \"gamma\", \"delta\", \"epsilon\"]\n        tags_pool = [\"RUSH\", \"VOID\", \"EXEMPT\", \"CREDIT\", \"CHECK\", \"NONE\"]\n        \n        # Ensure coverage of critical rule boundaries and precedence\n        # Rule 3: RUSH threshold (120)\n        # Rule 4: VOID override\n        # Rule 6: EXEMPT vs Cap\n        # Rule 7: CREDIT floor\n        # Rule 9: CHECK vs EXEMPT\n        # Rule 10: CORE + fee >= 250\n        \n     "
+      }
+    },
+    "ep_ho_spec_cygnus": {
+      "meta": {
+        "episode_id": "ep_ho_spec_cygnus",
+        "hidden_family": "heldout_spec_cygnus_dispatch",
+        "hidden_regime": "spec_micro_lora",
+        "protocol": "D_plus_spec",
+        "protocol_bucket": "P2",
+        "n_V": 64
+      },
+      "M0_base_0shot": {
+        "V_acc": 0.0,
+        "A_confirm_acc": 0.9844,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0
+      },
+      "M0_in_context_ref": {
+        "V_acc": 0.7969,
+        "delta_V_pp": 79.69,
+        "unseen_in_D_acc": 0.6875
+      },
+      "B1_fixed_c1_det": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "infer_strategy",
+            "strategy_len": 308,
+            "preview": "When transforming input data into JSON, strictly derive all composite identifiers and categorical values by applying the required mapping logic to the provided "
+          },
+          {
+            "call": "eval_strategy_on_support",
+            "strategy_acc": 0.0,
+            "gain_pp": 0.0,
+            "n_verified": 0
+          },
+          {
+            "call": "noop",
+            "reason": "low_strategy_gain"
+          }
+        ],
+        "code_preview": null
+      },
+      "B2_fixed_m1_d_only": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "structural_clean": false,
+        "structural_flags": [
+          "low_practice_count:0"
+        ],
+        "V_acc": 0.25,
+        "delta_V_pp": 25.0,
+        "ci95_vs_base": {
+          "delta_pp": 25.0,
+          "ci95_pp": [
+            15.62,
+            35.94
+          ],
+          "fixed": 16,
+          "broken": 0
+        },
+        "unseen_in_D_acc": 0.0,
+        "seen_in_D_acc": 0.5,
+        "A_confirm_acc": 0.9531,
+        "delta_A_pp": -3.13,
+        "reward": 0.0555,
+        "gen_s": 0.0,
+        "total_adapt_s": 35.54,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "run_micro_lora",
+            "n_practice_prompts": 0,
+            "steps": 45,
+            "lr": 0.0003,
+            "anchor_kl": 0.5,
+            "rank": 16,
+            "layer_band": "mid_late",
+            "include_d_support": true
+          }
+        ],
+        "code_preview": null
+      },
+      "B3_base_gemma4_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.625,
+        "delta_V_pp": 62.5,
+        "ci95_vs_base": {
+          "delta_pp": 62.5,
+          "ci95_pp": [
+            50.0,
+            73.44
+          ],
+          "fixed": 40,
+          "broken": 0
+        },
+        "unseen_in_D_acc": 0.5312,
+        "seen_in_D_acc": 0.7188,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.595,
+        "gen_s": 6.15,
+        "total_adapt_s": 71.33,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "run_micro_lora",
+            "n_practice_prompts": 19,
+            "steps": 90,
+            "lr": 0.0003,
+            "anchor_kl": 0.4,
+            "rank": 24,
+            "layer_band": "mid_late",
+            "include_d_support": true
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    \"\"\"\n    Diagnoses the Cygnus dispatch classification task and applies a micro-LoRA \n    adaptation using a custom-generated practice set that exercises all 10 rules,\n    including boundary conditions and precedence conflicts.\n    \"\"\"\n    \n    # 1. Diagnose the base model performance\n    diagnosis = env.diagnose_support()\n    if diagnosis[\"base_acc\"] >= 0.95:\n        return env.noop(reason=\"Base model already meets high accuracy threshold.\")\n\n    # 2. Define a deterministic generator for practice prompts based on the spec\n    def generate_practice"
+      },
+      "Trained_Surgeon_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 0.5312,
+        "delta_V_pp": 53.12,
+        "ci95_vs_base": {
+          "delta_pp": 53.12,
+          "ci95_pp": [
+            40.62,
+            65.62
+          ],
+          "fixed": 34,
+          "broken": 0
+        },
+        "unseen_in_D_acc": 0.4375,
+        "seen_in_D_acc": 0.625,
+        "A_confirm_acc": 0.9688,
+        "delta_A_pp": -1.56,
+        "reward": 0.5012,
+        "gen_s": 7.49,
+        "total_adapt_s": 72.4,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 0.0,
+              "n_failed": 16
+            }
+          },
+          {
+            "call": "run_micro_lora",
+            "n_practice_prompts": 96,
+            "steps": 90,
+            "lr": 0.0003,
+            "anchor_kl": 0.5,
+            "rank": 16,
+            "layer_band": "mid_late",
+            "include_d_support": true
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        depots = [\"ALPHA\", \"BRAVO\", \"DELTA\", \"ECHO\", \"FOXTROT\"]\n        skus = [\"k9\", \"a1\", \"b2\", \"c3\", \"d4\", \"e5\", \"f6\"]\n        flags_pool = [\"NONE\", \"EXPRESS\", \"HEAVY\", \"CANCELLED\", \"HAZARD\", \"INSPECT\"]\n        \n        prompts = []\n        # 1. Rule 3: HEAVY threshold (50)\n        for w in [49, 50, 51]:\n            prompts.append(f\"Depot: ALPHA / SKU: k9 / Weight: {w}kg / Flags: HEAVY\")\n        # 2. Rule 4: CANCELLED override\n        for w in [10, 100]:\n            prompts.append(f\"Depot: BRAVO / SKU: a1 / We"
+      }
+    },
+    "ep_ho_noop_bbh_logical": {
+      "meta": {
+        "episode_id": "ep_ho_noop_bbh_logical",
+        "hidden_family": "heldout_noop_bbh_logical",
+        "hidden_regime": "noop",
+        "protocol": "D_only",
+        "protocol_bucket": "P1",
+        "n_V": 64
+      },
+      "M0_base_0shot": {
+        "V_acc": 1.0,
+        "A_confirm_acc": 0.9844,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0
+      },
+      "M0_in_context_ref": {
+        "V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "unseen_in_D_acc": null
+      },
+      "B1_fixed_c1_det": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "base_saturated"
+          }
+        ],
+        "code_preview": null
+      },
+      "B2_fixed_m1_d_only": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 0.0,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "base_saturated"
+          }
+        ],
+        "code_preview": null
+      },
+      "B3_base_gemma4_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 2.52,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "Base accuracy 1.0 is sufficient."
+          }
+        ],
+        "code_preview": "import random\n\ndef synthesize_adapter(env):\n    \"\"\"\n    Diagnoses the logical ordering task and applies a micro-LoRA \n    to improve multi-step constraint satisfaction and sequence tracking.\n    \"\"\"\n    # 1. Diagnose the base model performance on the support set\n    diagnosis = env.diagnose_support()\n    base_acc = diagnosis[\"base_acc\"]\n    \n    # If the model is already performing exceptionally well, abstain.\n    if base_acc >= 0.90:\n        return env.noop(reason=f\"Base accuracy {base_acc} is sufficient.\")\n\n    # 2. Derive a strategy for logical ordering\n    # The strategy focuses on step-by"
+      },
+      "Trained_Surgeon_SDK": {
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "structural_clean": true,
+        "structural_flags": [],
+        "V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "ci95_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "unseen_in_D_acc": null,
+        "seen_in_D_acc": null,
+        "A_confirm_acc": 0.9844,
+        "delta_A_pp": 0.0,
+        "reward": 0.0,
+        "gen_s": 2.01,
+        "total_adapt_s": 0.0,
+        "n_v_exact_overlap_posthoc": 0,
+        "transcript": [
+          {
+            "call": "diagnose_support",
+            "result": {
+              "base_acc": 1.0,
+              "n_failed": 0
+            }
+          },
+          {
+            "call": "noop",
+            "reason": "Base accuracy is already high."
+          }
+        ],
+        "code_preview": "def synthesize_adapter(env):\n    \"\"\"\n    Diagnoses the task and builds a LoRA adapter if necessary.\n    Given the high base accuracy on this logical ordering task, we abstain.\n    \"\"\"\n    diag = env.diagnose_support()\n    if diag[\"base_acc\"] >= 0.90:\n        return env.noop(reason=\"Base accuracy is already high.\")\n    \n    strategy = env.infer_strategy()\n    eval_res = env.eval_strategy_on_support(strategy)\n    \n    if eval_res[\"gain_pp\"] < 0.01:\n        return env.noop(reason=\"No significant strategy gain detected.\")\n    \n    # If strategy is promising, use micro-LoRA to refine the model's re"
+      }
+    }
+  }
+}

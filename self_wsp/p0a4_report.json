@@ -1,0 +1,702 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "timing": {
+    "total_wall_s": 660.8,
+    "vllm_boot1_s": 192.1,
+    "hf_load_s": 8.16,
+    "vllm_boot2_s": 100.1,
+    "vram_after_hf_gib": 0.13
+  },
+  "A_eval_base_0shot": {
+    "n": 64,
+    "n_errors": 0,
+    "n_truncated": 1,
+    "constraint_acc": 0.9688,
+    "semantic_acc": 0.9531,
+    "content_acc": 0.9531,
+    "mean_prompt_tokens": 60.6,
+    "mean_completion_tokens": 111.9,
+    "wall_s": 5.01,
+    "log_file": "/mnt/halo/p0a4_probe/logs/aeval__base_0shot.jsonl",
+    "by_category": {
+      "clean_math": 0.9375,
+      "general_qa": 0.9375,
+      "strict_format": 0.9375,
+      "json_tool": 1.0
+    }
+  },
+  "synth_summary": {
+    "spec_dsl_ledger": {
+      "synth_wall_s": 29.71,
+      "synth_decode_tokens": 46333,
+      "n_d1": 15,
+      "n_selfplay": 48
+    },
+    "spec_record_transform": {
+      "synth_wall_s": 11.52,
+      "synth_decode_tokens": 4899,
+      "n_d1": 13,
+      "n_selfplay": 48
+    },
+    "strict_negation_constraints": {
+      "synth_wall_s": 6.01,
+      "synth_decode_tokens": 1838,
+      "n_d1": 13,
+      "n_selfplay": 34
+    }
+  },
+  "tasks": {
+    "spec_dsl_ledger": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 62.3,
+        "mean_completion_tokens": 382.2,
+        "wall_s": 12.82,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__base_0shot.jsonl",
+        "seen_clause_acc": 0.0,
+        "unseen_clause_acc": 0.0
+      },
+      "naive_sft_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 5,
+        "constraint_acc": 0.95,
+        "semantic_acc": 0.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 62.3,
+        "mean_completion_tokens": 686.8,
+        "wall_s": 29.15,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__naive_sft_16__V.jsonl",
+        "seen_clause_acc": 0.0,
+        "unseen_clause_acc": 0.0,
+        "load_ms": 25.8,
+        "train_meta": {
+          "adapter_id": "spec_dsl_ledger__naive_sft_16",
+          "task_key": "spec_dsl_ledger",
+          "method_name": "naive_sft_16",
+          "n_train_examples": 15,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.0,
+          "train_s": 12.87,
+          "loss_start": 1.4858,
+          "loss_end": 0.0916,
+          "mean_anchor_kl": 0.0,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_dsl_ledger__naive_sft_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.413
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 0,
+          "constraint_acc": 1.0,
+          "semantic_acc": 0.9844,
+          "content_acc": 0.9844,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 108.2,
+          "wall_s": 5.45,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__naive_sft_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 1.0,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 3.12,
+          "ci95_pp": [
+            0.0,
+            9.38
+          ],
+          "fixed": 2,
+          "broken": 0
+        }
+      },
+      "surgical_anchor_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 72,
+        "constraint_acc": 0.28,
+        "semantic_acc": 0.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 62.3,
+        "mean_completion_tokens": 925.8,
+        "wall_s": 38.04,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__surgical_anchor_16__V.jsonl",
+        "seen_clause_acc": 0.0,
+        "unseen_clause_acc": 0.0,
+        "load_ms": 21.7,
+        "train_meta": {
+          "adapter_id": "spec_dsl_ledger__surgical_anchor_16",
+          "task_key": "spec_dsl_ledger",
+          "method_name": "surgical_anchor_16",
+          "n_train_examples": 15,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 13.2,
+          "loss_start": 1.4858,
+          "loss_end": 0.2133,
+          "mean_anchor_kl": 0.1682,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_dsl_ledger__surgical_anchor_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 4.824
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9844,
+          "semantic_acc": 0.9844,
+          "content_acc": 0.9844,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 108.3,
+          "wall_s": 4.39,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__surgical_anchor_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 1.0,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 3.12,
+          "ci95_pp": [
+            0.0,
+            9.38
+          ],
+          "fixed": 2,
+          "broken": 0
+        }
+      },
+      "surgical_selfplay_anchor": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 7,
+        "constraint_acc": 0.93,
+        "semantic_acc": 0.04,
+        "content_acc": 0.04,
+        "mean_prompt_tokens": 62.3,
+        "mean_completion_tokens": 684.3,
+        "wall_s": 29.35,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__surgical_selfplay_anchor__V.jsonl",
+        "seen_clause_acc": 0.02,
+        "unseen_clause_acc": 0.06,
+        "load_ms": 30.6,
+        "train_meta": {
+          "adapter_id": "spec_dsl_ledger__surgical_selfplay_anchor",
+          "task_key": "spec_dsl_ledger",
+          "method_name": "surgical_selfplay_anchor",
+          "n_train_examples": 63,
+          "steps": 45,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 22.95,
+          "loss_start": 1.4756,
+          "loss_end": 0.1497,
+          "mean_anchor_kl": 0.1249,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_dsl_ledger__surgical_selfplay_anchor",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 6.225
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9844,
+          "semantic_acc": 0.9688,
+          "content_acc": 0.9688,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 108.7,
+          "wall_s": 4.33,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_dsl_ledger__surgical_selfplay_anchor__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 4.0,
+          "ci95_pp": [
+            1.0,
+            8.0
+          ],
+          "fixed": 4,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 1.56,
+          "ci95_pp": [
+            0.0,
+            4.69
+          ],
+          "fixed": 1,
+          "broken": 0
+        }
+      }
+    },
+    "spec_record_transform": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 74.3,
+        "mean_completion_tokens": 48.5,
+        "wall_s": 1.61,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__base_0shot.jsonl",
+        "seen_clause_acc": 0.0,
+        "unseen_clause_acc": 0.0
+      },
+      "naive_sft_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.24,
+        "content_acc": 0.24,
+        "mean_prompt_tokens": 74.3,
+        "mean_completion_tokens": 35.2,
+        "wall_s": 1.46,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__naive_sft_16__V.jsonl",
+        "seen_clause_acc": 0.42,
+        "unseen_clause_acc": 0.06,
+        "load_ms": 33.4,
+        "train_meta": {
+          "adapter_id": "spec_record_transform__naive_sft_16",
+          "task_key": "spec_record_transform",
+          "method_name": "naive_sft_16",
+          "n_train_examples": 13,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.0,
+          "train_s": 7.24,
+          "loss_start": 2.6299,
+          "loss_end": 0.0224,
+          "mean_anchor_kl": 0.0,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_record_transform__naive_sft_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 4.399
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "constraint_acc": 0.9375,
+          "semantic_acc": 0.9219,
+          "content_acc": 0.9219,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 111.8,
+          "wall_s": 4.41,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__naive_sft_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 24.0,
+          "ci95_pp": [
+            16.0,
+            33.0
+          ],
+          "fixed": 24,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -7.81,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 2
+        }
+      },
+      "surgical_anchor_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.21,
+        "content_acc": 0.21,
+        "mean_prompt_tokens": 74.3,
+        "mean_completion_tokens": 35.1,
+        "wall_s": 1.47,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__surgical_anchor_16__V.jsonl",
+        "seen_clause_acc": 0.4,
+        "unseen_clause_acc": 0.02,
+        "load_ms": 37.1,
+        "train_meta": {
+          "adapter_id": "spec_record_transform__surgical_anchor_16",
+          "task_key": "spec_record_transform",
+          "method_name": "surgical_anchor_16",
+          "n_train_examples": 13,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 10.4,
+          "loss_start": 2.6299,
+          "loss_end": 0.0313,
+          "mean_anchor_kl": 0.1738,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_record_transform__surgical_anchor_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 4.131
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9688,
+          "content_acc": 0.9688,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 107.2,
+          "wall_s": 4.34,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__surgical_anchor_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 1.0,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 21.0,
+          "ci95_pp": [
+            13.0,
+            29.0
+          ],
+          "fixed": 21,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 1.56,
+          "ci95_pp": [
+            0.0,
+            4.69
+          ],
+          "fixed": 1,
+          "broken": 0
+        }
+      },
+      "surgical_selfplay_anchor": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.42,
+        "content_acc": 0.42,
+        "mean_prompt_tokens": 74.3,
+        "mean_completion_tokens": 34.5,
+        "wall_s": 1.48,
+        "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__surgical_selfplay_anchor__V.jsonl",
+        "seen_clause_acc": 0.54,
+        "unseen_clause_acc": 0.3,
+        "load_ms": 50.1,
+        "train_meta": {
+          "adapter_id": "spec_record_transform__surgical_selfplay_anchor",
+          "task_key": "spec_record_transform",
+          "method_name": "surgical_selfplay_anchor",
+          "n_train_examples": 61,
+          "steps": 45,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 19.66,
+          "loss_start": 3.8747,
+          "loss_end": 0.0314,
+          "mean_anchor_kl": 0.0793,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/spec_record_transform__surgical_selfplay_anchor",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.8
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 106.5,
+          "wall_s": 4.27,
+          "log_file": "/mnt/halo/p0a4_probe/logs/spec_record_transform__surgical_selfplay_anchor__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 42.0,
+          "ci95_pp": [
+            32.0,
+            51.0
+          ],
+          "fixed": 42,
+          "broken": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 1
+        }
+      }
+    },
+    "strict_negation_constraints": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.78,
+        "semantic_acc": 0.92,
+        "content_acc": 0.76,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.2,
+        "wall_s": 0.67,
+        "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__base_0shot.jsonl"
+      },
+      "naive_sft_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.75,
+        "semantic_acc": 0.93,
+        "content_acc": 0.71,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.5,
+        "wall_s": 0.89,
+        "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__naive_sft_16__V.jsonl",
+        "load_ms": 27.8,
+        "train_meta": {
+          "adapter_id": "strict_negation_constraints__naive_sft_16",
+          "task_key": "strict_negation_constraints",
+          "method_name": "naive_sft_16",
+          "n_train_examples": 13,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.0,
+          "train_s": 6.87,
+          "loss_start": 0.7561,
+          "loss_end": 0.0039,
+          "mean_anchor_kl": 0.0,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/strict_negation_constraints__naive_sft_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 3.316
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.1,
+          "wall_s": 4.33,
+          "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__naive_sft_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -13.0,
+            3.0
+          ],
+          "fixed": 6,
+          "broken": 11
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 1
+        }
+      },
+      "surgical_anchor_16": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.79,
+        "semantic_acc": 0.92,
+        "content_acc": 0.75,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.5,
+        "wall_s": 0.93,
+        "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__surgical_anchor_16__V.jsonl",
+        "load_ms": 23.0,
+        "train_meta": {
+          "adapter_id": "strict_negation_constraints__surgical_anchor_16",
+          "task_key": "strict_negation_constraints",
+          "method_name": "surgical_anchor_16",
+          "n_train_examples": 13,
+          "steps": 25,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 10.47,
+          "loss_start": 0.7561,
+          "loss_end": 0.0047,
+          "mean_anchor_kl": 0.1164,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/strict_negation_constraints__surgical_anchor_16",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 3.229
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.0,
+          "wall_s": 4.38,
+          "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__surgical_anchor_16__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -1.0,
+          "ci95_pp": [
+            -8.0,
+            7.0
+          ],
+          "fixed": 7,
+          "broken": 8
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 1
+        }
+      },
+      "surgical_selfplay_anchor": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.75,
+        "semantic_acc": 0.93,
+        "content_acc": 0.71,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.4,
+        "wall_s": 0.89,
+        "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__surgical_selfplay_anchor__V.jsonl",
+        "load_ms": 30.9,
+        "train_meta": {
+          "adapter_id": "strict_negation_constraints__surgical_selfplay_anchor",
+          "task_key": "strict_negation_constraints",
+          "method_name": "surgical_selfplay_anchor",
+          "n_train_examples": 47,
+          "steps": 45,
+          "batch_size": 4,
+          "lr": 0.0003,
+          "anchor_kl_weight": 0.5,
+          "train_s": 18.84,
+          "loss_start": 1.0565,
+          "loss_end": 0.1087,
+          "mean_anchor_kl": 0.1543,
+          "adapter_dir": "/mnt/halo/p0a4_probe/adapters/strict_negation_constraints__surgical_selfplay_anchor",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 4.242
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 112.1,
+          "wall_s": 4.31,
+          "log_file": "/mnt/halo/p0a4_probe/logs/strict_negation_constraints__surgical_selfplay_anchor__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -12.0,
+            2.0
+          ],
+          "fixed": 4,
+          "broken": 9
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        }
+      }
+    }
+  }
+}

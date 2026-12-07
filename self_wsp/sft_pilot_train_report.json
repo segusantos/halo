@@ -1,0 +1,97 @@
+{
+  "gpu": "NVIDIA B200",
+  "run_name": "self-wsp-sft-pilot-v1-r64-attn-mlp",
+  "wandb_project": "halo-self-wsp",
+  "n_train_rows": 52,
+  "num_epochs": 3,
+  "learning_rate": 0.00015,
+  "wall_seconds": 107.23,
+  "latest_ckpt": "/mnt/halo/sft_pilot_v1/surgeon_sft_ckpt/checkpoint-15",
+  "final_adapter_dir": "/mnt/halo/sft_pilot_v1/surgeon_sft_ckpt/final_adapter",
+  "num_tensors": 410,
+  "attn_tensors": 230,
+  "dense_mlp_tensors": 180,
+  "non_lm_keys": [],
+  "vision_keys": [],
+  "expert_keys": [],
+  "trainable_params": 74342400,
+  "min_lora_B_norm": 0.102431,
+  "max_lora_B_norm": 0.381705,
+  "loss_curve": [
+    {
+      "step": 1,
+      "loss": 3.2466,
+      "lr": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 2.4833,
+      "lr": 7.5e-05
+    },
+    {
+      "step": 3,
+      "loss": 1.6651,
+      "lr": 0.00015
+    },
+    {
+      "step": 4,
+      "loss": 1.1559,
+      "lr": 0.00014782063630695388
+    },
+    {
+      "step": 5,
+      "loss": 0.8207,
+      "lr": 0.0001414092019239907
+    },
+    {
+      "step": 6,
+      "loss": 0.7352,
+      "lr": 0.00013113830611283258
+    },
+    {
+      "step": 7,
+      "loss": 0.5357,
+      "lr": 0.00011760485600483667
+    },
+    {
+      "step": 8,
+      "loss": 0.7173,
+      "lr": 0.00010159536652819016
+    },
+    {
+      "step": 9,
+      "loss": 0.5784,
+      "lr": 8.404025101914921e-05
+    },
+    {
+      "step": 10,
+      "loss": 0.3697,
+      "lr": 6.595974898085078e-05
+    },
+    {
+      "step": 11,
+      "loss": 0.5645,
+      "lr": 4.840463347180982e-05
+    },
+    {
+      "step": 12,
+      "loss": 0.3139,
+      "lr": 3.239514399516332e-05
+    },
+    {
+      "step": 13,
+      "loss": 0.4828,
+      "lr": 1.8861693887167408e-05
+    },
+    {
+      "step": 14,
+      "loss": 0.3166,
+      "lr": 8.590798076009264e-06
+    },
+    {
+      "step": 15,
+      "loss": 0.3525,
+      "lr": 2.179363693046099e-06
+    }
+  ]
+}

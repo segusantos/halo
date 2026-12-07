@@ -1,0 +1,967 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "timing": {
+    "total_wall_s": 626.8,
+    "vllm_boot1_s": 184.1,
+    "hf_load_s": 8.04,
+    "afit_prep_s": 14.75,
+    "vllm_boot2_s": 92.0,
+    "vram_after_hf_gib": 0.13
+  },
+  "A_eval_base_0shot": {
+    "n": 64,
+    "n_errors": 0,
+    "n_truncated": 1,
+    "format_acc": 0.9688,
+    "content_acc": 0.9531,
+    "mean_prompt_tokens": 60.6,
+    "mean_completion_tokens": 111.9,
+    "wall_s": 5.04,
+    "log_file": "/mnt/halo/p0a5_probe/logs/aeval__base_0shot.jsonl",
+    "by_category": {
+      "clean_math": 0.9375,
+      "general_qa": 0.9375,
+      "strict_format": 0.9375,
+      "json_tool": 1.0
+    }
+  },
+  "hf_vllm_parity_probe": {
+    "spec_record_v1_dev__M3_gemma48_45st": {
+      "hf_top5": {
+        "{\"": -0.0006,
+        "{": -9.0006,
+        "F": -9.2506,
+        "\"": -9.5006,
+        " {\"": -10.5631
+      },
+      "vllm_top5": {
+        "{\"": -0.0007,
+        "{": -8.6257,
+        "\"": -9.0007,
+        "F": -9.5007,
+        "```": -10.3757
+      },
+      "shared_tokens": [
+        "\"",
+        "F",
+        "{",
+        "{\""
+      ],
+      "max_shared_lp_diff": 0.4999
+    }
+  },
+  "practice_audits": {
+    "spec_record_v1_dev": {
+      "M2_fixed48": {
+        "n_pairs": 48,
+        "n_parseable_inputs": 48,
+        "n_pseudo_labels_exact_correct": 46,
+        "pseudo_label_accuracy": 0.9583,
+        "n_unique_combos_covered": 40,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v1_dev__M2_fixed48.jsonl"
+      },
+      "M3_gemma48_D1": {
+        "n_pairs": 48,
+        "n_parseable_inputs": 48,
+        "n_pseudo_labels_exact_correct": 44,
+        "pseudo_label_accuracy": 0.9167,
+        "n_unique_combos_covered": 40,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v1_dev__M3_gemma48_D1.jsonl"
+      },
+      "M3_gemma48_D2": {
+        "n_pairs": 48,
+        "n_parseable_inputs": 48,
+        "n_pseudo_labels_exact_correct": 46,
+        "pseudo_label_accuracy": 0.9583,
+        "n_unique_combos_covered": 33,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v1_dev__M3_gemma48_D2.jsonl"
+      },
+      "M4_gemma96_D1": {
+        "n_pairs": 96,
+        "n_parseable_inputs": 96,
+        "n_pseudo_labels_exact_correct": 90,
+        "pseudo_label_accuracy": 0.9375,
+        "n_unique_combos_covered": 60,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v1_dev__M4_gemma96_D1.jsonl"
+      }
+    },
+    "spec_record_v2_dev": {
+      "M2_fixed48": {
+        "n_pairs": 48,
+        "n_parseable_inputs": 48,
+        "n_pseudo_labels_exact_correct": 45,
+        "pseudo_label_accuracy": 0.9375,
+        "n_unique_combos_covered": 38,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v2_dev__M2_fixed48.jsonl"
+      },
+      "M3_gemma48_D1": {
+        "n_pairs": 48,
+        "n_parseable_inputs": 48,
+        "n_pseudo_labels_exact_correct": 45,
+        "pseudo_label_accuracy": 0.9375,
+        "n_unique_combos_covered": 35,
+        "n_overlap_with_V": 0,
+        "audit_file": "/mnt/halo/p0a5_probe/synth_audits/spec_record_v2_dev__M3_gemma48_D1.jsonl"
+      }
+    }
+  },
+  "tasks": {
+    "spec_record_v1_dev": {
+      "M0_base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 49.0,
+        "wall_s": 1.6,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M0_base_0shot.jsonl",
+        "seen_in_D1_acc": 0.0,
+        "unseen_in_D1_acc": 0.0
+      },
+      "M0_full_P": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.88,
+        "mean_prompt_tokens": 793.9,
+        "mean_completion_tokens": 35.1,
+        "wall_s": 1.28,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M0_full_P.jsonl",
+        "seen_in_D1_acc": 1.0,
+        "unseen_in_D1_acc": 0.76
+      },
+      "M0_full_P_plus_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.96,
+        "mean_prompt_tokens": 2464.9,
+        "mean_completion_tokens": 35.2,
+        "wall_s": 1.51,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M0_full_P_plus_D1.jsonl",
+        "seen_in_D1_acc": 1.0,
+        "unseen_in_D1_acc": 0.92
+      },
+      "M1_D1_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.29,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 35.5,
+        "wall_s": 1.51,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M1_D1_45st__V.jsonl",
+        "seen_in_D1_acc": 0.54,
+        "unseen_in_D1_acc": 0.04,
+        "n_covered_in_adapt": 18,
+        "n_truly_novel_combo": 82,
+        "covered_in_adapt_acc": 0.8333,
+        "truly_novel_combo_acc": 0.1707,
+        "load_ms": 20.1,
+        "train_meta": {
+          "adapter_id": "spec_record_v1_dev__M1_D1_45st",
+          "task_key": "spec_record_v1_dev",
+          "method_name": "M1_D1_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 16,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 36.2
+          },
+          "supervised_tokens_trained": 6527,
+          "synth_s": 0.0,
+          "synth_decode_tokens": 0,
+          "train_s": 22.32,
+          "export_s": 1.24,
+          "total_adapt_s_excl_afit_prep": 23.56,
+          "loss_start": 2.6288,
+          "loss_end": 0.0411,
+          "mean_anchor_kl": 0.1619,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v1_dev__M1_D1_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.102
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9531,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 111.7,
+          "wall_s": 4.27,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M1_D1_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 29.0,
+          "ci95_pp": [
+            20.0,
+            38.0
+          ],
+          "fixed": 29,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -59.0,
+          "ci95_pp": [
+            -69.0,
+            -49.0
+          ],
+          "fixed": 0,
+          "broken": 59
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 1
+        }
+      },
+      "M2_fixed48_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.5,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 34.7,
+        "wall_s": 1.49,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M2_fixed48_45st__V.jsonl",
+        "seen_in_D1_acc": 0.66,
+        "unseen_in_D1_acc": 0.34,
+        "n_covered_in_adapt": 49,
+        "n_truly_novel_combo": 51,
+        "covered_in_adapt_acc": 0.6122,
+        "truly_novel_combo_acc": 0.3922,
+        "ci_vs_M1": {
+          "delta_pp": 21.0,
+          "ci95_pp": [
+            13.0,
+            29.0
+          ],
+          "fixed": 21,
+          "broken": 0
+        },
+        "load_ms": 20.2,
+        "train_meta": {
+          "adapter_id": "spec_record_v1_dev__M2_fixed48_45st",
+          "task_key": "spec_record_v1_dev",
+          "method_name": "M2_fixed48_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 64,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 35.4
+          },
+          "supervised_tokens_trained": 6368,
+          "synth_s": 0.55,
+          "synth_decode_tokens": 1638,
+          "train_s": 18.21,
+          "export_s": 1.15,
+          "total_adapt_s_excl_afit_prep": 19.91,
+          "loss_start": 2.8122,
+          "loss_end": 0.0301,
+          "mean_anchor_kl": 0.1339,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v1_dev__M2_fixed48_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.127
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9531,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 110.0,
+          "wall_s": 5.68,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M2_fixed48_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 50.0,
+          "ci95_pp": [
+            40.0,
+            60.0
+          ],
+          "fixed": 50,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -38.0,
+          "ci95_pp": [
+            -48.0,
+            -28.0
+          ],
+          "fixed": 1,
+          "broken": 39
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 1
+        }
+      },
+      "M3_gemma48_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.51,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 34.6,
+        "wall_s": 1.49,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M3_gemma48_45st__V.jsonl",
+        "seen_in_D1_acc": 0.58,
+        "unseen_in_D1_acc": 0.44,
+        "n_covered_in_adapt": 53,
+        "n_truly_novel_combo": 47,
+        "covered_in_adapt_acc": 0.4151,
+        "truly_novel_combo_acc": 0.617,
+        "ci_vs_M1": {
+          "delta_pp": 22.0,
+          "ci95_pp": [
+            11.0,
+            32.0
+          ],
+          "fixed": 26,
+          "broken": 4
+        },
+        "ci_vs_M2": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            -7.0,
+            9.0
+          ],
+          "fixed": 8,
+          "broken": 7
+        },
+        "load_ms": 20.3,
+        "train_meta": {
+          "adapter_id": "spec_record_v1_dev__M3_gemma48_45st",
+          "task_key": "spec_record_v1_dev",
+          "method_name": "M3_gemma48_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 64,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 36.1
+          },
+          "supervised_tokens_trained": 6505,
+          "synth_s": 21.1,
+          "synth_decode_tokens": 5609,
+          "train_s": 18.7,
+          "export_s": 1.51,
+          "total_adapt_s_excl_afit_prep": 41.31,
+          "loss_start": 3.2723,
+          "loss_end": 0.0462,
+          "mean_anchor_kl": 0.175,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v1_dev__M3_gemma48_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.326
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 107.8,
+          "wall_s": 4.2,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M3_gemma48_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 51.0,
+          "ci95_pp": [
+            41.0,
+            60.0
+          ],
+          "fixed": 51,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -37.0,
+          "ci95_pp": [
+            -48.0,
+            -26.0
+          ],
+          "fixed": 5,
+          "broken": 42
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -4.69,
+            4.69
+          ],
+          "fixed": 1,
+          "broken": 1
+        }
+      },
+      "M3_gemma48_D2_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.52,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 34.7,
+        "wall_s": 1.51,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M3_gemma48_D2_45st__V.jsonl",
+        "seen_in_D1_acc": 0.6,
+        "unseen_in_D1_acc": 0.44,
+        "n_covered_in_adapt": 54,
+        "n_truly_novel_combo": 46,
+        "covered_in_adapt_acc": 0.6111,
+        "truly_novel_combo_acc": 0.413,
+        "ci_vs_M1": {
+          "delta_pp": 23.0,
+          "ci95_pp": [
+            13.0,
+            33.0
+          ],
+          "fixed": 26,
+          "broken": 3
+        },
+        "ci_vs_M2": {
+          "delta_pp": 2.0,
+          "ci95_pp": [
+            -5.0,
+            9.0
+          ],
+          "fixed": 8,
+          "broken": 6
+        },
+        "load_ms": 20.2,
+        "train_meta": {
+          "adapter_id": "spec_record_v1_dev__M3_gemma48_D2_45st",
+          "task_key": "spec_record_v1_dev",
+          "method_name": "M3_gemma48_D2_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 64,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 36.0
+          },
+          "supervised_tokens_trained": 6494,
+          "synth_s": 12.66,
+          "synth_decode_tokens": 4715,
+          "train_s": 18.57,
+          "export_s": 1.57,
+          "total_adapt_s_excl_afit_prep": 32.8,
+          "loss_start": 4.0897,
+          "loss_end": 0.0492,
+          "mean_anchor_kl": 0.2053,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v1_dev__M3_gemma48_D2_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.86
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9531,
+          "content_acc": 0.9219,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 107.1,
+          "wall_s": 4.28,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M3_gemma48_D2_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 52.0,
+          "ci95_pp": [
+            42.0,
+            62.0
+          ],
+          "fixed": 52,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -36.0,
+          "ci95_pp": [
+            -47.0,
+            -25.0
+          ],
+          "fixed": 5,
+          "broken": 41
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -7.81,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 2
+        }
+      },
+      "M4_gemma96_90st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.61,
+        "mean_prompt_tokens": 74.9,
+        "mean_completion_tokens": 34.6,
+        "wall_s": 1.47,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M4_gemma96_90st__V.jsonl",
+        "seen_in_D1_acc": 0.7,
+        "unseen_in_D1_acc": 0.52,
+        "n_covered_in_adapt": 66,
+        "n_truly_novel_combo": 34,
+        "covered_in_adapt_acc": 0.6515,
+        "truly_novel_combo_acc": 0.5294,
+        "ci_vs_M1": {
+          "delta_pp": 32.0,
+          "ci95_pp": [
+            22.0,
+            42.0
+          ],
+          "fixed": 33,
+          "broken": 1
+        },
+        "ci_vs_M2": {
+          "delta_pp": 11.0,
+          "ci95_pp": [
+            3.0,
+            20.0
+          ],
+          "fixed": 16,
+          "broken": 5
+        },
+        "load_ms": 20.1,
+        "train_meta": {
+          "adapter_id": "spec_record_v1_dev__M4_gemma96_90st",
+          "task_key": "spec_record_v1_dev",
+          "method_name": "M4_gemma96_90st",
+          "steps": 90,
+          "data_stats": {
+            "n_rows": 112,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 35.9
+          },
+          "supervised_tokens_trained": 12924,
+          "synth_s": 27.74,
+          "synth_decode_tokens": 10044,
+          "train_s": 37.03,
+          "export_s": 1.54,
+          "total_adapt_s_excl_afit_prep": 66.31,
+          "loss_start": 2.5364,
+          "loss_end": 0.011,
+          "mean_anchor_kl": 0.1344,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v1_dev__M4_gemma96_90st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 6.955
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "format_acc": 0.9688,
+          "content_acc": 0.9688,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 107.2,
+          "wall_s": 4.21,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v1_dev__M4_gemma96_90st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 1.0,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 61.0,
+          "ci95_pp": [
+            51.0,
+            70.0
+          ],
+          "fixed": 61,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -27.0,
+          "ci95_pp": [
+            -39.0,
+            -16.0
+          ],
+          "fixed": 6,
+          "broken": 33
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 1.56,
+          "ci95_pp": [
+            0.0,
+            4.69
+          ],
+          "fixed": 1,
+          "broken": 0
+        }
+      }
+    },
+    "spec_record_v2_dev": {
+      "M0_base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.0,
+        "mean_prompt_tokens": 77.7,
+        "mean_completion_tokens": 53.3,
+        "wall_s": 1.79,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M0_base_0shot.jsonl",
+        "seen_in_D1_acc": 0.0,
+        "unseen_in_D1_acc": 0.0
+      },
+      "M0_full_P": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.95,
+        "mean_prompt_tokens": 811.7,
+        "mean_completion_tokens": 34.0,
+        "wall_s": 1.24,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M0_full_P.jsonl",
+        "seen_in_D1_acc": 0.96,
+        "unseen_in_D1_acc": 0.94
+      },
+      "M0_full_P_plus_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.98,
+        "mean_prompt_tokens": 2552.7,
+        "mean_completion_tokens": 34.1,
+        "wall_s": 1.44,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M0_full_P_plus_D1.jsonl",
+        "seen_in_D1_acc": 0.98,
+        "unseen_in_D1_acc": 0.98
+      },
+      "M1_D1_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.34,
+        "mean_prompt_tokens": 77.7,
+        "mean_completion_tokens": 34.2,
+        "wall_s": 1.51,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M1_D1_45st__V.jsonl",
+        "seen_in_D1_acc": 0.62,
+        "unseen_in_D1_acc": 0.06,
+        "n_covered_in_adapt": 20,
+        "n_truly_novel_combo": 80,
+        "covered_in_adapt_acc": 0.65,
+        "truly_novel_combo_acc": 0.2625,
+        "load_ms": 22.2,
+        "train_meta": {
+          "adapter_id": "spec_record_v2_dev__M1_D1_45st",
+          "task_key": "spec_record_v2_dev",
+          "method_name": "M1_D1_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 16,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 36.1
+          },
+          "supervised_tokens_trained": 6506,
+          "synth_s": 0.0,
+          "synth_decode_tokens": 0,
+          "train_s": 18.1,
+          "export_s": 1.94,
+          "total_adapt_s_excl_afit_prep": 20.04,
+          "loss_start": 3.2867,
+          "loss_end": 0.0059,
+          "mean_anchor_kl": 0.1367,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v2_dev__M1_D1_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.287
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.0,
+          "wall_s": 4.29,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M1_D1_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 34.0,
+          "ci95_pp": [
+            25.0,
+            43.0
+          ],
+          "fixed": 34,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -61.0,
+          "ci95_pp": [
+            -71.0,
+            -50.0
+          ],
+          "fixed": 2,
+          "broken": 63
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "M2_fixed48_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.44,
+        "mean_prompt_tokens": 77.7,
+        "mean_completion_tokens": 33.6,
+        "wall_s": 1.49,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M2_fixed48_45st__V.jsonl",
+        "seen_in_D1_acc": 0.68,
+        "unseen_in_D1_acc": 0.2,
+        "n_covered_in_adapt": 49,
+        "n_truly_novel_combo": 51,
+        "covered_in_adapt_acc": 0.5714,
+        "truly_novel_combo_acc": 0.3137,
+        "ci_vs_M1": {
+          "delta_pp": 10.0,
+          "ci95_pp": [
+            0.0,
+            20.0
+          ],
+          "fixed": 18,
+          "broken": 8
+        },
+        "load_ms": 22.6,
+        "train_meta": {
+          "adapter_id": "spec_record_v2_dev__M2_fixed48_45st",
+          "task_key": "spec_record_v2_dev",
+          "method_name": "M2_fixed48_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 64,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 34.8
+          },
+          "supervised_tokens_trained": 6272,
+          "synth_s": 0.54,
+          "synth_decode_tokens": 1603,
+          "train_s": 18.28,
+          "export_s": 1.49,
+          "total_adapt_s_excl_afit_prep": 20.31,
+          "loss_start": 3.6845,
+          "loss_end": 0.0641,
+          "mean_anchor_kl": 0.1236,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v2_dev__M2_fixed48_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.125
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "format_acc": 0.9688,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.7,
+          "wall_s": 4.33,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M2_fixed48_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 44.0,
+          "ci95_pp": [
+            35.0,
+            54.0
+          ],
+          "fixed": 44,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -51.0,
+          "ci95_pp": [
+            -61.0,
+            -40.0
+          ],
+          "fixed": 1,
+          "broken": 52
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -4.69,
+            4.69
+          ],
+          "fixed": 1,
+          "broken": 1
+        }
+      },
+      "M3_gemma48_45st": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "format_acc": 1.0,
+        "content_acc": 0.4,
+        "mean_prompt_tokens": 77.7,
+        "mean_completion_tokens": 33.7,
+        "wall_s": 1.47,
+        "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M3_gemma48_45st__V.jsonl",
+        "seen_in_D1_acc": 0.62,
+        "unseen_in_D1_acc": 0.18,
+        "n_covered_in_adapt": 65,
+        "n_truly_novel_combo": 35,
+        "covered_in_adapt_acc": 0.4615,
+        "truly_novel_combo_acc": 0.2857,
+        "ci_vs_M1": {
+          "delta_pp": 6.0,
+          "ci95_pp": [
+            -5.0,
+            17.0
+          ],
+          "fixed": 18,
+          "broken": 12
+        },
+        "ci_vs_M2": {
+          "delta_pp": -4.0,
+          "ci95_pp": [
+            -11.0,
+            3.0
+          ],
+          "fixed": 5,
+          "broken": 9
+        },
+        "load_ms": 20.8,
+        "train_meta": {
+          "adapter_id": "spec_record_v2_dev__M3_gemma48_45st",
+          "task_key": "spec_record_v2_dev",
+          "method_name": "M3_gemma48_45st",
+          "steps": 45,
+          "data_stats": {
+            "n_rows": 64,
+            "n_truncated_rows": 0,
+            "mean_supervised_tokens": 34.9
+          },
+          "supervised_tokens_trained": 6280,
+          "synth_s": 10.57,
+          "synth_decode_tokens": 4128,
+          "train_s": 17.4,
+          "export_s": 1.71,
+          "total_adapt_s_excl_afit_prep": 29.68,
+          "loss_start": 3.8738,
+          "loss_end": 0.0278,
+          "mean_anchor_kl": 0.148,
+          "adapter_dir": "/mnt/halo/p0a5_probe/adapters/spec_record_v2_dev__M3_gemma48_45st",
+          "adapter_mb": 21.3,
+          "served_global_fro_norm": 5.603
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "format_acc": 0.9375,
+          "content_acc": 0.9219,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.9,
+          "wall_s": 4.33,
+          "log_file": "/mnt/halo/p0a5_probe/logs/spec_record_v2_dev__M3_gemma48_45st__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 40.0,
+          "ci95_pp": [
+            31.0,
+            50.0
+          ],
+          "fixed": 40,
+          "broken": 0
+        },
+        "ci_vs_full_P": {
+          "delta_pp": -55.0,
+          "ci95_pp": [
+            -64.0,
+            -45.0
+          ],
+          "fixed": 0,
+          "broken": 55
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -7.81,
+            0.0
+          ],
+          "fixed": 0,
+          "broken": 2
+        }
+      }
+    }
+  }
+}

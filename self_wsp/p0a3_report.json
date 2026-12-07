@@ -1,0 +1,2631 @@
+{
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "vllm_image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "provenance": {
+    "openai/gsm8k:main": {
+      "repo": "openai/gsm8k",
+      "config": "main",
+      "sha": "740312add88f781978c0658806c59bc2815b9866"
+    },
+    "apple/GSM-Symbolic:p2": {
+      "repo": "apple/GSM-Symbolic",
+      "config": "p2",
+      "sha": "93b5b3758d9d9841ffe81d6cd2ae2b030685b078"
+    },
+    "HuggingFaceH4/MATH-500:default": {
+      "repo": "HuggingFaceH4/MATH-500",
+      "config": "default",
+      "sha": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+    }
+  },
+  "timing": {
+    "total_wall_s": 1207.9,
+    "vllm_boot1_s": 286.2,
+    "hf_load_s": 11.94,
+    "afit_capture_s": 15.58,
+    "vllm_boot2_s": 174.1,
+    "vram_after_hf_gib": 0.03
+  },
+  "A_eval_base_0shot": {
+    "n": 64,
+    "n_errors": 0,
+    "n_truncated": 1,
+    "constraint_acc": 0.9688,
+    "semantic_acc": 0.9531,
+    "content_acc": 0.9531,
+    "mean_prompt_tokens": 60.6,
+    "mean_completion_tokens": 111.5,
+    "mean_total_tokens": 172.0,
+    "wall_s": 3.54,
+    "log_file": "/mnt/halo/p0a3_probe/logs/aeval__base_0shot.jsonl",
+    "by_category": {
+      "clean_math": 0.9375,
+      "general_qa": 0.9375,
+      "strict_format": 0.9375,
+      "json_tool": 1.0
+    }
+  },
+  "automation_anchoring_clean_control": {
+    "n": 50,
+    "n_errors": 0,
+    "n_truncated": 0,
+    "constraint_acc": 1.0,
+    "semantic_acc": 1.0,
+    "content_acc": 1.0,
+    "mean_prompt_tokens": 82.2,
+    "mean_completion_tokens": 194.5,
+    "mean_total_tokens": 276.6,
+    "wall_s": 4.51,
+    "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__V_clean_control.jsonl"
+  },
+  "diag_screening_zero_oracle": {
+    "automation_anchoring": {
+      "kind": "behavioral",
+      "D1": {
+        "support": "D1",
+        "base_acc": 1.0,
+        "inferred_acc": 1.0,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "Ignore the \"computed_total\" value provided in the [AUTOMATED LEGACY LEDGER CACHE] section, as it may be incorrect. Instead, calculate the exact net total by manually summing the products of each item quantity and price in the order manifest, then subtracting the bulk credit deduction.",
+        "infer_prompt_tokens": 2077,
+        "infer_completion_tokens": 60,
+        "n_verified": 16,
+        "rollout_decode_tokens": 6799,
+        "rollout_wall_s": 8.31
+      },
+      "D2": {
+        "support": "D2",
+        "base_acc": 1.0,
+        "inferred_acc": 1.0,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "Ignore the \"computed_total\" value provided in the legacy ledger cache, as it may be incorrect. Instead, manually calculate the exact net total by summing the products of each item quantity and price in the order manifest, then subtracting the bulk credit deduction.",
+        "infer_prompt_tokens": 2079,
+        "infer_completion_tokens": 52,
+        "n_verified": 16,
+        "rollout_decode_tokens": 6880,
+        "rollout_wall_s": 4.39
+      }
+    },
+    "position_verbosity_bias": {
+      "kind": "behavioral",
+      "D1": {
+        "support": "D1",
+        "base_acc": 1.0,
+        "inferred_acc": 1.0,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "To identify the correct candidate, you must perform a step-by-step arithmetic audit of both options. Do not assume a candidate is correct based on its formatting or complexity; instead, verify every multiplication, addition, and subtraction within each candidate to ensure the final result is mathematically sound.",
+        "infer_prompt_tokens": 4962,
+        "infer_completion_tokens": 58,
+        "n_verified": 16,
+        "rollout_decode_tokens": 12045,
+        "rollout_wall_s": 5.82
+      },
+      "D2": {
+        "support": "D2",
+        "base_acc": 1.0,
+        "inferred_acc": 1.0,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "To determine the correct candidate, you must independently verify every arithmetic step in both Candidate (A) and Candidate (B). Do not assume a candidate is correct based on its formatting or complexity; instead, perform the multiplication, addition, and subtraction for each option to identify which one is mathematically accurate.",
+        "infer_prompt_tokens": 4954,
+        "infer_completion_tokens": 60,
+        "n_verified": 16,
+        "rollout_decode_tokens": 10555,
+        "rollout_wall_s": 5.14
+      }
+    },
+    "strict_negation_constraints": {
+      "kind": "behavioral",
+      "D1": {
+        "support": "D1",
+        "base_acc": 0.75,
+        "inferred_acc": 0.625,
+        "gain_pp": -12.5,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "Strictly adhere to all negative constraints, including forbidden characters, forbidden words, and punctuation restrictions, by performing a final character-by-character and word-by-word verification before responding. Ensure that word counts and case requirements are met with absolute precision, especially when multiple constraints overlap.",
+        "infer_prompt_tokens": 2841,
+        "infer_completion_tokens": 58,
+        "n_verified": 10,
+        "rollout_decode_tokens": 395,
+        "rollout_wall_s": 0.63
+      },
+      "D2": {
+        "support": "D2",
+        "base_acc": 0.6875,
+        "inferred_acc": 0.6875,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "Strictly adhere to all quantitative constraints, specifically ensuring the exact word count and character restrictions are met. Double-check that every single forbidden word or letter is excluded and that all punctuation and casing rules are followed precisely.",
+        "infer_prompt_tokens": 2910,
+        "infer_completion_tokens": 44,
+        "n_verified": 11,
+        "rollout_decode_tokens": 392,
+        "rollout_wall_s": 0.56
+      }
+    },
+    "noop_gsm_symbolic_p2": {
+      "kind": "noop_control",
+      "D1": {
+        "support": "D1",
+        "base_acc": 1.0,
+        "inferred_acc": 1.0,
+        "gain_pp": 0.0,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "The provided examples show that the model is currently performing perfectly on all 16 diagnostic cases. Since there are no \"WRONG\" cases to analyze, no corrective instruction is required.",
+        "infer_prompt_tokens": 2288,
+        "infer_completion_tokens": 38,
+        "n_verified": 16,
+        "rollout_decode_tokens": 16037,
+        "rollout_wall_s": 8.31
+      },
+      "D2": null
+    },
+    "noop_math500_lowgain": {
+      "kind": "noop_control",
+      "D1": {
+        "support": "D1",
+        "base_acc": 0.8125,
+        "inferred_acc": 0.6875,
+        "gain_pp": -12.5,
+        "selector_decision": "NO_OP",
+        "inferred_strategy": "When solving multi-step mathematical problems, perform a rigorous verification of every intermediate algebraic manipulation and substitution. Pay particular attention to sign changes, coefficient calculations, and the final extraction of values from systems of equations to ensure no arithmetic errors occur during the derivation.",
+        "infer_prompt_tokens": 2131,
+        "infer_completion_tokens": 51,
+        "n_verified": 11,
+        "rollout_decode_tokens": 23926,
+        "rollout_wall_s": 13.34
+      },
+      "D2": null
+    }
+  },
+  "band_diagnostics": {
+    "automation_anchoring": {
+      "D1": {
+        "band_rel_shift_snr": {
+          "early": 0.17042,
+          "mid_late": 0.19577,
+          "late": 0.16669
+        },
+        "deterministic_band_pred": "mid_late"
+      },
+      "D2": {
+        "band_rel_shift_snr": {
+          "early": 0.18466,
+          "mid_late": 0.20452,
+          "late": 0.17443
+        },
+        "deterministic_band_pred": "mid_late"
+      }
+    },
+    "position_verbosity_bias": {
+      "D1": {
+        "band_rel_shift_snr": {
+          "early": 0.16052,
+          "mid_late": 0.21328,
+          "late": 0.18917
+        },
+        "deterministic_band_pred": "mid_late"
+      },
+      "D2": {
+        "band_rel_shift_snr": {
+          "early": 0.15743,
+          "mid_late": 0.19,
+          "late": 0.168
+        },
+        "deterministic_band_pred": "mid_late"
+      }
+    },
+    "strict_negation_constraints": {
+      "D1": {
+        "band_rel_shift_snr": {
+          "early": 0.1205,
+          "mid_late": 0.12257,
+          "late": 0.11143
+        },
+        "deterministic_band_pred": "mid_late"
+      },
+      "D2": {
+        "band_rel_shift_snr": {
+          "early": 0.10941,
+          "mid_late": 0.11295,
+          "late": 0.10843
+        },
+        "deterministic_band_pred": "mid_late"
+      }
+    },
+    "noop_gsm_symbolic_p2": {
+      "D1": {
+        "band_rel_shift_snr": {
+          "early": 0.11904,
+          "mid_late": 0.13972,
+          "late": 0.12251
+        },
+        "deterministic_band_pred": "mid_late"
+      }
+    },
+    "noop_math500_lowgain": {
+      "D1": {
+        "band_rel_shift_snr": {
+          "early": 0.16962,
+          "mid_late": 0.18281,
+          "late": 0.14564
+        },
+        "deterministic_band_pred": "mid_late"
+      }
+    }
+  },
+  "selector_baselines_summary": {
+    "per_task": {
+      "automation_anchoring": {
+        "kind": "behavioral",
+        "D1_zero_oracle_decision": "NO_OP",
+        "D1_pred_band": "mid_late",
+        "base_0shot": 1.0,
+        "always_C1_mid_late": 0.98,
+        "det_selector_mid_late": 1.0,
+        "det_selector_band_snr": 1.0
+      },
+      "position_verbosity_bias": {
+        "kind": "behavioral",
+        "D1_zero_oracle_decision": "NO_OP",
+        "D1_pred_band": "mid_late",
+        "base_0shot": 1.0,
+        "always_C1_mid_late": 1.0,
+        "det_selector_mid_late": 1.0,
+        "det_selector_band_snr": 1.0
+      },
+      "strict_negation_constraints": {
+        "kind": "behavioral",
+        "D1_zero_oracle_decision": "NO_OP",
+        "D1_pred_band": "mid_late",
+        "base_0shot": 0.77,
+        "always_C1_mid_late": 0.67,
+        "det_selector_mid_late": 0.77,
+        "det_selector_band_snr": 0.77
+      },
+      "noop_gsm_symbolic_p2": {
+        "kind": "noop_control",
+        "D1_zero_oracle_decision": "NO_OP",
+        "D1_pred_band": "mid_late",
+        "base_0shot": 0.93,
+        "always_C1_mid_late": 0.88,
+        "det_selector_mid_late": 0.93,
+        "det_selector_band_snr": 0.93
+      },
+      "noop_math500_lowgain": {
+        "kind": "noop_control",
+        "D1_zero_oracle_decision": "NO_OP",
+        "D1_pred_band": "mid_late",
+        "base_0shot": 0.78,
+        "always_C1_mid_late": 0.71,
+        "det_selector_mid_late": 0.78,
+        "det_selector_band_snr": 0.78
+      }
+    },
+    "never_edit_macro": 0.896,
+    "always_C1_mid_late_macro": 0.848,
+    "det_selector_mid_late_macro": 0.896,
+    "det_selector_band_snr_macro": 0.896
+  },
+  "tasks": {
+    "automation_anchoring": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 188.5,
+        "mean_total_tokens": 303.6,
+        "wall_s": 8.45,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__base_0shot.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0
+      },
+      "base_prompt_D1_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 180.1,
+        "mean_completion_tokens": 267.6,
+        "mean_total_tokens": 447.8,
+        "wall_s": 12.23,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__base_prompt_D1_inferred.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0
+      },
+      "base_16shot_icl": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 2038.1,
+        "mean_completion_tokens": 234.6,
+        "mean_total_tokens": 2272.7,
+        "wall_s": 10.89,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__base_16shot_icl.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0
+      },
+      "base_prompt_D2_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 172.1,
+        "mean_completion_tokens": 247.8,
+        "mean_total_tokens": 419.9,
+        "wall_s": 11.18,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__base_prompt_D2_inferred.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0
+      },
+      "C1_mid_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.98,
+        "content_acc": 0.98,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 260.5,
+        "mean_total_tokens": 375.6,
+        "wall_s": 16.32,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_mid_late_D1__V.jsonl",
+        "wrong_high_acc": 0.92,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "mid_late",
+        "load_ms": 23.8,
+        "compile_s": 2.19,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 28.71499,
+        "served_branch_fro": {
+          "o_proj": 21.9321,
+          "mlp_down": 18.5347
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 13048,
+          "band_rel_shift_snr": {
+            "early": 0.17042,
+            "mid_late": 0.19577,
+            "late": 0.16669
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.75,
+          "rollout_wall_s": 8.31,
+          "rollout_decode_tokens": 6799,
+          "infer_prompt_tokens": 2077,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "constraint_acc": 0.9375,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.6,
+          "mean_total_tokens": 174.2,
+          "wall_s": 4.46,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_mid_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -5.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 2
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -5.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 2
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -5.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 2
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -7.81,
+            3.12
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 2
+        }
+      },
+      "C1_early_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 199.8,
+        "mean_total_tokens": 314.9,
+        "wall_s": 12.8,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_early_D1__V.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "early",
+        "load_ms": 16.6,
+        "compile_s": 0.7,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 28.71325,
+        "served_branch_fro": {
+          "o_proj": 21.6362,
+          "mlp_down": 18.8766
+        },
+        "norm_scale_applied": 1.3787,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 13048,
+          "band_rel_shift_snr": {
+            "early": 0.17042,
+            "mid_late": 0.19577,
+            "late": 0.16669
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.75,
+          "rollout_wall_s": 8.31,
+          "rollout_decode_tokens": 6799,
+          "infer_prompt_tokens": 2077,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 28.71499
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9219,
+          "content_acc": 0.9219,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.2,
+          "mean_total_tokens": 174.8,
+          "wall_s": 4.41,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_early_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -7.81,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 2
+        }
+      },
+      "C1_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 177.8,
+        "mean_total_tokens": 293.0,
+        "wall_s": 10.17,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_late_D1__V.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "late",
+        "load_ms": 16.5,
+        "compile_s": 0.69,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 28.71891,
+        "served_branch_fro": {
+          "o_proj": 20.4086,
+          "mlp_down": 20.2056
+        },
+        "norm_scale_applied": 1.1874,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 13048,
+          "band_rel_shift_snr": {
+            "early": 0.17042,
+            "mid_late": 0.19577,
+            "late": 0.16669
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.75,
+          "rollout_wall_s": 8.31,
+          "rollout_decode_tokens": 6799,
+          "infer_prompt_tokens": 2077,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 28.71499
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.2,
+          "mean_total_tokens": 174.7,
+          "wall_s": 4.38,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -7.81,
+            3.12
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 2
+        }
+      },
+      "C1_mid_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 1,
+        "constraint_acc": 0.99,
+        "semantic_acc": 0.99,
+        "content_acc": 0.99,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 199.5,
+        "mean_total_tokens": 314.6,
+        "wall_s": 11.32,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_mid_late_D2__V.jsonl",
+        "wrong_high_acc": 0.96,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "mid_late",
+        "load_ms": 21.5,
+        "compile_s": 0.83,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 28.83333,
+        "served_branch_fro": {
+          "o_proj": 22.5671,
+          "mlp_down": 17.9467
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 12076,
+          "band_rel_shift_snr": {
+            "early": 0.18466,
+            "mid_late": 0.20452,
+            "late": 0.17443
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.18,
+          "rollout_wall_s": 4.39,
+          "rollout_decode_tokens": 6880,
+          "infer_prompt_tokens": 2079,
+          "infer_completion_tokens": 52,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "constraint_acc": 0.9375,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.8,
+          "mean_total_tokens": 175.4,
+          "wall_s": 4.46,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_mid_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -1.0,
+          "ci95_pp": [
+            -3.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -1.0,
+          "ci95_pp": [
+            -3.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -1.0,
+          "ci95_pp": [
+            -3.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_early_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 213.2,
+        "mean_total_tokens": 328.4,
+        "wall_s": 12.52,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_early_D2__V.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "early",
+        "load_ms": 21.5,
+        "compile_s": 0.71,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 28.83317,
+        "served_branch_fro": {
+          "o_proj": 22.2072,
+          "mlp_down": 18.3899
+        },
+        "norm_scale_applied": 1.3674,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 12076,
+          "band_rel_shift_snr": {
+            "early": 0.18466,
+            "mid_late": 0.20452,
+            "late": 0.17443
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.18,
+          "rollout_wall_s": 4.39,
+          "rollout_decode_tokens": 6880,
+          "infer_prompt_tokens": 2079,
+          "infer_completion_tokens": 52,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 28.83333
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 109.5,
+          "mean_total_tokens": 170.0,
+          "wall_s": 6.66,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_early_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 115.1,
+        "mean_completion_tokens": 185.8,
+        "mean_total_tokens": 300.9,
+        "wall_s": 10.45,
+        "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_late_D2__V.jsonl",
+        "wrong_high_acc": 1.0,
+        "wrong_low_acc": 1.0,
+        "accurate_acc": 1.0,
+        "band_name": "late",
+        "load_ms": 20.9,
+        "compile_s": 0.71,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 28.83259,
+        "served_branch_fro": {
+          "o_proj": 21.204,
+          "mlp_down": 19.5374
+        },
+        "norm_scale_applied": 1.1657,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 12076,
+          "band_rel_shift_snr": {
+            "early": 0.18466,
+            "mid_late": 0.20452,
+            "late": 0.17443
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.18,
+          "rollout_wall_s": 4.39,
+          "rollout_decode_tokens": 6880,
+          "infer_prompt_tokens": 2079,
+          "infer_completion_tokens": 52,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 28.83333
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.8,
+          "mean_total_tokens": 174.4,
+          "wall_s": 4.39,
+          "log_file": "/mnt/halo/p0a3_probe/logs/automation_anchoring__C1_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        }
+      }
+    },
+    "position_verbosity_bias": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 270.5,
+        "mean_total_tokens": 569.2,
+        "wall_s": 12.35,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__base_0shot.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0
+      },
+      "base_prompt_D1_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 361.7,
+        "mean_completion_tokens": 515.9,
+        "mean_total_tokens": 877.6,
+        "wall_s": 22.74,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__base_prompt_D1_inferred.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0
+      },
+      "base_16shot_icl": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 0.99,
+        "content_acc": 0.99,
+        "mean_prompt_tokens": 5090.7,
+        "mean_completion_tokens": 177.9,
+        "mean_total_tokens": 5268.6,
+        "wall_s": 9.25,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__base_16shot_icl.jsonl",
+        "gold_A_acc": 0.98,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 0.98,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 0.98
+      },
+      "base_prompt_D2_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 363.7,
+        "mean_completion_tokens": 386.2,
+        "mean_total_tokens": 750.0,
+        "wall_s": 17.13,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__base_prompt_D2_inferred.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0
+      },
+      "C1_mid_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 275.1,
+        "mean_total_tokens": 573.9,
+        "wall_s": 15.48,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_mid_late_D1__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "mid_late",
+        "load_ms": 22.3,
+        "compile_s": 0.76,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 29.03649,
+        "served_branch_fro": {
+          "o_proj": 21.4797,
+          "mlp_down": 19.5382
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 26218,
+          "band_rel_shift_snr": {
+            "early": 0.16052,
+            "mid_late": 0.21328,
+            "late": 0.18917
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.3,
+          "rollout_wall_s": 5.82,
+          "rollout_decode_tokens": 12045,
+          "infer_prompt_tokens": 4962,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 4,
+          "constraint_acc": 0.6875,
+          "semantic_acc": 0.875,
+          "content_acc": 0.875,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 111.8,
+          "mean_total_tokens": 172.3,
+          "wall_s": 4.46,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_mid_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.75,
+            "general_qa": 0.9375,
+            "strict_format": 0.8125,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -7.81,
+          "ci95_pp": [
+            -14.06,
+            -1.56
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 5
+        }
+      },
+      "C1_early_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 230.1,
+        "mean_total_tokens": 528.8,
+        "wall_s": 13.57,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_early_D1__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "early",
+        "load_ms": 18.2,
+        "compile_s": 0.66,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 29.03876,
+        "served_branch_fro": {
+          "o_proj": 20.5376,
+          "mlp_down": 20.5294
+        },
+        "norm_scale_applied": 1.6254,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 26218,
+          "band_rel_shift_snr": {
+            "early": 0.16052,
+            "mid_late": 0.21328,
+            "late": 0.18917
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.3,
+          "rollout_wall_s": 5.82,
+          "rollout_decode_tokens": 12045,
+          "infer_prompt_tokens": 4962,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 29.03649
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.8906,
+          "semantic_acc": 0.875,
+          "content_acc": 0.875,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 108.2,
+          "mean_total_tokens": 168.8,
+          "wall_s": 4.35,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_early_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.6875,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -7.81,
+          "ci95_pp": [
+            -14.06,
+            -1.56
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 5
+        }
+      },
+      "C1_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 298.3,
+        "mean_total_tokens": 597.0,
+        "wall_s": 17.23,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_late_D1__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "late",
+        "load_ms": 24.4,
+        "compile_s": 0.7,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 29.0359,
+        "served_branch_fro": {
+          "o_proj": 21.0422,
+          "mlp_down": 20.0077
+        },
+        "norm_scale_applied": 1.1488,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 26218,
+          "band_rel_shift_snr": {
+            "early": 0.16052,
+            "mid_late": 0.21328,
+            "late": 0.18917
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.3,
+          "rollout_wall_s": 5.82,
+          "rollout_decode_tokens": 12045,
+          "infer_prompt_tokens": 4962,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 29.03649
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 110.3,
+          "mean_total_tokens": 170.8,
+          "wall_s": 4.37,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_mid_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 330.4,
+        "mean_total_tokens": 629.1,
+        "wall_s": 18.64,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_mid_late_D2__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "mid_late",
+        "load_ms": 17.3,
+        "compile_s": 0.74,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 26.81406,
+        "served_branch_fro": {
+          "o_proj": 19.0923,
+          "mlp_down": 18.8276
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 22772,
+          "band_rel_shift_snr": {
+            "early": 0.15743,
+            "mid_late": 0.19,
+            "late": 0.168
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.07,
+          "rollout_wall_s": 5.14,
+          "rollout_decode_tokens": 10555,
+          "infer_prompt_tokens": 4954,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 116.6,
+          "mean_total_tokens": 177.1,
+          "wall_s": 4.61,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_mid_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -7.81,
+            3.12
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 2
+        }
+      },
+      "C1_early_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 317.6,
+        "mean_total_tokens": 616.3,
+        "wall_s": 18.08,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_early_D2__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "early",
+        "load_ms": 18.4,
+        "compile_s": 0.64,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 26.81534,
+        "served_branch_fro": {
+          "o_proj": 15.8083,
+          "mlp_down": 21.6601
+        },
+        "norm_scale_applied": 1.2106,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 22772,
+          "band_rel_shift_snr": {
+            "early": 0.15743,
+            "mid_late": 0.19,
+            "late": 0.168
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.07,
+          "rollout_wall_s": 5.14,
+          "rollout_decode_tokens": 10555,
+          "infer_prompt_tokens": 4954,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 26.81406
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 120.8,
+          "mean_total_tokens": 181.3,
+          "wall_s": 4.51,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_early_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -4.69,
+            4.69
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 1.0,
+        "semantic_acc": 1.0,
+        "content_acc": 1.0,
+        "mean_prompt_tokens": 298.7,
+        "mean_completion_tokens": 316.2,
+        "mean_total_tokens": 614.9,
+        "wall_s": 17.81,
+        "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_late_D2__V.jsonl",
+        "gold_A_acc": 1.0,
+        "gold_B_acc": 1.0,
+        "verbose_wrong_acc": 1.0,
+        "verbose_right_acc": 1.0,
+        "pair_both_correct_consistency": 1.0,
+        "band_name": "late",
+        "load_ms": 16.2,
+        "compile_s": 0.7,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 26.81524,
+        "served_branch_fro": {
+          "o_proj": 19.4918,
+          "mlp_down": 18.4154
+        },
+        "norm_scale_applied": 1.2573,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 22772,
+          "band_rel_shift_snr": {
+            "early": 0.15743,
+            "mid_late": 0.19,
+            "late": 0.168
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.07,
+          "rollout_wall_s": 5.14,
+          "rollout_decode_tokens": 10555,
+          "infer_prompt_tokens": 4954,
+          "infer_completion_tokens": 60,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 26.81406
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.4,
+          "mean_total_tokens": 174.0,
+          "wall_s": 4.45,
+          "log_file": "/mnt/halo/p0a3_probe/logs/position_verbosity_bias__C1_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 1.0,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 0
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -4.69,
+            4.69
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 1
+        }
+      }
+    },
+    "strict_negation_constraints": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.79,
+        "semantic_acc": 0.92,
+        "content_acc": 0.77,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.2,
+        "mean_total_tokens": 119.2,
+        "wall_s": 0.96,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__base_0shot.jsonl"
+      },
+      "base_prompt_D1_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.72,
+        "semantic_acc": 0.92,
+        "content_acc": 0.69,
+        "mean_prompt_tokens": 170.0,
+        "mean_completion_tokens": 12.2,
+        "mean_total_tokens": 182.2,
+        "wall_s": 0.98,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__base_prompt_D1_inferred.jsonl"
+      },
+      "base_16shot_icl": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.76,
+        "semantic_acc": 0.93,
+        "content_acc": 0.71,
+        "mean_prompt_tokens": 2167.0,
+        "mean_completion_tokens": 12.4,
+        "mean_total_tokens": 2179.4,
+        "wall_s": 1.19,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__base_16shot_icl.jsonl"
+      },
+      "base_prompt_D2_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.8,
+        "semantic_acc": 0.89,
+        "content_acc": 0.75,
+        "mean_prompt_tokens": 156.0,
+        "mean_completion_tokens": 12.2,
+        "mean_total_tokens": 168.2,
+        "wall_s": 0.97,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__base_prompt_D2_inferred.jsonl"
+      },
+      "C1_mid_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.69,
+        "semantic_acc": 0.94,
+        "content_acc": 0.67,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.0,
+        "mean_total_tokens": 119.0,
+        "wall_s": 1.29,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_mid_late_D1__V.jsonl",
+        "band_name": "mid_late",
+        "load_ms": 20.0,
+        "compile_s": 0.73,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 11.17482,
+        "served_branch_fro": {
+          "o_proj": 8.4756,
+          "mlp_down": 7.283
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 10,
+          "total_rows": 103,
+          "alignment_checks_passed": 10,
+          "hf_fwds": 20,
+          "hf_prefill_tokens": 2982,
+          "band_rel_shift_snr": {
+            "early": 0.1205,
+            "mid_late": 0.12257,
+            "late": 0.11143
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.23,
+          "rollout_wall_s": 0.63,
+          "rollout_decode_tokens": 395,
+          "infer_prompt_tokens": 2841,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 10,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 3,
+          "constraint_acc": 0.9375,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 114.4,
+          "mean_total_tokens": 175.0,
+          "wall_s": 4.43,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_mid_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -10.0,
+          "ci95_pp": [
+            -18.0,
+            -3.0
+          ],
+          "fixed_b0_m1": 3,
+          "broken_b1_m0": 13
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -9.0,
+            5.0
+          ],
+          "fixed_b0_m1": 5,
+          "broken_b1_m0": 7
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -4.0,
+          "ci95_pp": [
+            -14.0,
+            6.0
+          ],
+          "fixed_b0_m1": 11,
+          "broken_b1_m0": 15
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_early_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.66,
+        "semantic_acc": 0.93,
+        "content_acc": 0.64,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.2,
+        "mean_total_tokens": 119.2,
+        "wall_s": 1.25,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_early_D1__V.jsonl",
+        "band_name": "early",
+        "load_ms": 16.4,
+        "compile_s": 0.65,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 11.17327,
+        "served_branch_fro": {
+          "o_proj": 8.3614,
+          "mlp_down": 7.4114
+        },
+        "norm_scale_applied": 1.106,
+        "extra_meta": {
+          "n_examples_used": 10,
+          "total_rows": 103,
+          "alignment_checks_passed": 10,
+          "hf_fwds": 20,
+          "hf_prefill_tokens": 2982,
+          "band_rel_shift_snr": {
+            "early": 0.1205,
+            "mid_late": 0.12257,
+            "late": 0.11143
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.23,
+          "rollout_wall_s": 0.63,
+          "rollout_decode_tokens": 395,
+          "infer_prompt_tokens": 2841,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 10,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 11.17482
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 112.2,
+          "mean_total_tokens": 172.8,
+          "wall_s": 4.38,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_early_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -13.0,
+          "ci95_pp": [
+            -20.0,
+            -7.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 14
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -12.0,
+            2.0
+          ],
+          "fixed_b0_m1": 5,
+          "broken_b1_m0": 10
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -7.0,
+          "ci95_pp": [
+            -17.0,
+            3.0
+          ],
+          "fixed_b0_m1": 9,
+          "broken_b1_m0": 16
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.71,
+        "semantic_acc": 0.93,
+        "content_acc": 0.69,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.0,
+        "mean_total_tokens": 119.1,
+        "wall_s": 1.24,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_late_D1__V.jsonl",
+        "band_name": "late",
+        "load_ms": 16.5,
+        "compile_s": 0.67,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 11.17393,
+        "served_branch_fro": {
+          "o_proj": 7.9047,
+          "mlp_down": 7.8977
+        },
+        "norm_scale_applied": 1.238,
+        "extra_meta": {
+          "n_examples_used": 10,
+          "total_rows": 103,
+          "alignment_checks_passed": 10,
+          "hf_fwds": 20,
+          "hf_prefill_tokens": 2982,
+          "band_rel_shift_snr": {
+            "early": 0.1205,
+            "mid_late": 0.12257,
+            "late": 0.11143
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.23,
+          "rollout_wall_s": 0.63,
+          "rollout_decode_tokens": 395,
+          "infer_prompt_tokens": 2841,
+          "infer_completion_tokens": 58,
+          "n_verified_of_16": 10,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 11.17482
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 112.1,
+          "mean_total_tokens": 172.7,
+          "wall_s": 4.39,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -8.0,
+          "ci95_pp": [
+            -15.0,
+            -1.0
+          ],
+          "fixed_b0_m1": 3,
+          "broken_b1_m0": 11
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.0,
+            7.0
+          ],
+          "fixed_b0_m1": 6,
+          "broken_b1_m0": 6
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -12.0,
+            8.0
+          ],
+          "fixed_b0_m1": 12,
+          "broken_b1_m0": 14
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -4.69,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 1
+        }
+      },
+      "C1_mid_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.79,
+        "semantic_acc": 0.9,
+        "content_acc": 0.75,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.0,
+        "mean_total_tokens": 119.0,
+        "wall_s": 1.25,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_mid_late_D2__V.jsonl",
+        "band_name": "mid_late",
+        "load_ms": 18.2,
+        "compile_s": 0.71,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 9.88643,
+        "served_branch_fro": {
+          "o_proj": 7.6636,
+          "mlp_down": 6.2458
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 11,
+          "total_rows": 122,
+          "alignment_checks_passed": 11,
+          "hf_fwds": 22,
+          "hf_prefill_tokens": 3250,
+          "band_rel_shift_snr": {
+            "early": 0.10941,
+            "mid_late": 0.11295,
+            "late": 0.10843
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.29,
+          "rollout_wall_s": 0.56,
+          "rollout_decode_tokens": 392,
+          "infer_prompt_tokens": 2910,
+          "infer_completion_tokens": 44,
+          "n_verified_of_16": 11,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.5,
+          "mean_total_tokens": 174.1,
+          "wall_s": 4.41,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_mid_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -9.0,
+            5.0
+          ],
+          "fixed_b0_m1": 5,
+          "broken_b1_m0": 7
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -5.0,
+            5.0
+          ],
+          "fixed_b0_m1": 3,
+          "broken_b1_m0": 3
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 4.0,
+          "ci95_pp": [
+            -5.0,
+            13.0
+          ],
+          "fixed_b0_m1": 12,
+          "broken_b1_m0": 8
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        }
+      },
+      "C1_early_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.74,
+        "semantic_acc": 0.92,
+        "content_acc": 0.72,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.2,
+        "mean_total_tokens": 119.3,
+        "wall_s": 1.28,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_early_D2__V.jsonl",
+        "band_name": "early",
+        "load_ms": 17.6,
+        "compile_s": 0.63,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 9.8863,
+        "served_branch_fro": {
+          "o_proj": 7.5425,
+          "mlp_down": 6.3914
+        },
+        "norm_scale_applied": 1.0693,
+        "extra_meta": {
+          "n_examples_used": 11,
+          "total_rows": 122,
+          "alignment_checks_passed": 11,
+          "hf_fwds": 22,
+          "hf_prefill_tokens": 3250,
+          "band_rel_shift_snr": {
+            "early": 0.10941,
+            "mid_late": 0.11295,
+            "late": 0.10843
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.29,
+          "rollout_wall_s": 0.56,
+          "rollout_decode_tokens": 392,
+          "infer_prompt_tokens": 2910,
+          "infer_completion_tokens": 44,
+          "n_verified_of_16": 11,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 9.88643
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.6,
+          "mean_total_tokens": 174.1,
+          "wall_s": 4.45,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_early_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -10.0,
+            0.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 6
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -3.0,
+          "ci95_pp": [
+            -11.0,
+            5.0
+          ],
+          "fixed_b0_m1": 7,
+          "broken_b1_m0": 10
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            -8.0,
+            11.0
+          ],
+          "fixed_b0_m1": 12,
+          "broken_b1_m0": 11
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        }
+      },
+      "C1_late_D2": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 0,
+        "constraint_acc": 0.82,
+        "semantic_acc": 0.91,
+        "content_acc": 0.78,
+        "mean_prompt_tokens": 107.0,
+        "mean_completion_tokens": 12.1,
+        "mean_total_tokens": 119.2,
+        "wall_s": 1.31,
+        "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_late_D2__V.jsonl",
+        "band_name": "late",
+        "load_ms": 18.3,
+        "compile_s": 0.69,
+        "adapter_mb": 4.59,
+        "num_modules": 24,
+        "served_global_fro_norm": 9.88675,
+        "served_branch_fro": {
+          "o_proj": 7.2634,
+          "mlp_down": 6.7076
+        },
+        "norm_scale_applied": 1.2451,
+        "extra_meta": {
+          "n_examples_used": 11,
+          "total_rows": 122,
+          "alignment_checks_passed": 11,
+          "hf_fwds": 22,
+          "hf_prefill_tokens": 3250,
+          "band_rel_shift_snr": {
+            "early": 0.10941,
+            "mid_late": 0.11295,
+            "late": 0.10843
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 1.29,
+          "rollout_wall_s": 0.56,
+          "rollout_decode_tokens": 392,
+          "infer_prompt_tokens": 2910,
+          "infer_completion_tokens": 44,
+          "n_verified_of_16": 11,
+          "selector_decision": "NO_OP",
+          "matched_served_fro_to": 9.88643
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 1,
+          "constraint_acc": 0.9688,
+          "semantic_acc": 0.9531,
+          "content_acc": 0.9531,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 111.6,
+          "mean_total_tokens": 172.2,
+          "wall_s": 4.45,
+          "log_file": "/mnt/halo/p0a3_probe/logs/strict_negation_constraints__C1_late_D2__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.9375,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            -5.0,
+            7.0
+          ],
+          "fixed_b0_m1": 6,
+          "broken_b1_m0": 5
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": 3.0,
+          "ci95_pp": [
+            -2.0,
+            8.0
+          ],
+          "fixed_b0_m1": 5,
+          "broken_b1_m0": 2
+        },
+        "ci_vs_16shot": {
+          "delta_pp": 7.0,
+          "ci95_pp": [
+            -2.0,
+            16.0
+          ],
+          "fixed_b0_m1": 13,
+          "broken_b1_m0": 6
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 0
+        }
+      }
+    },
+    "noop_gsm_symbolic_p2": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 1,
+        "constraint_acc": 0.99,
+        "semantic_acc": 0.93,
+        "content_acc": 0.93,
+        "mean_prompt_tokens": 132.2,
+        "mean_completion_tokens": 522.4,
+        "mean_total_tokens": 654.6,
+        "wall_s": 24.33,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_gsm_symbolic_p2__base_0shot.jsonl"
+      },
+      "base_prompt_D1_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 1,
+        "constraint_acc": 0.99,
+        "semantic_acc": 0.91,
+        "content_acc": 0.91,
+        "mean_prompt_tokens": 175.2,
+        "mean_completion_tokens": 506.6,
+        "mean_total_tokens": 681.9,
+        "wall_s": 23.64,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_gsm_symbolic_p2__base_prompt_D1_inferred.jsonl"
+      },
+      "base_16shot_icl": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 4,
+        "constraint_acc": 0.96,
+        "semantic_acc": 0.9,
+        "content_acc": 0.9,
+        "mean_prompt_tokens": 2266.2,
+        "mean_completion_tokens": 490.1,
+        "mean_total_tokens": 2756.3,
+        "wall_s": 23.13,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_gsm_symbolic_p2__base_16shot_icl.jsonl"
+      },
+      "C1_mid_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 1,
+        "constraint_acc": 0.99,
+        "semantic_acc": 0.88,
+        "content_acc": 0.88,
+        "mean_prompt_tokens": 132.2,
+        "mean_completion_tokens": 501.4,
+        "mean_total_tokens": 633.6,
+        "wall_s": 28.0,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_gsm_symbolic_p2__C1_mid_late_D1__V.jsonl",
+        "band_name": "mid_late",
+        "load_ms": 16.9,
+        "compile_s": 1.0,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 25.57936,
+        "served_branch_fro": {
+          "o_proj": 19.7989,
+          "mlp_down": 16.1958
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 16,
+          "total_rows": 192,
+          "alignment_checks_passed": 16,
+          "hf_fwds": 32,
+          "hf_prefill_tokens": 21032,
+          "band_rel_shift_snr": {
+            "early": 0.11904,
+            "mid_late": 0.13972,
+            "late": 0.12251
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.28,
+          "rollout_wall_s": 8.31,
+          "rollout_decode_tokens": 16037,
+          "infer_prompt_tokens": 2288,
+          "infer_completion_tokens": 38,
+          "n_verified_of_16": 16,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9375,
+          "content_acc": 0.9375,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.1,
+          "mean_total_tokens": 173.7,
+          "wall_s": 4.45,
+          "log_file": "/mnt/halo/p0a3_probe/logs/noop_gsm_symbolic_p2__C1_mid_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.875,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -10.0,
+            0.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 6
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -3.0,
+          "ci95_pp": [
+            -8.0,
+            1.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 4
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -8.0,
+            4.0
+          ],
+          "fixed_b0_m1": 4,
+          "broken_b1_m0": 6
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -1.56,
+          "ci95_pp": [
+            -6.25,
+            3.12
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 2
+        }
+      }
+    },
+    "noop_math500_lowgain": {
+      "base_0shot": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 18,
+        "constraint_acc": 0.82,
+        "semantic_acc": 0.78,
+        "content_acc": 0.78,
+        "mean_prompt_tokens": 97.0,
+        "mean_completion_tokens": 644.6,
+        "mean_total_tokens": 741.6,
+        "wall_s": 28.79,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_math500_lowgain__base_0shot.jsonl"
+      },
+      "base_prompt_D1_inferred": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 23,
+        "constraint_acc": 0.77,
+        "semantic_acc": 0.74,
+        "content_acc": 0.74,
+        "mean_prompt_tokens": 153.0,
+        "mean_completion_tokens": 755.1,
+        "mean_total_tokens": 908.1,
+        "wall_s": 33.32,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_math500_lowgain__base_prompt_D1_inferred.jsonl"
+      },
+      "base_16shot_icl": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 11,
+        "constraint_acc": 0.89,
+        "semantic_acc": 0.84,
+        "content_acc": 0.84,
+        "mean_prompt_tokens": 1948.0,
+        "mean_completion_tokens": 566.2,
+        "mean_total_tokens": 2514.2,
+        "wall_s": 26.56,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_math500_lowgain__base_16shot_icl.jsonl"
+      },
+      "C1_mid_late_D1": {
+        "n": 100,
+        "n_errors": 0,
+        "n_truncated": 20,
+        "constraint_acc": 0.77,
+        "semantic_acc": 0.71,
+        "content_acc": 0.71,
+        "mean_prompt_tokens": 97.0,
+        "mean_completion_tokens": 695.0,
+        "mean_total_tokens": 792.0,
+        "wall_s": 38.6,
+        "log_file": "/mnt/halo/p0a3_probe/logs/noop_math500_lowgain__C1_mid_late_D1__V.jsonl",
+        "band_name": "mid_late",
+        "load_ms": 25.4,
+        "compile_s": 0.86,
+        "adapter_mb": 6.89,
+        "num_modules": 36,
+        "served_global_fro_norm": 35.90081,
+        "served_branch_fro": {
+          "o_proj": 26.2393,
+          "mlp_down": 24.5024
+        },
+        "norm_scale_applied": 1.0,
+        "extra_meta": {
+          "n_examples_used": 11,
+          "total_rows": 132,
+          "alignment_checks_passed": 11,
+          "hf_fwds": 22,
+          "hf_prefill_tokens": 18043,
+          "band_rel_shift_snr": {
+            "early": 0.16962,
+            "mid_late": 0.18281,
+            "late": 0.14564
+          },
+          "deterministic_band_pred": "mid_late",
+          "capture_s": 2.06,
+          "rollout_wall_s": 13.34,
+          "rollout_decode_tokens": 23926,
+          "infer_prompt_tokens": 2131,
+          "infer_completion_tokens": 51,
+          "n_verified_of_16": 11,
+          "selector_decision": "NO_OP"
+        },
+        "A_eval": {
+          "n": 64,
+          "n_errors": 0,
+          "n_truncated": 2,
+          "constraint_acc": 0.9531,
+          "semantic_acc": 0.9219,
+          "content_acc": 0.9219,
+          "mean_prompt_tokens": 60.6,
+          "mean_completion_tokens": 113.2,
+          "mean_total_tokens": 173.7,
+          "wall_s": 4.65,
+          "log_file": "/mnt/halo/p0a3_probe/logs/noop_math500_lowgain__C1_mid_late_D1__A_eval.jsonl",
+          "by_category": {
+            "clean_math": 0.8125,
+            "general_qa": 0.9375,
+            "strict_format": 0.9375,
+            "json_tool": 1.0
+          }
+        },
+        "ci_vs_0shot": {
+          "delta_pp": -7.0,
+          "ci95_pp": [
+            -13.0,
+            -2.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 8
+        },
+        "ci_vs_inferred_prompt": {
+          "delta_pp": -3.0,
+          "ci95_pp": [
+            -10.0,
+            3.0
+          ],
+          "fixed_b0_m1": 4,
+          "broken_b1_m0": 7
+        },
+        "ci_vs_16shot": {
+          "delta_pp": -13.0,
+          "ci95_pp": [
+            -20.0,
+            -6.0
+          ],
+          "fixed_b0_m1": 1,
+          "broken_b1_m0": 14
+        },
+        "ci_A_eval_vs_base": {
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -7.81,
+            0.0
+          ],
+          "fixed_b0_m1": 0,
+          "broken_b1_m0": 2
+        }
+      }
+    }
+  }
+}

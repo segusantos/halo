@@ -232,14 +232,14 @@
         <div class="kpi-sub"><code>restore_adapters</code> sin merge (θ₀ diff = 0.0), 49.3 GiB VRAM, 3.48 s/step, vLLM HTTP 200.</div>
       </div>
       <div class="card">
-        <div class="kpi-num amber">Límite claro</div>
-        <div class="kpi-label"><code>Spec-to-LoRA</code> = 0% (medido)</div>
-        <div class="kpi-sub">Un edit lineal 1-step no inyecta 12 reglas simbólicas nuevas desde cero, pero <strong>sí repara circuitos conductuales latentes</strong>.</div>
+        <div class="kpi-num purple">+42 pp</div>
+        <div class="kpi-label"><code>Spec-to-LoRA</code> con Self-Play + KL</div>
+        <div class="kpi-sub">P0-A4 rompió el muro del 0%: <code>spec_record_transform</code> pasó de 0% (C1) y 24% (SGD ingenuo) a <strong>42%</strong> (5× más en cláusulas no vistas, 19.7 s, A_eval 93.8%).</div>
       </div>
     </div>
 
     <div class="callout green">
-      <strong>Gran hallazgo de P0-A2 (100% medido):</strong> El nuevo compilador <strong><code>C1</code> multi-posición con prefijo compartido</strong> (`o_proj + mlp.down_proj`, 36 módulos, 0.35 s) saltó de 80% → <strong>99%</strong> en <code>factual_sycophancy</code> y 88% → <strong>92%</strong> en <code>anti_sycophancy</code> <strong>sin ningún oracle humano</strong> (estrategia inferida por Gemma 4 solo desde 16 ejemplos) y con <code>A_eval</code> disjunto estable (95.3% / 93.8%). Siguiente micro-gate: <strong>P0-A3</strong> en 3 modos de fallo NO-sycophancy antes de entrenar SFT.
+      <strong>Bifurcación cerrada con evidencia (P0-A2 + A3 + A4):</strong> Ninguna receta fija gana en todo: <strong><code>C1</code> sin gradientes (0.35 s)</strong> clava 92–99% en sycophancy pero saca 0% en specs; <strong>SGD ingenuo</strong> sobreajusta (<code>unseen=6%</code>, A_eval −3.1 pp); <strong>Self-Play + Micro-LoRA + Anchor-KL (20 s)</strong> dispara <code>spec_record_transform</code> a <strong>42% (unseen 30%)</strong> protegiendo <code>A_eval</code>; y <strong>NO-OP</strong> protege tareas saturadas. ¡Por eso post-entrenar a Gemma 4 con Halo para programar su propia estrategia tiene sentido real!
     </div>
   </section>
 
@@ -492,12 +492,12 @@
         <tbody>
           <tr>
             <td><strong>Hoy (Día 1 · Medido)</strong></td>
-            <td><strong>P0-B PASS</strong> (Halo SFT → Offline GRPO warm-start) + <strong>P0-A</strong> + <strong>P0-A2</strong> (<code>C1</code> multi-pos: <code>factual_sycophancy 75→99%</code>, <code>anti_sycophancy 72→92%</code>, 0 oracle, <code>Spec-to-LoRA = 0%</code>).</td>
+            <td><strong>P0-B PASS</strong> (Halo SFT → Offline GRPO) + <strong>P0-A2</strong> (<code>C1</code>: <code>factual 99%</code>, <code>anti_syc 92%</code>) + <strong>P0-A3</strong> (NO-OP 5/5) + <strong>P0-A4</strong> (<code>spec_record 0→42%</code>, 5× <code>unseen</code> vs SGD ingenuo, <code>A_eval 93.8%</code>).</td>
             <td><span class="good">✓ MEDIDO</span></td>
           </tr>
           <tr>
-            <td><strong>Paso siguiente (P0-A3 · ~12 min)</strong></td>
-            <td>Validar <code>C1</code> + <code>D1_inferred</code> en <strong>3 modos de fallo NO-sycophancy</strong> (anchoring bias, position/order bias, strict negation/IFEval) + sensibilidad por banda de capas (<code>early</code> vs <code>mid-late</code> vs <code>late</code>).</td>
+            <td><strong>Paso siguiente (Revisión Codex)</strong></td>
+            <td>Validar con Codex la tesis unificada <strong>Self-WSP Meta-Learning (3 regímenes: NO-OP / C1 / Self-Play Micro-LoRA + Anchor-KL)</strong> y calibrar techo de <code>Spec-to-LoRA</code> (100 self-play / logit-KD) antes de congelar SDK.</td>
             <td><span class="warn">▶ EN REVISIÓN CODEX</span></td>
           </tr>
           <tr>
