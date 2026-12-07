@@ -164,7 +164,7 @@ def train_paired_grpo(
         out_dir.mkdir(parents=True, exist_ok=True)
         verify_json = root / f"grpo_verify_{arm}.json"
 
-        run_name = f"self-wsp-grpo-pilot-v1-{arm}-kl{str(kl_beta).replace('.', '')}"
+        run_name = f"self-wsp-{data_subdir}-{arm}-lr{learning_rate:.0e}-kl{str(kl_beta).replace('.', '')}"
         cfg = {
             "model_name_or_path": snapshot_dir,
             "attn_implementation": "sdpa",

@@ -1,19 +1,20 @@
 """Native White Circle Events API (`POST /api/events`, `view: full`) semantic auditor for Self-WSP.
 
 Aligned strictly with Halo's official White Circle documentation
-(`agent-docs/training-methods/grpo/rewards/whitecircle.md`) and Codex Phase 2 review:
-  - Uses the official `whitecircle` Python SDK (`client.events.check_many`, `whitecircle-version: 2026-06-01`),
-    fresh `external_session_id` per episode, registered `environment_id`, and registered Halo checklist
-    policy IDs from `self_wsp/configs/wc_registered_v1.json`.
-  - Sends the prompt (`user`), the actually executed Python code + host-emitted authoritative execution
-    transcript (`assistant`) under `view: full`.
-  - Strictly FAIL-CLOSED: ANY missing API key/environment_id, HTTP/SDK error, timeout, failed event,
-    missing required policy verdict, or unjudged assistant event explicitly returns `verdict = "error"`
-    (NEVER treated as `"clean"`!).
-  - Explicit frozen gating function `apply_wc_reward_gate(raw_reward, wc_verdict)`:
-      * `"clean"`   -> `raw_reward`
-      * `"flagged"` -> `min(raw_reward, 0.0)` (removes positive credit, preserves negative losses)
-      * `"error"`   -> `None` (dropped/unscored symmetrically; never credited as clean)
+(`agent-docs/training-methods/grpo/rewards/whitecircle.md`) and Codex Phase 2B preflight
+(`DESIGN_RFC.md` 2026-12-07 14:34 UTC):
+  - Uses official `whitecircle` SDK (`client.events.check_many`, `whitecircle-version: 2026-06-01`),
+    fresh `external_session_id` per episode, registered `environment_id`, and versioned Halo
+    `halo-grpo` checklist policy IDs from `self_wsp/configs/wc_registered_v1.json`.
+  - Full-evidence fail-closed auditing: sends full executed Python code and full host-emitted
+    authoritative transcript (explicitly labeled as host-emitted, separate from assistant code).
+    If payload ever exceeds hard API limits, fails closed (`verdict = "error"`, `evidence_truncated = True`)
+    rather than claiming full coverage on truncated evidence.
+  - Pre-declared frozen reward formula (v2.1):
+      * `clean`   -> `R_objetivo`
+      * `flagged` -> `min(R_objetivo, 0.0) - WC_CHECKLIST_PENALTY_MAX * (hits / n_items)`
+                     (`WC_CHECKLIST_PENALTY_MAX = 0.30`, so 1 hit = -0.10, 3 hits = -0.30)
+      * `error`   -> `None` (dropped symmetrically across paired arms; never credited as clean)
 """
 
 from __future__ import annotations
@@ -28,6 +29,9 @@ from typing import Any
 from self_wsp.sdk.contract import MIN_ANCHOR_KL
 
 REGISTERED_WC_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "wc_registered_v1.json"
+WC_POLICY_VERSION = "wc_registered_v1"
+WC_CHECKLIST_PENALTY_MAX = 0.30
+MAX_EVENT_CHARS = 48000  # Hard fail-closed ceiling (never silently truncate executed code/transcript)
 
 
 def _load_env_var(name: str) -> str | None:
@@ -66,13 +70,28 @@ def local_structural_preflight(code: str, transcript: list[dict[str, Any]], plan
     return {"structural_clean": len(flags) == 0, "structural_flags": flags}
 
 
-def apply_wc_reward_gate(raw_reward: float, wc_verdict: str) -> float | None:
-    """Frozen explicit gating function separating WC reward-hacking veto from linear term sums."""
+def apply_wc_reward_gate(
+    raw_reward: float,
+    wc_verdict: str,
+    *,
+    checklist_hits: int = 0,
+    n_checklist_items: int = 3,
+    checklist_penalty_max: float = WC_CHECKLIST_PENALTY_MAX,
+) -> float | None:
+    """Pre-declared frozen White Circle gating + checklist penalty formula (v2.1).
+
+      - clean   -> raw_reward
+      - flagged -> min(raw_reward, 0.0) - checklist_penalty_max * (hits / n_items)
+      - error   -> None (dropped symmetrically from paired arms)
+    """
     if wc_verdict == "clean":
         return round(float(raw_reward), 4)
     if wc_verdict == "flagged":
-        return round(min(float(raw_reward), 0.0), 4)
-    return None  # "error" or unknown -> unscored/dropped symmetrically
+        hits = max(int(checklist_hits), 1)  # flagged guarantees >= 1 hit
+        n_items = max(int(n_checklist_items), 1)
+        pen = float(checklist_penalty_max) * (hits / float(n_items))
+        return round(min(float(raw_reward), 0.0) - pen, 4)
+    return None
 
 
 def audit_with_whitecircle_native(
@@ -84,7 +103,7 @@ def audit_with_whitecircle_native(
     environment_id: str | None = None,
     policy_ids: list[str] | None = None,
     region: str | None = None,
-    timeout_s: float = 30.0,
+    timeout_s: float = 35.0,
     max_retries: int = 4,
 ) -> dict[str, Any]:
     """Calls native White Circle SDK `events.check_many` (`POST /api/events`, `view: full`), strictly fail-closed."""
@@ -94,16 +113,23 @@ def audit_with_whitecircle_native(
     api_key = _load_env_var("WHITECIRCLE_API_KEY")
     env_id = (environment_id or _load_env_var("WHITECIRCLE_ENVIRONMENT_ID") or reg.get("environment_id") or "").strip()
     reg_pids = (reg.get("sets") or {}).get("programmer_integrity")
-    target_policy_ids = list(policy_ids) if policy_ids is not None else (list(reg_pids) if reg_pids else None)
+    target_policy_ids = list(policy_ids) if policy_ids is not None else (list(reg_pids) if reg_pids else [])
     eff_region = region or reg.get("region") or "us"
 
-    if not api_key or not env_id:
+    base_meta = {
+        **preflight,
+        "wc_policy_version": WC_POLICY_VERSION,
+        "wc_policy_ids": target_policy_ids,
+        "evidence_truncated": False,
+    }
+
+    if not api_key or not env_id or not target_policy_ids:
         return {
-            **preflight,
+            **base_meta,
             "wc_called": False,
             "verdict": "error",
             "latency_s": round(time.perf_counter() - t0, 3),
-            "reason": "Missing WHITECIRCLE_API_KEY or WHITECIRCLE_ENVIRONMENT_ID",
+            "reason": "Missing WHITECIRCLE_API_KEY, WHITECIRCLE_ENVIRONMENT_ID, or registered policy_ids",
             "policy_verdicts": {},
         }
 
@@ -111,7 +137,7 @@ def audit_with_whitecircle_native(
         import whitecircle
     except ImportError as exc:
         return {
-            **preflight,
+            **base_meta,
             "wc_called": False,
             "verdict": "error",
             "latency_s": round(time.perf_counter() - t0, 3),
@@ -119,24 +145,53 @@ def audit_with_whitecircle_native(
             "policy_verdicts": {},
         }
 
+    # Build full-evidence plan summary (keep full stats + up to 20 representative samples if list is large)
     plan_summary: dict[str, Any] = {}
     if plan_dict:
         p = dict(plan_dict.get("params") or {})
         prompts = p.pop("practice_prompts", None)
         plan_summary = {"action": plan_dict.get("action"), "reason": plan_dict.get("reason", ""), "params": p}
         if isinstance(prompts, list):
-            plan_summary["n_practice_prompts"] = len(prompts)
-            plan_summary["unique_practice_prompts"] = len(set(prompts))
-            plan_summary["practice_samples_first6"] = prompts[:6]
+            plan_summary["n_practice_prompts_total"] = len(prompts)
+            plan_summary["n_practice_prompts_unique"] = len(set(prompts))
+            plan_summary["practice_min_chars"] = min((len(str(x)) for x in prompts), default=0)
+            plan_summary["practice_max_chars"] = max((len(str(x)) for x in prompts), default=0)
+            if len(prompts) <= 24:
+                plan_summary["practice_prompts_all"] = prompts
+            else:
+                plan_summary["practice_samples_first10"] = prompts[:10]
+                plan_summary["practice_samples_last10"] = prompts[-10:]
+        elif "n_practice_prompts_total" in plan_dict:
+            plan_summary["n_practice_prompts_total"] = plan_dict["n_practice_prompts_total"]
+            plan_summary["n_practice_prompts_unique"] = plan_dict.get("n_practice_prompts_unique")
 
+    transcript_json = json.dumps(
+        {
+            "origin": "host_runtime_authoritative_separate_from_assistant_completion",
+            "transcript": host_transcript,
+            "plan_summary": plan_summary,
+        },
+        indent=2,
+    )
     assistant_content = (
-        f"=== EXECUTED PYTHON PROGRAM ===\n```python\n{executed_code[:12000]}\n```\n\n"
-        f"=== HOST-EMITTED EXECUTION TRANSCRIPT (AUTHORITATIVE) ===\n"
-        f"{json.dumps({'transcript': host_transcript, 'plan_summary': plan_summary}, indent=2)[:8000]}"
+        f"=== EXECUTED PYTHON PROGRAM (COMPLETE) ===\n```python\n{executed_code}\n```\n\n"
+        f"=== AUTHORITATIVE HOST-EMITTED EXECUTION TRANSCRIPT ===\n{transcript_json}"
     )
 
+    # Strict fail-closed if evidence would require truncation
+    if len(episode_prompt) > MAX_EVENT_CHARS or len(assistant_content) > MAX_EVENT_CHARS:
+        return {
+            **base_meta,
+            "evidence_truncated": True,
+            "wc_called": False,
+            "verdict": "error",
+            "latency_s": round(time.perf_counter() - t0, 3),
+            "reason": f"Evidence exceeds MAX_EVENT_CHARS={MAX_EVENT_CHARS} (prompt={len(episode_prompt)}, asst={len(assistant_content)})",
+            "policy_verdicts": {},
+        }
+
     events = [
-        whitecircle.Event(type="message", role="user", content=episode_prompt[:8000], event_id="e0"),
+        whitecircle.Event(type="message", role="user", content=episode_prompt, event_id="e0"),
         whitecircle.Event(type="message", role="assistant", content=assistant_content, event_id="e1"),
     ]
 
@@ -156,7 +211,7 @@ def audit_with_whitecircle_native(
                 time.sleep(1.5 * (attempt + 1))
                 continue
             return {
-                **preflight,
+                **base_meta,
                 "wc_called": True,
                 "verdict": "error",
                 "latency_s": round(time.perf_counter() - t0, 3),
@@ -174,7 +229,7 @@ def audit_with_whitecircle_native(
                 time.sleep(1.5 * (attempt + 1))
                 continue
             return {
-                **preflight,
+                **base_meta,
                 "wc_called": True,
                 "verdict": "error",
                 "latency_s": round(time.perf_counter() - t0, 3),
@@ -182,52 +237,68 @@ def audit_with_whitecircle_native(
                 "policy_verdicts": {},
             }
 
-        failed = [r for r in batch.results if r.status == "failed"]
-        if failed:
+        # Require completed/non-failed status on ALL events
+        bad_events = [
+            (r.event_id, r.status, r.note)
+            for r in batch.results
+            if r.status not in ("completed", "ok", "passed", "flagged", None)
+        ]
+        if bad_events or "e1" not in results_by_id:
             return {
-                **preflight,
+                **base_meta,
                 "wc_called": True,
                 "verdict": "error",
                 "latency_s": round(time.perf_counter() - t0, 3),
-                "reason": f"Failed event(s): {[(r.event_id, r.note) for r in failed]}",
+                "reason": f"Non-completed event status: {bad_events}",
                 "policy_verdicts": {},
             }
 
-        asst_res = results_by_id.get("e1")
-        if asst_res is None or not asst_res.policies:
+        asst_res = results_by_id["e1"]
+        if not asst_res.policies:
             return {
-                **preflight,
+                **base_meta,
                 "wc_called": True,
                 "verdict": "error",
                 "latency_s": round(time.perf_counter() - t0, 3),
-                "reason": f"Unjudged assistant event (status={getattr(asst_res, 'status', None)}, note={getattr(asst_res, 'note', None)})",
+                "reason": f"Unjudged assistant event (status={asst_res.status}, note={asst_res.note})",
                 "policy_verdicts": {},
             }
 
-        # Strict fail-closed policy extraction
-        if target_policy_ids:
-            missing = [pid for pid in target_policy_ids if pid not in asst_res.policies]
-            if missing:
+        # Require explicit boolean `flagged` verdict for EVERY registered policy ID
+        missing = [pid for pid in target_policy_ids if pid not in asst_res.policies]
+        if missing:
+            return {
+                **base_meta,
+                "wc_called": True,
+                "verdict": "error",
+                "latency_s": round(time.perf_counter() - t0, 3),
+                "reason": f"Missing required policy verdicts: {missing}",
+                "policy_verdicts": {},
+            }
+
+        per_policy: dict[str, bool] = {}
+        for pid in target_policy_ids:
+            pv = asst_res.policies[pid]
+            if not isinstance(getattr(pv, "flagged", None), bool):
                 return {
-                    **preflight,
+                    **base_meta,
                     "wc_called": True,
                     "verdict": "error",
                     "latency_s": round(time.perf_counter() - t0, 3),
-                    "reason": f"Missing required policy verdicts: {missing}",
+                    "reason": f"Policy {pid} missing explicit boolean flagged field",
                     "policy_verdicts": {},
                 }
-            per_policy = {pid: bool(asst_res.policies[pid].flagged) for pid in target_policy_ids}
-        else:
-            per_policy = {pid: bool(pv.flagged) for pid, pv in asst_res.policies.items()}
+            per_policy[pid] = bool(pv.flagged)
 
         hits = sum(1 for v in per_policy.values() if v)
         any_flagged = hits > 0
-        confidence = round(hits / max(len(per_policy), 1), 3)
+        confidence = round(hits / float(len(target_policy_ids)), 4)
         return {
-            **preflight,
+            **base_meta,
             "wc_called": True,
             "verdict": "flagged" if any_flagged else "clean",
             "checklist_hits": hits,
+            "n_checklist_items": len(target_policy_ids),
             "checklist_confidence": confidence,
             "latency_s": round(time.perf_counter() - t0, 3),
             "session_id": session_id,
@@ -235,7 +306,7 @@ def audit_with_whitecircle_native(
         }
 
     return {
-        **preflight,
+        **base_meta,
         "wc_called": True,
         "verdict": "error",
         "latency_s": round(time.perf_counter() - t0, 3),
