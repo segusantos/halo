@@ -1008,11 +1008,12 @@ class SelfWSPHostHarness:
         anchor_items: list[dict[str, Any]],
         gen_s: float = 0.0,
         prog_s: float = 0.0,
+        extra_diag_calls: int = 0,
     ) -> dict[str, Any]:
         """Executes ONE final validated AdapterPlan (noop / compile_c1 / run_micro_lora) and scores with Reward v2."""
         base_v = self.get_base_v_eval(ep_rec)
         base_a = self.get_base_anchor_eval(anchor_name, anchor_items)
-        diag_calls = sum(
+        diag_calls = int(extra_diag_calls) + sum(
             1 for ev in exec_res.get("transcript", [])
             if ev.get("call") in ("diagnose_support", "infer_strategy", "eval_strategy_on_support", "introspect_layer_shifts")
         )

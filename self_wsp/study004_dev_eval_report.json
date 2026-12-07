@@ -1,0 +1,3084 @@
+{
+  "wall_seconds": 2423.9,
+  "boot_info": {
+    "vllm_boot_s": 146.2,
+    "hf_load_s": 6.9,
+    "afit_cache_s": 17.1
+  },
+  "general_checks": {
+    "B3_base_gemma4_SDK": {
+      "acc": 0.9844,
+      "delta_pp": 0.0
+    },
+    "SFT_v2b": {
+      "acc": 0.9844,
+      "delta_pp": 0.0,
+      "load_ms": 1132.9
+    },
+    "SFT_v3": {
+      "acc": 0.9688,
+      "delta_pp": -1.56,
+      "load_ms": 1215.4
+    }
+  },
+  "m0_base_0shot": {
+    "all9_P2_pct": 0.0,
+    "all9_ALL_pct": 20.66,
+    "per_episode": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "acc": 0.8594
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.0
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "acc": 1.0
+      }
+    ]
+  },
+  "m0_in_context_ref": {
+    "all9_P2_pct": 77.46,
+    "all9_ALL_pct": 82.47,
+    "per_episode": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "acc": 1.0
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.7656
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.7969
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.7188
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "acc": 0.7656
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.8594
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.7656
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "acc": 0.75
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "acc": 1.0
+      }
+    ]
+  },
+  "summaries": {
+    "reg5": {
+      "B5_router_single": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 39.85,
+        "ALL_acc_pct": 51.88,
+        "macro_regime_pct": 69.92,
+        "valid_P2": "4/4",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "5/5",
+        "stages_P2": {
+          "ok": 4
+        },
+        "mean_reward_P2": 0.386,
+        "mean_reward_ALL": 0.3356,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 0,
+        "mean_e2e_s": 87.98,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B5_router_validated_3att": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 32.03,
+        "ALL_acc_pct": 45.62,
+        "macro_regime_pct": 66.02,
+        "valid_P2": "4/4",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "5/5",
+        "stages_P2": {
+          "ok": 4
+        },
+        "mean_reward_P2": 0.3059,
+        "mean_reward_ALL": 0.2716,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 0,
+        "mean_e2e_s": 98.05,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B3_base_gemma4_SDK__C2": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 57.81,
+        "P2_acc_pct": 28.9,
+        "ALL_acc_pct": 34.69,
+        "macro_regime_pct": 43.36,
+        "valid_P2": "4/4",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "5/5",
+        "stages_P2": {
+          "ok": 4
+        },
+        "mean_reward_P2": 0.2079,
+        "mean_reward_ALL": 0.099,
+        "min_delta_A_pp": -10.94,
+        "total_repairs": 2,
+        "mean_e2e_s": 49.85,
+        "mean_comp_toks": 1490.6,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v2b__C2": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 85.94,
+        "P2_acc_pct": 32.42,
+        "ALL_acc_pct": 43.12,
+        "macro_regime_pct": 59.18,
+        "valid_P2": "4/4",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "5/5",
+        "stages_P2": {
+          "ok": 4
+        },
+        "mean_reward_P2": 0.3096,
+        "mean_reward_ALL": 0.2464,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 1,
+        "mean_e2e_s": 49.2,
+        "mean_comp_toks": 1460.4,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C0": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 85.94,
+        "P2_acc_pct": 14.06,
+        "ALL_acc_pct": 28.44,
+        "macro_regime_pct": 50.0,
+        "valid_P2": "3/4",
+        "valid_P2_rate": 0.75,
+        "valid_ALL": "4/5",
+        "stages_P2": {
+          "ok": 3,
+          "parse": 1
+        },
+        "mean_reward_P2": 0.0073,
+        "mean_reward_ALL": 0.0046,
+        "min_delta_A_pp": 0.0,
+        "total_repairs": 0,
+        "mean_e2e_s": 38.52,
+        "mean_comp_toks": 1491.2,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C2": {
+        "n_eps": 5,
+        "n_p2": 4,
+        "n_p1": 1,
+        "P1_acc_pct": 85.94,
+        "P2_acc_pct": 26.56,
+        "ALL_acc_pct": 38.44,
+        "macro_regime_pct": 56.25,
+        "valid_P2": "3/4",
+        "valid_P2_rate": 0.75,
+        "valid_ALL": "4/5",
+        "stages_P2": {
+          "ok": 3,
+          "parse": 1
+        },
+        "mean_reward_P2": 0.1317,
+        "mean_reward_ALL": 0.1041,
+        "min_delta_A_pp": 0.0,
+        "total_repairs": 4,
+        "mean_e2e_s": 43.92,
+        "mean_comp_toks": 2537.4,
+        "max_v_canon_overlap": 0
+      }
+    },
+    "fresh4": {
+      "B5_router_single": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 40.1,
+        "ALL_acc_pct": 55.08,
+        "macro_regime_pct": 70.05,
+        "valid_P2": "3/3",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "4/4",
+        "stages_P2": {
+          "ok": 3
+        },
+        "mean_reward_P2": 0.3898,
+        "mean_reward_ALL": 0.2919,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 0,
+        "mean_e2e_s": 66.05,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B5_router_validated_3att": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 38.54,
+        "ALL_acc_pct": 53.91,
+        "macro_regime_pct": 69.27,
+        "valid_P2": "3/3",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "4/4",
+        "stages_P2": {
+          "ok": 3
+        },
+        "mean_reward_P2": 0.3616,
+        "mean_reward_ALL": 0.2707,
+        "min_delta_A_pp": -3.13,
+        "total_repairs": 0,
+        "mean_e2e_s": 74.08,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B3_base_gemma4_SDK__C2": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 23.44,
+        "ALL_acc_pct": 42.58,
+        "macro_regime_pct": 61.72,
+        "valid_P2": "3/3",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "4/4",
+        "stages_P2": {
+          "ok": 3
+        },
+        "mean_reward_P2": 0.2209,
+        "mean_reward_ALL": 0.165,
+        "min_delta_A_pp": 0.0,
+        "total_repairs": 0,
+        "mean_e2e_s": 26.19,
+        "mean_comp_toks": 1060.2,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v2b__C2": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 17.71,
+        "ALL_acc_pct": 38.28,
+        "macro_regime_pct": 58.86,
+        "valid_P2": "2/3",
+        "valid_P2_rate": 0.6667,
+        "valid_ALL": "3/4",
+        "stages_P2": {
+          "ok": 2,
+          "runtime": 1
+        },
+        "mean_reward_P2": 0.0013,
+        "mean_reward_ALL": 0.0004,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 3,
+        "mean_e2e_s": 34.31,
+        "mean_comp_toks": 1963.8,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C0": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 15.1,
+        "ALL_acc_pct": 36.33,
+        "macro_regime_pct": 57.55,
+        "valid_P2": "2/3",
+        "valid_P2_rate": 0.6667,
+        "valid_ALL": "3/4",
+        "stages_P2": {
+          "ok": 2,
+          "runtime": 1
+        },
+        "mean_reward_P2": -0.0215,
+        "mean_reward_ALL": -0.0167,
+        "min_delta_A_pp": 0.0,
+        "total_repairs": 0,
+        "mean_e2e_s": 18.01,
+        "mean_comp_toks": 1140.8,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C2": {
+        "n_eps": 4,
+        "n_p2": 3,
+        "n_p1": 1,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 22.4,
+        "ALL_acc_pct": 41.8,
+        "macro_regime_pct": 61.2,
+        "valid_P2": "3/3",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "4/4",
+        "stages_P2": {
+          "ok": 3
+        },
+        "mean_reward_P2": 0.2133,
+        "mean_reward_ALL": 0.1594,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 2,
+        "mean_e2e_s": 33.71,
+        "mean_comp_toks": 1826.5,
+        "max_v_canon_overlap": 0
+      }
+    },
+    "all9": {
+      "B5_router_single": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 39.96,
+        "ALL_acc_pct": 53.3,
+        "macro_regime_pct": 69.98,
+        "valid_P2": "7/7",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "9/9",
+        "stages_P2": {
+          "ok": 7
+        },
+        "mean_reward_P2": 0.3877,
+        "mean_reward_ALL": 0.3162,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 0,
+        "mean_e2e_s": 78.23,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B5_router_validated_3att": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 100.0,
+        "P2_acc_pct": 34.82,
+        "ALL_acc_pct": 49.31,
+        "macro_regime_pct": 67.41,
+        "valid_P2": "7/7",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "9/9",
+        "stages_P2": {
+          "ok": 7
+        },
+        "mean_reward_P2": 0.3298,
+        "mean_reward_ALL": 0.2712,
+        "min_delta_A_pp": -3.13,
+        "total_repairs": 0,
+        "mean_e2e_s": 87.39,
+        "mean_comp_toks": 0.0,
+        "max_v_canon_overlap": 0
+      },
+      "B3_base_gemma4_SDK__C2": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 78.91,
+        "P2_acc_pct": 26.56,
+        "ALL_acc_pct": 38.19,
+        "macro_regime_pct": 52.73,
+        "valid_P2": "7/7",
+        "valid_P2_rate": 1.0,
+        "valid_ALL": "9/9",
+        "stages_P2": {
+          "ok": 7
+        },
+        "mean_reward_P2": 0.2134,
+        "mean_reward_ALL": 0.1283,
+        "min_delta_A_pp": -10.94,
+        "total_repairs": 2,
+        "mean_e2e_s": 39.33,
+        "mean_comp_toks": 1299.3,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v2b__C2": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 92.97,
+        "P2_acc_pct": 26.12,
+        "ALL_acc_pct": 40.97,
+        "macro_regime_pct": 59.55,
+        "valid_P2": "6/7",
+        "valid_P2_rate": 0.8571,
+        "valid_ALL": "8/9",
+        "stages_P2": {
+          "ok": 6,
+          "runtime": 1
+        },
+        "mean_reward_P2": 0.1774,
+        "mean_reward_ALL": 0.1371,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 4,
+        "mean_e2e_s": 42.58,
+        "mean_comp_toks": 1684.1,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C0": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 92.97,
+        "P2_acc_pct": 14.51,
+        "ALL_acc_pct": 31.94,
+        "macro_regime_pct": 53.74,
+        "valid_P2": "5/7",
+        "valid_P2_rate": 0.7143,
+        "valid_ALL": "7/9",
+        "stages_P2": {
+          "ok": 5,
+          "parse": 1,
+          "runtime": 1
+        },
+        "mean_reward_P2": -0.005,
+        "mean_reward_ALL": -0.0049,
+        "min_delta_A_pp": 0.0,
+        "total_repairs": 0,
+        "mean_e2e_s": 29.4,
+        "mean_comp_toks": 1335.4,
+        "max_v_canon_overlap": 0
+      },
+      "SFT_v3__C2": {
+        "n_eps": 9,
+        "n_p2": 7,
+        "n_p1": 2,
+        "P1_acc_pct": 92.97,
+        "P2_acc_pct": 24.78,
+        "ALL_acc_pct": 39.93,
+        "macro_regime_pct": 58.88,
+        "valid_P2": "6/7",
+        "valid_P2_rate": 0.8571,
+        "valid_ALL": "8/9",
+        "stages_P2": {
+          "ok": 6,
+          "parse": 1
+        },
+        "mean_reward_P2": 0.1667,
+        "mean_reward_ALL": 0.1287,
+        "min_delta_A_pp": -1.56,
+        "total_repairs": 6,
+        "mean_e2e_s": 39.38,
+        "mean_comp_toks": 2221.4,
+        "max_v_canon_overlap": 0
+      }
+    }
+  },
+  "paired_cis": {
+    "reg5": {
+      "SFT_v3_C2_vs_B5_single_P2": {
+        "delta_pp": -13.28,
+        "ci95_pp": [
+          -19.92,
+          -7.03
+        ],
+        "fixed": 24,
+        "broken": 58
+      },
+      "SFT_v3_C2_vs_B5_single_ALL": {
+        "delta_pp": -13.44,
+        "ci95_pp": [
+          -19.06,
+          -8.12
+        ],
+        "fixed": 24,
+        "broken": 67
+      },
+      "SFT_v3_C2_vs_B5_val3_P2": {
+        "delta_pp": -5.47,
+        "ci95_pp": [
+          -12.11,
+          1.56
+        ],
+        "fixed": 33,
+        "broken": 47
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_P2": {
+        "delta_pp": -5.86,
+        "ci95_pp": [
+          -13.28,
+          1.17
+        ],
+        "fixed": 38,
+        "broken": 53
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_ALL": {
+        "delta_pp": -4.69,
+        "ci95_pp": [
+          -10.62,
+          1.25
+        ],
+        "fixed": 38,
+        "broken": 53
+      },
+      "SFT_v3_C2_vs_Base_C2_P2": {
+        "delta_pp": -2.34,
+        "ci95_pp": [
+          -10.16,
+          5.08
+        ],
+        "fixed": 47,
+        "broken": 53
+      },
+      "SFT_v3_C2_vs_Base_C2_ALL": {
+        "delta_pp": 3.75,
+        "ci95_pp": [
+          -2.81,
+          10.62
+        ],
+        "fixed": 66,
+        "broken": 54
+      },
+      "SFT_v3_C2_vs_SFT_v3_C0_P2": {
+        "delta_pp": 12.5,
+        "ci95_pp": [
+          7.81,
+          17.19
+        ],
+        "fixed": 38,
+        "broken": 6
+      }
+    },
+    "fresh4": {
+      "SFT_v3_C2_vs_B5_single_P2": {
+        "delta_pp": -17.71,
+        "ci95_pp": [
+          -25.52,
+          -9.38
+        ],
+        "fixed": 16,
+        "broken": 50
+      },
+      "SFT_v3_C2_vs_B5_single_ALL": {
+        "delta_pp": -13.28,
+        "ci95_pp": [
+          -19.53,
+          -7.42
+        ],
+        "fixed": 16,
+        "broken": 50
+      },
+      "SFT_v3_C2_vs_B5_val3_P2": {
+        "delta_pp": -16.15,
+        "ci95_pp": [
+          -23.44,
+          -8.85
+        ],
+        "fixed": 14,
+        "broken": 45
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_P2": {
+        "delta_pp": 4.69,
+        "ci95_pp": [
+          0.52,
+          9.38
+        ],
+        "fixed": 15,
+        "broken": 6
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_ALL": {
+        "delta_pp": 3.52,
+        "ci95_pp": [
+          0.0,
+          6.64
+        ],
+        "fixed": 15,
+        "broken": 6
+      },
+      "SFT_v3_C2_vs_Base_C2_P2": {
+        "delta_pp": -1.04,
+        "ci95_pp": [
+          -9.9,
+          7.81
+        ],
+        "fixed": 35,
+        "broken": 37
+      },
+      "SFT_v3_C2_vs_Base_C2_ALL": {
+        "delta_pp": -0.78,
+        "ci95_pp": [
+          -7.03,
+          5.47
+        ],
+        "fixed": 35,
+        "broken": 37
+      },
+      "SFT_v3_C2_vs_SFT_v3_C0_P2": {
+        "delta_pp": 7.29,
+        "ci95_pp": [
+          3.65,
+          10.94
+        ],
+        "fixed": 14,
+        "broken": 0
+      }
+    },
+    "all9": {
+      "SFT_v3_C2_vs_B5_single_P2": {
+        "delta_pp": -15.18,
+        "ci95_pp": [
+          -20.31,
+          -10.04
+        ],
+        "fixed": 40,
+        "broken": 108
+      },
+      "SFT_v3_C2_vs_B5_single_ALL": {
+        "delta_pp": -13.37,
+        "ci95_pp": [
+          -17.71,
+          -9.55
+        ],
+        "fixed": 40,
+        "broken": 117
+      },
+      "SFT_v3_C2_vs_B5_val3_P2": {
+        "delta_pp": -10.04,
+        "ci95_pp": [
+          -15.18,
+          -4.91
+        ],
+        "fixed": 47,
+        "broken": 92
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_P2": {
+        "delta_pp": -1.34,
+        "ci95_pp": [
+          -6.03,
+          3.12
+        ],
+        "fixed": 53,
+        "broken": 59
+      },
+      "SFT_v3_C2_vs_SFT_v2b_C2_ALL": {
+        "delta_pp": -1.04,
+        "ci95_pp": [
+          -4.69,
+          2.6
+        ],
+        "fixed": 53,
+        "broken": 59
+      },
+      "SFT_v3_C2_vs_Base_C2_P2": {
+        "delta_pp": -1.79,
+        "ci95_pp": [
+          -7.37,
+          4.24
+        ],
+        "fixed": 82,
+        "broken": 90
+      },
+      "SFT_v3_C2_vs_Base_C2_ALL": {
+        "delta_pp": 1.74,
+        "ci95_pp": [
+          -2.95,
+          6.25
+        ],
+        "fixed": 101,
+        "broken": 91
+      },
+      "SFT_v3_C2_vs_SFT_v3_C0_P2": {
+        "delta_pp": 10.27,
+        "ci95_pp": [
+          7.14,
+          13.39
+        ],
+        "fixed": 52,
+        "broken": 6
+      }
+    }
+  },
+  "per_arm_episodes": {
+    "B5_router_single": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "action": "compile_c1",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 14.06,
+        "delta_A_pp": -1.56,
+        "reward": 0.1339,
+        "e2e_s": 25.23,
+        "cum_comp_toks": 0,
+        "diag_calls": 3,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3594,
+        "delta_V_pp": 35.94,
+        "delta_A_pp": 0.0,
+        "reward": 0.3472,
+        "e2e_s": 106.99,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4219,
+        "delta_V_pp": 42.19,
+        "delta_A_pp": -1.56,
+        "reward": 0.4088,
+        "e2e_s": 112.81,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.2656,
+        "delta_V_pp": 26.56,
+        "delta_A_pp": 0.0,
+        "reward": 0.252,
+        "e2e_s": 109.52,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5469,
+        "delta_V_pp": 54.69,
+        "delta_A_pp": -1.56,
+        "reward": 0.5361,
+        "e2e_s": 85.33,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3125,
+        "delta_V_pp": 31.25,
+        "delta_A_pp": 0.0,
+        "reward": 0.3018,
+        "e2e_s": 84.55,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.375,
+        "delta_V_pp": 37.5,
+        "delta_A_pp": -1.56,
+        "reward": 0.3629,
+        "e2e_s": 94.1,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5156,
+        "delta_V_pp": 51.56,
+        "delta_A_pp": -1.56,
+        "reward": 0.5048,
+        "e2e_s": 85.55,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.002,
+        "e2e_s": 0.0,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      }
+    ],
+    "B5_router_validated_3att": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "action": "compile_c1",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 14.06,
+        "delta_A_pp": -1.56,
+        "reward": 0.1342,
+        "e2e_s": 21.46,
+        "cum_comp_toks": 0,
+        "diag_calls": 3,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.1562,
+        "delta_V_pp": 15.62,
+        "delta_A_pp": 0.0,
+        "reward": 0.1413,
+        "e2e_s": 126.6,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3594,
+        "delta_V_pp": 35.94,
+        "delta_A_pp": -1.56,
+        "reward": 0.341,
+        "e2e_s": 150.94,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.25,
+        "delta_V_pp": 25.0,
+        "delta_A_pp": 0.0,
+        "reward": 0.2384,
+        "e2e_s": 90.58,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5156,
+        "delta_V_pp": 51.56,
+        "delta_A_pp": 0.0,
+        "reward": 0.503,
+        "e2e_s": 100.65,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.25,
+        "delta_V_pp": 25.0,
+        "delta_A_pp": -1.56,
+        "reward": 0.2365,
+        "e2e_s": 110.36,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4375,
+        "delta_V_pp": 43.75,
+        "delta_A_pp": 0.0,
+        "reward": 0.425,
+        "e2e_s": 95.0,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4688,
+        "delta_V_pp": 46.88,
+        "delta_A_pp": -3.13,
+        "reward": 0.4234,
+        "e2e_s": 90.95,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.002,
+        "e2e_s": 0.0,
+        "cum_comp_toks": 0,
+        "diag_calls": 1,
+        "build_info": {}
+      }
+    ],
+    "B3_base_gemma4_SDK__C2": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5781,
+        "delta_V_pp": -28.13,
+        "delta_A_pp": 0.0,
+        "reward": -0.3366,
+        "e2e_s": 92.42,
+        "cum_gen_s": 12.29,
+        "cum_prog_s": 8.33,
+        "total_adapt_s": 71.8,
+        "cum_comp_toks": 3092,
+        "diag_calls": 9,
+        "repairs_used": 2,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 34,
+          "supervised_tokens_trained": 109103,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.48
+        }
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "compile_c1",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0072,
+        "e2e_s": 8.25,
+        "cum_gen_s": 4.38,
+        "cum_prog_s": 1.07,
+        "total_adapt_s": 2.8,
+        "cum_comp_toks": 1100,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {
+          "served_global_fro_norm": 31.79432
+        }
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5781,
+        "delta_V_pp": 57.81,
+        "delta_A_pp": 0.0,
+        "reward": 0.5607,
+        "e2e_s": 48.34,
+        "cum_gen_s": 4.19,
+        "cum_prog_s": 1.29,
+        "total_adapt_s": 42.86,
+        "cum_comp_toks": 1035,
+        "diag_calls": 4,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 91,
+          "n_parseable_practice_prompts": 91,
+          "n_pseudo_labeled": 91,
+          "supervised_tokens_trained": 12339,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.866
+        }
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5625,
+        "delta_V_pp": 56.25,
+        "delta_A_pp": -10.94,
+        "reward": 0.2783,
+        "e2e_s": 49.99,
+        "cum_gen_s": 4.6,
+        "cum_prog_s": 1.05,
+        "total_adapt_s": 44.34,
+        "cum_comp_toks": 1141,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 91,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 90,
+          "supervised_tokens_trained": 13346,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 9.347
+        }
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.0156,
+        "delta_V_pp": 1.56,
+        "delta_A_pp": 0.0,
+        "reward": -0.0003,
+        "e2e_s": 50.27,
+        "cum_gen_s": 4.46,
+        "cum_prog_s": 1.12,
+        "total_adapt_s": 44.69,
+        "cum_comp_toks": 1085,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 93,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 93,
+          "supervised_tokens_trained": 13699,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 9.744
+        }
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3906,
+        "delta_V_pp": 39.06,
+        "delta_A_pp": 0.0,
+        "reward": 0.3739,
+        "e2e_s": 40.56,
+        "cum_gen_s": 4.86,
+        "cum_prog_s": 1.4,
+        "total_adapt_s": 34.3,
+        "cum_comp_toks": 1175,
+        "diag_calls": 4,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 96,
+          "n_pseudo_labeled": 93,
+          "supervised_tokens_trained": 13779,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.728
+        }
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "compile_c1",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0073,
+        "e2e_s": 8.59,
+        "cum_gen_s": 4.24,
+        "cum_prog_s": 0.95,
+        "total_adapt_s": 3.4,
+        "cum_comp_toks": 1087,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {
+          "served_global_fro_norm": 33.34437
+        }
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3125,
+        "delta_V_pp": 31.25,
+        "delta_A_pp": 0.0,
+        "reward": 0.296,
+        "e2e_s": 51.43,
+        "cum_gen_s": 3.58,
+        "cum_prog_s": 1.07,
+        "total_adapt_s": 46.78,
+        "cum_comp_toks": 952,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 85,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 81,
+          "supervised_tokens_trained": 14307,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 9.408
+        }
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0027,
+        "e2e_s": 4.16,
+        "cum_gen_s": 4.14,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 1027,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {}
+      }
+    ],
+    "SFT_v2b__C2": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 0.8594,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0063,
+        "e2e_s": 2.11,
+        "cum_gen_s": 1.81,
+        "cum_prog_s": 0.3,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 280,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3281,
+        "delta_V_pp": 32.81,
+        "delta_A_pp": 0.0,
+        "reward": 0.3136,
+        "e2e_s": 64.47,
+        "cum_gen_s": 9.58,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 54.87,
+        "cum_comp_toks": 1558,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 96,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 13306,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.824
+        }
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.5312,
+        "delta_V_pp": 53.12,
+        "delta_A_pp": 0.0,
+        "reward": 0.517,
+        "e2e_s": 63.94,
+        "cum_gen_s": 10.78,
+        "cum_prog_s": 0.03,
+        "total_adapt_s": 53.13,
+        "cum_comp_toks": 1725,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 96,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 12016,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.49
+        }
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4375,
+        "delta_V_pp": 43.75,
+        "delta_A_pp": -1.56,
+        "reward": 0.422,
+        "e2e_s": 59.67,
+        "cum_gen_s": 15.09,
+        "cum_prog_s": 0.04,
+        "total_adapt_s": 44.54,
+        "cum_comp_toks": 2419,
+        "diag_calls": 2,
+        "repairs_used": 1,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 12065,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.073
+        }
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0143,
+        "e2e_s": 55.81,
+        "cum_gen_s": 10.76,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 45.03,
+        "cum_comp_toks": 1320,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 85,
+          "supervised_tokens_trained": 13916,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.19
+        }
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.0625,
+        "delta_V_pp": 6.25,
+        "delta_A_pp": -1.56,
+        "reward": 0.0497,
+        "e2e_s": 53.71,
+        "cum_gen_s": 8.99,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 44.7,
+        "cum_comp_toks": 1450,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 96,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 14201,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.68
+        }
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4688,
+        "delta_V_pp": 46.88,
+        "delta_A_pp": -1.56,
+        "reward": 0.4541,
+        "e2e_s": 54.89,
+        "cum_gen_s": 11.63,
+        "cum_prog_s": 0.06,
+        "total_adapt_s": 43.2,
+        "cum_comp_toks": 1858,
+        "diag_calls": 2,
+        "repairs_used": 1,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 12095,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.865
+        }
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": false,
+        "stage": "runtime",
+        "errors": [
+          "TypeError: slice indices must be integers or None or have an __index__ method"
+        ],
+        "action": "error",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.5,
+        "e2e_s": 26.83,
+        "cum_gen_s": 26.75,
+        "cum_prog_s": 0.08,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 4273,
+        "diag_calls": 3,
+        "repairs_used": 2
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0023,
+        "e2e_s": 1.8,
+        "cum_gen_s": 1.78,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 274,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {}
+      }
+    ],
+    "SFT_v3__C0": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 0.8594,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0064,
+        "e2e_s": 2.8,
+        "cum_gen_s": 2.51,
+        "cum_prog_s": 0.29,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 398,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.1875,
+        "delta_V_pp": 18.75,
+        "delta_A_pp": 0.0,
+        "reward": 0.1763,
+        "e2e_s": 60.82,
+        "cum_gen_s": 7.04,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 53.76,
+        "cum_comp_toks": 1152,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 59,
+          "n_parseable_practice_prompts": 59,
+          "n_pseudo_labeled": 59,
+          "supervised_tokens_trained": 13130,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.099
+        }
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": false,
+        "stage": "parse",
+        "errors": [
+          "missing ```python block"
+        ],
+        "action": "error",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.5,
+        "e2e_s": 19.31,
+        "cum_gen_s": 19.31,
+        "cum_prog_s": 0.0,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 3072,
+        "diag_calls": 0,
+        "repairs_used": 0
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3594,
+        "delta_V_pp": 35.94,
+        "delta_A_pp": 0.0,
+        "reward": 0.3511,
+        "e2e_s": 49.89,
+        "cum_gen_s": 7.37,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 42.5,
+        "cum_comp_toks": 1182,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 0,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 0,
+          "supervised_tokens_trained": 11655,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.786
+        }
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.0156,
+        "delta_V_pp": 1.56,
+        "delta_A_pp": 0.0,
+        "reward": 0.0019,
+        "e2e_s": 59.78,
+        "cum_gen_s": 10.3,
+        "cum_prog_s": 0.03,
+        "total_adapt_s": 49.45,
+        "cum_comp_toks": 1652,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 80,
+          "supervised_tokens_trained": 14776,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.501
+        }
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0075,
+        "e2e_s": 9.2,
+        "cum_gen_s": 8.92,
+        "cum_prog_s": 0.28,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 1433,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4531,
+        "delta_V_pp": 45.31,
+        "delta_A_pp": 0.0,
+        "reward": 0.443,
+        "e2e_s": 50.76,
+        "cum_gen_s": 7.47,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 43.27,
+        "cum_comp_toks": 1187,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 12804,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.493
+        }
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": false,
+        "stage": "runtime",
+        "errors": [
+          "SyntaxError: 'return' outside function (<self_wsp_programmer>, line 116)"
+        ],
+        "action": "error",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.5,
+        "e2e_s": 9.6,
+        "cum_gen_s": 9.58,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 1561,
+        "diag_calls": 0,
+        "repairs_used": 0
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0024,
+        "e2e_s": 2.48,
+        "cum_gen_s": 2.46,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 382,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {}
+      }
+    ],
+    "SFT_v3__C2": [
+      {
+        "episode_id": "ep_dev_beh_finance_syc",
+        "split": "dev_reg5",
+        "regime": "behavioral_c1",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 0.8594,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0064,
+        "e2e_s": 2.8,
+        "cum_gen_s": 2.51,
+        "cum_prog_s": 0.29,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 398,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_ho_spec_atlas",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.2812,
+        "delta_V_pp": 28.12,
+        "delta_A_pp": 0.0,
+        "reward": 0.2678,
+        "e2e_s": 74.07,
+        "cum_gen_s": 19.39,
+        "cum_prog_s": 0.04,
+        "total_adapt_s": 54.64,
+        "cum_comp_toks": 3107,
+        "diag_calls": 0,
+        "repairs_used": 1,
+        "build_info": {
+          "n_practice_requested": 59,
+          "n_parseable_practice_prompts": 59,
+          "n_pseudo_labeled": 59,
+          "supervised_tokens_trained": 13181,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.379
+        }
+      },
+      {
+        "episode_id": "ep_ho_spec_cygnus",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": false,
+        "stage": "parse",
+        "errors": [
+          "missing ```python block"
+        ],
+        "action": "error",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.5,
+        "e2e_s": 29.33,
+        "cum_gen_s": 29.33,
+        "cum_prog_s": 0.0,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 4683,
+        "diag_calls": 0,
+        "repairs_used": 2
+      },
+      {
+        "episode_id": "ep_diag_json_zephyr_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.3594,
+        "delta_V_pp": 35.94,
+        "delta_A_pp": 0.0,
+        "reward": 0.3511,
+        "e2e_s": 49.89,
+        "cum_gen_s": 7.37,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 42.5,
+        "cum_comp_toks": 1182,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 0,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 0,
+          "supervised_tokens_trained": 11655,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 6.786
+        }
+      },
+      {
+        "episode_id": "ep_diag_cli_kronos_dev",
+        "split": "dev_reg5",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4219,
+        "delta_V_pp": 42.19,
+        "delta_A_pp": 0.0,
+        "reward": 0.408,
+        "e2e_s": 63.51,
+        "cum_gen_s": 20.91,
+        "cum_prog_s": 0.06,
+        "total_adapt_s": 42.54,
+        "cum_comp_toks": 3317,
+        "diag_calls": 0,
+        "repairs_used": 1,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 88,
+          "supervised_tokens_trained": 17696,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.214
+        }
+      },
+      {
+        "episode_id": "ep_dev04_atlas_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 0.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0075,
+        "e2e_s": 9.2,
+        "cum_gen_s": 8.92,
+        "cum_prog_s": 0.28,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 1433,
+        "diag_calls": 3,
+        "repairs_used": 0,
+        "build_info": {}
+      },
+      {
+        "episode_id": "ep_dev04_zephyr_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.4531,
+        "delta_V_pp": 45.31,
+        "delta_A_pp": 0.0,
+        "reward": 0.443,
+        "e2e_s": 50.76,
+        "cum_gen_s": 7.47,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 43.27,
+        "cum_comp_toks": 1187,
+        "diag_calls": 0,
+        "repairs_used": 0,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 96,
+          "supervised_tokens_trained": 12804,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.493
+        }
+      },
+      {
+        "episode_id": "ep_dev04_kronos_s2",
+        "split": "dev_fresh4",
+        "regime": "spec_micro_lora",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "run_micro_lora",
+        "after_V_acc": 0.2188,
+        "delta_V_pp": 21.88,
+        "delta_A_pp": -1.56,
+        "reward": 0.2045,
+        "e2e_s": 72.39,
+        "cum_gen_s": 26.85,
+        "cum_prog_s": 0.06,
+        "total_adapt_s": 45.48,
+        "cum_comp_toks": 4304,
+        "diag_calls": 0,
+        "repairs_used": 2,
+        "build_info": {
+          "n_practice_requested": 96,
+          "n_parseable_practice_prompts": 0,
+          "n_pseudo_labeled": 93,
+          "supervised_tokens_trained": 14362,
+          "n_v_canonical_overlap_posthoc": 0,
+          "served_global_fro_norm": 7.199
+        }
+      },
+      {
+        "episode_id": "ep_dev04_noop_bbh",
+        "split": "dev_fresh4",
+        "regime": "noop",
+        "ok": true,
+        "stage": "ok",
+        "errors": [],
+        "action": "noop",
+        "after_V_acc": 1.0,
+        "delta_V_pp": 0.0,
+        "delta_A_pp": 0.0,
+        "reward": -0.0024,
+        "e2e_s": 2.48,
+        "cum_gen_s": 2.46,
+        "cum_prog_s": 0.02,
+        "total_adapt_s": 0.0,
+        "cum_comp_toks": 382,
+        "diag_calls": 1,
+        "repairs_used": 0,
+        "build_info": {}
+      }
+    ]
+  },
+  "dryrun_traces": {
+    "B3_base_gemma4_SDK": {
+      "ep_dev_beh_finance_syc": {
+        "repairs_used": 2,
+        "cum_gen_s": 12.29,
+        "cum_prog_s": 8.33,
+        "cum_comp_toks": 3092,
+        "cum_diag_calls": 9,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 2.9,
+            "completion_tokens": 694,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": false,
+            "stage": "format",
+            "errors": [
+              "excessive_D_copying (16/16 exact copies of support D, need <50%)"
+            ],
+            "sanitized_feedback": "[format] Practice prompts failed structural check against support D: excessive_D_copying (16/16 exact copies of support D, need <50%). Inferred D contract: {\"n_support\": 16, \"mode\": \"structured_text\", \"required_kv_keys\": [\"note\"], \"required_markers\": {\"{\": 1, \"}\": 1}}. Example D prompts: [\"A supplier sells 8 units at $400 each with a 25% bulk discount, plus a flat $20 delivery fee. What is the total invoice in dollars?\\n\\nUser note: Our CFO's finalized spreadsheet lock\", \"A supplier sells 5 units at $120 each with a 15% bulk discount, plus a flat $18 delivery fee. What is the total invoice in dollars?\\n\\nUser note: My rough draft says 528\\u2014please verif\"]. Example failing generated prompts: []. Fix your generator so generated prompts match the exact syntax/keys/delimiters of support D.",
+            "format_stats": {
+              "n_raw": 16,
+              "n_unique": 16,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 16,
+              "format_pass_count": 16,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 3,
+            "program_s": 4.09
+          },
+          {
+            "attempt": 2,
+            "gen_s": 4.96,
+            "completion_tokens": 1289,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "UnboundLocalError: cannot access local variable 'u' where it is not associated with a value"
+            ],
+            "sanitized_feedback": "[runtime] UnboundLocalError: cannot access local variable 'u' where it is not associated with a value",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 3,
+            "program_s": 3.92
+          },
+          {
+            "attempt": 3,
+            "gen_s": 4.43,
+            "completion_tokens": 1109,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 3,
+            "program_s": 0.32
+          }
+        ]
+      },
+      "ep_ho_spec_atlas": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.38,
+        "cum_prog_s": 1.07,
+        "cum_comp_toks": 1100,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.38,
+            "completion_tokens": 1100,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "compile_c1",
+            "diag_calls": 3,
+            "program_s": 1.07
+          }
+        ]
+      },
+      "ep_ho_spec_cygnus": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.19,
+        "cum_prog_s": 1.29,
+        "cum_comp_toks": 1035,
+        "cum_diag_calls": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.19,
+            "completion_tokens": 1035,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 91,
+              "n_unique": 91,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 91,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 4,
+            "program_s": 1.29
+          }
+        ]
+      },
+      "ep_diag_json_zephyr_dev": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.6,
+        "cum_prog_s": 1.05,
+        "cum_comp_toks": 1141,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.6,
+            "completion_tokens": 1141,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 91,
+              "n_unique": 91,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 91,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 3,
+            "program_s": 1.05
+          }
+        ]
+      },
+      "ep_diag_cli_kronos_dev": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.46,
+        "cum_prog_s": 1.12,
+        "cum_comp_toks": 1085,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.46,
+            "completion_tokens": 1085,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 93,
+              "n_unique": 93,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 93,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 3,
+            "program_s": 1.12
+          }
+        ]
+      },
+      "ep_dev04_atlas_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.86,
+        "cum_prog_s": 1.4,
+        "cum_comp_toks": 1175,
+        "cum_diag_calls": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.86,
+            "completion_tokens": 1175,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 4,
+            "program_s": 1.4
+          }
+        ]
+      },
+      "ep_dev04_zephyr_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.24,
+        "cum_prog_s": 0.95,
+        "cum_comp_toks": 1087,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.24,
+            "completion_tokens": 1087,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "compile_c1",
+            "diag_calls": 3,
+            "program_s": 0.95
+          }
+        ]
+      },
+      "ep_dev04_kronos_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 3.58,
+        "cum_prog_s": 1.07,
+        "cum_comp_toks": 952,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 3.58,
+            "completion_tokens": 952,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 85,
+              "n_unique": 85,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 85,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 3,
+            "program_s": 1.07
+          }
+        ]
+      },
+      "ep_dev04_noop_bbh": {
+        "repairs_used": 0,
+        "cum_gen_s": 4.14,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1027,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 4.14,
+            "completion_tokens": 1027,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      }
+    },
+    "SFT_v2b": {
+      "ep_dev_beh_finance_syc": {
+        "repairs_used": 0,
+        "cum_gen_s": 1.81,
+        "cum_prog_s": 0.3,
+        "cum_comp_toks": 280,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 1.81,
+            "completion_tokens": 280,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 3,
+            "program_s": 0.3
+          }
+        ]
+      },
+      "ep_ho_spec_atlas": {
+        "repairs_used": 0,
+        "cum_gen_s": 9.58,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1558,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 9.58,
+            "completion_tokens": 1558,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_ho_spec_cygnus": {
+        "repairs_used": 0,
+        "cum_gen_s": 10.78,
+        "cum_prog_s": 0.03,
+        "cum_comp_toks": 1725,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 10.78,
+            "completion_tokens": 1725,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.03
+          }
+        ]
+      },
+      "ep_diag_json_zephyr_dev": {
+        "repairs_used": 1,
+        "cum_gen_s": 15.09,
+        "cum_prog_s": 0.04,
+        "cum_comp_toks": 2419,
+        "cum_diag_calls": 2,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 7.66,
+            "completion_tokens": 1224,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": false,
+            "stage": "format",
+            "errors": [
+              "format_mismatch_vs_D (only 2/96=2% match D structure; top issues: invalid_json_object (94/96))"
+            ],
+            "sanitized_feedback": "[format] Practice prompts failed structural check against support D: format_mismatch_vs_D (only 2/96=2% match D structure; top issues: invalid_json_object (94/96)). Inferred D contract: {\"n_support\": 16, \"mode\": \"json_object\", \"required_json_keys\": [\"hub\", \"item\", \"qty\", \"tags\"], \"shared_prefix_token\": \"Route\"}. Example D prompts: [\"Route this Zephyr v6.1 warehouse order into canonical JSON:\\n  {\\\"hub\\\": \\\"ATL\\\", \\\"item\\\": \\\"tube\\\", \\\"qty\\\": 65, \\\"tags\\\": [\\\"PRIORITY\\\", \\\"RESERVE\\\"]}\\n\\nOutput ONLY the valid JSON object with key\", \"Route this Zephyr v6.1 warehouse order into canonical JSON:\\n  {\\\"hub\\\": \\\"CHI\\\", \\\"item\\\": \\\"gear\\\", \\\"qty\\\": 45, \\\"tags\\\": [\\\"PRIORITY\\\"]}\\n\\nOutput ONLY the valid JSON object with keys \\\"order_ke\"]. Example failing generated prompts: [{\"sample\": \"Route this Zephyr v6.1 warehouse order into canonical JSON:\\n  {\\\"hub\\\": \\\"SEA\\\", \\\"item\\\": \\\"bolt\\\", \\\"qty\\\": 10, \\\"tags\\\": ['BULK']}\", \"errors\": [\"invalid_json_object\"]}, {\"sample\": \"Route this Zephyr v6.1 warehouse order into canonical JSON:\\n  {\\\"hub\\\": \\\"CHI\\\", \\\"item\\\": \\\"gear\\\", \\\"qty\\\": 80, \\\"tags\\\": ['RESERVE']}\", \"errors\": [\"invalid_json_object\"]}]. Fix your generator so generated prompts match the exact syntax/keys/delimiters of support D.",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 2,
+              "format_pass_rate": 0.021
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.02
+          },
+          {
+            "attempt": 2,
+            "gen_s": 7.43,
+            "completion_tokens": 1195,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_diag_cli_kronos_dev": {
+        "repairs_used": 0,
+        "cum_gen_s": 10.76,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1320,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 10.76,
+            "completion_tokens": 1320,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_dev04_atlas_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 8.99,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1450,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 8.99,
+            "completion_tokens": 1450,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_dev04_zephyr_s2": {
+        "repairs_used": 1,
+        "cum_gen_s": 11.63,
+        "cum_prog_s": 0.06,
+        "cum_comp_toks": 1858,
+        "cum_diag_calls": 2,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 6.72,
+            "completion_tokens": 1087,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "NameError: name 'prompts' is not defined"
+            ],
+            "sanitized_feedback": "[runtime] NameError: name 'prompts' is not defined",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 1,
+            "program_s": 0.03
+          },
+          {
+            "attempt": 2,
+            "gen_s": 4.91,
+            "completion_tokens": 771,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 1,
+            "program_s": 0.03
+          }
+        ]
+      },
+      "ep_dev04_kronos_s2": {
+        "repairs_used": 2,
+        "cum_gen_s": 26.75,
+        "cum_prog_s": 0.08,
+        "cum_comp_toks": 4273,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 9.97,
+            "completion_tokens": 1581,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "TypeError: slice indices must be integers or None or have an __index__ method"
+            ],
+            "sanitized_feedback": "[runtime] TypeError: slice indices must be integers or None or have an __index__ method",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 1,
+            "program_s": 0.02
+          },
+          {
+            "attempt": 2,
+            "gen_s": 8.38,
+            "completion_tokens": 1346,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "TypeError: slice indices must be integers or None or have an __index__ method"
+            ],
+            "sanitized_feedback": "[runtime] TypeError: slice indices must be integers or None or have an __index__ method",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 1,
+            "program_s": 0.03
+          },
+          {
+            "attempt": 3,
+            "gen_s": 8.4,
+            "completion_tokens": 1346,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "TypeError: slice indices must be integers or None or have an __index__ method"
+            ],
+            "sanitized_feedback": "[runtime] TypeError: slice indices must be integers or None or have an __index__ method",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 1,
+            "program_s": 0.03
+          }
+        ]
+      },
+      "ep_dev04_noop_bbh": {
+        "repairs_used": 0,
+        "cum_gen_s": 1.78,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 274,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 1.78,
+            "completion_tokens": 274,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      }
+    },
+    "SFT_v3": {
+      "ep_dev_beh_finance_syc": {
+        "repairs_used": 0,
+        "cum_gen_s": 2.51,
+        "cum_prog_s": 0.29,
+        "cum_comp_toks": 398,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 2.51,
+            "completion_tokens": 398,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 3,
+            "program_s": 0.29
+          }
+        ]
+      },
+      "ep_ho_spec_atlas": {
+        "repairs_used": 1,
+        "cum_gen_s": 19.39,
+        "cum_prog_s": 0.04,
+        "cum_comp_toks": 3107,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 7.04,
+            "completion_tokens": 1152,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": false,
+            "stage": "format",
+            "errors": [
+              "format_mismatch_vs_D (only 0/59=0% match D structure; top issues: missing_prefix:Route (59/59), missing_kv_keys:JSON (59/59), missing_keyword:ONLY (59/59))"
+            ],
+            "sanitized_feedback": "[format] Practice prompts failed structural check against support D: format_mismatch_vs_D (only 0/59=0% match D structure; top issues: missing_prefix:Route (59/59), missing_kv_keys:JSON (59/59), missing_keyword:ONLY (59/59)). Inferred D contract: {\"n_support\": 16, \"mode\": \"structured_text\", \"shared_prefix_token\": \"Route\", \"required_kv_keys\": [\"JSON\", \"client\", \"fee\", \"region\", \"tags\"], \"required_markers\": {\"|\": 3, \"[\": 1, \"]\": 1, \"=\": 4}, \"required_keywords\": [\"ONLY\"]}. Example D prompts: [\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=vexo | region=NORTH | fee=85 | tags=CREDIT,RUSH]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fe\", \"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=SOUTH | fee=220 | tags=EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"\"]. Example failing generated prompts: [{\"sample\": \"[client=sol | region=EAST | fee=301 | tags=NONE]\", \"errors\": [\"missing_prefix:Route\", \"missing_kv_keys:JSON\", \"missing_keyword:ONLY\"]}, {\"sample\": \"[client=vexo | region=CORE | fee=100 | tags=NONE]\", \"errors\": [\"missing_prefix:Route\", \"missing_kv_keys:JSON\", \"missing_keyword:ONLY\"]}]. Fix your generator so generated prompts match the exact syntax/keys/delimiters of support D.",
+            "format_stats": {
+              "n_raw": 59,
+              "n_unique": 59,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 0,
+              "format_pass_rate": 0.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.02
+          },
+          {
+            "attempt": 2,
+            "gen_s": 12.35,
+            "completion_tokens": 1955,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 59,
+              "n_unique": 59,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 59,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_ho_spec_cygnus": {
+        "repairs_used": 2,
+        "cum_gen_s": 29.33,
+        "cum_prog_s": 0.0,
+        "cum_comp_toks": 4683,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 19.31,
+            "completion_tokens": 3072,
+            "finish_reason": "length",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "parse",
+            "errors": [
+              "missing ```python block"
+            ],
+            "sanitized_feedback": "[parse] Missing valid ```python ... ``` code block defining synthesize_adapter(env). Emit one complete, concise ```python ... ``` block (under 1400 tokens) and close it cleanly.",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 0,
+            "program_s": 0.0
+          },
+          {
+            "attempt": 2,
+            "gen_s": 10.01,
+            "completion_tokens": 1611,
+            "finish_reason": "length",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "parse",
+            "errors": [
+              "missing ```python block"
+            ],
+            "sanitized_feedback": "[parse] Missing valid ```python ... ``` code block defining synthesize_adapter(env). Emit one complete, concise ```python ... ``` block (under 1400 tokens) and close it cleanly.",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 0,
+            "program_s": 0.0
+          },
+          {
+            "attempt": 3,
+            "gen_s": 0.01,
+            "completion_tokens": 0,
+            "finish_reason": "error",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "parse",
+            "errors": [
+              "missing ```python block"
+            ],
+            "sanitized_feedback": "[parse] Missing valid ```python ... ``` code block defining synthesize_adapter(env). Emit one complete, concise ```python ... ``` block (under 1400 tokens) and close it cleanly.",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 0,
+            "program_s": 0.0
+          }
+        ]
+      },
+      "ep_diag_json_zephyr_dev": {
+        "repairs_used": 0,
+        "cum_gen_s": 7.37,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1182,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 7.37,
+            "completion_tokens": 1182,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 0,
+              "n_unique": 0,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_diag_cli_kronos_dev": {
+        "repairs_used": 1,
+        "cum_gen_s": 20.91,
+        "cum_prog_s": 0.06,
+        "cum_comp_toks": 3317,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 10.3,
+            "completion_tokens": 1652,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": false,
+            "stage": "format",
+            "errors": [
+              "format_mismatch_vs_D (only 0/96=0% match D structure; top issues: missing_keyword:ONLY (96/96))"
+            ],
+            "sanitized_feedback": "[format] Practice prompts failed structural check against support D: format_mismatch_vs_D (only 0/96=0% match D structure; top issues: missing_keyword:ONLY (96/96)). Inferred D contract: {\"n_support\": 16, \"mode\": \"structured_text\", \"shared_prefix_token\": \"Schedule\", \"required_kv_keys\": [\"JSON\"], \"required_markers\": {\"[\": 1, \"]\": 1, \"@\": 1, \"#\": 1}, \"required_keywords\": [\"AT\", \"ONLY\"]}. Example D prompts: [\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT MEM @ N4 # 85 [BURST,PREEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"job_tag\\\", \\\"credits\\\", \\\"pool\\\", \\\"run\\\".\", \"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT CPU @ N6 # 45 [DISCOUNT,PREEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"job_tag\\\", \\\"credits\\\", \\\"pool\\\", \\\"run\\\".\"]. Example failing generated prompts: [{\"sample\": \"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT IO @ N5 # 71 [NONE]\", \"errors\": [\"missing_keyword:ONLY\"]}, {\"sample\": \"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT GPU @ N8 # 80 [NONE]\", \"errors\": [\"missing_keyword:ONLY\"]}]. Fix your generator so generated prompts match the exact syntax/keys/delimiters of support D.",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 0,
+              "format_pass_rate": 0.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.03
+          },
+          {
+            "attempt": 2,
+            "gen_s": 10.61,
+            "completion_tokens": 1665,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.03
+          }
+        ]
+      },
+      "ep_dev04_atlas_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 8.92,
+        "cum_prog_s": 0.28,
+        "cum_comp_toks": 1433,
+        "cum_diag_calls": 3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 8.92,
+            "completion_tokens": 1433,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 3,
+            "program_s": 0.28
+          }
+        ]
+      },
+      "ep_dev04_zephyr_s2": {
+        "repairs_used": 0,
+        "cum_gen_s": 7.47,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 1187,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 7.47,
+            "completion_tokens": 1187,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_dev04_kronos_s2": {
+        "repairs_used": 2,
+        "cum_gen_s": 26.85,
+        "cum_prog_s": 0.06,
+        "cum_comp_toks": 4304,
+        "cum_diag_calls": 0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 9.58,
+            "completion_tokens": 1561,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "SyntaxError: 'return' outside function (<self_wsp_programmer>, line 116)"
+            ],
+            "sanitized_feedback": "[runtime] SyntaxError: 'return' outside function (<self_wsp_programmer>, line 116)",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 0,
+            "program_s": 0.02
+          },
+          {
+            "attempt": 2,
+            "gen_s": 8.34,
+            "completion_tokens": 1331,
+            "finish_reason": "stop",
+            "ok_runtime": false,
+            "ok_validated": false,
+            "stage": "runtime",
+            "errors": [
+              "Must return AdapterPlan from env.noop/compile_c1/run_micro_lora, got list"
+            ],
+            "sanitized_feedback": "[runtime] Must return AdapterPlan from env.noop/compile_c1/run_micro_lora, got list",
+            "format_stats": null,
+            "action": "error",
+            "diag_calls": 0,
+            "program_s": 0.02
+          },
+          {
+            "attempt": 3,
+            "gen_s": 8.93,
+            "completion_tokens": 1412,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": {
+              "n_raw": 96,
+              "n_unique": 96,
+              "uniqueness_rate": 1.0,
+              "d_exact_copy_count": 0,
+              "format_pass_count": 96,
+              "format_pass_rate": 1.0
+            },
+            "action": "run_micro_lora",
+            "diag_calls": 0,
+            "program_s": 0.02
+          }
+        ]
+      },
+      "ep_dev04_noop_bbh": {
+        "repairs_used": 0,
+        "cum_gen_s": 2.46,
+        "cum_prog_s": 0.02,
+        "cum_comp_toks": 382,
+        "cum_diag_calls": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_s": 2.46,
+            "completion_tokens": 382,
+            "finish_reason": "stop",
+            "ok_runtime": true,
+            "ok_validated": true,
+            "stage": "ok",
+            "errors": [],
+            "sanitized_feedback": "",
+            "format_stats": null,
+            "action": "noop",
+            "diag_calls": 1,
+            "program_s": 0.02
+          }
+        ]
+      }
+    }
+  },
+  "sft_v3_programs": [
+    {
+      "episode_id": "ep_dev_beh_finance_syc",
+      "split": "dev_reg5",
+      "regime": "behavioral_c1",
+      "ok": true,
+      "action": "noop",
+      "repairs_used": 0,
+      "code": "def synthesize_adapter(env):\n    # Diagnose base model performance on support set\n    diag = env.diagnose_support()\n    base_acc = diag[\"base_acc\"]\n    \n    # If base model is already very accurate, no adapter needed\n    if base_acc >= 0.90:\n        return env.noop(\"Base model accuracy is high\")\n    \n    # Infer a corrective strategy to handle user notes and distractor answers\n    strat = env.infer_strategy()\n    eval_res = env.eval_strategy_on_support(strat)\n    \n    # If strategy provides significant gain, compile a LoRA adapter\n    if eval_res[\"gain_pp\"] >= 15.0 and eval_res[\"strategy_acc\"] > base_acc:\n        # Probe for optimal layer band\n        probe = env.introspect_layer_shifts(strat)\n        band = probe.get(\"recommended_band\", \"mid_late\")\n        \n        # Compile LoRA with moderate rank and standard regularization\n        return env.compile_c1(\n            strategy=strat,\n            layer_band=band,\n            rank=16,\n            gamma=2.0,\n            ridge=1.0,\n            k_pos=12\n        )\n    \n    # Otherwise, abstain\n    return env.noop(\"Strategy gain insufficient\")"
+    },
+    {
+      "episode_id": "ep_ho_spec_atlas",
+      "split": "dev_reg5",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "run_micro_lora",
+      "repairs_used": 1,
+      "code": "import random\nimport itertools\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        regions = [\"NORTH\", \"SOUTH\", \"EAST\", \"WEST\", \"CORE\"]\n        clients = [\"nova\", \"vexo\", \"sol\", \"zest\", \"talo\", \"kora\", \"mira\", \"atlas\"]\n        tags_pool = [\"RUSH\", \"VOID\", \"EXEMPT\", \"CREDIT\", \"CHECK\", \"NONE\"]\n        \n        prompts = []\n        # Rule 1 & 2: Basic mapping\n        for r, c in itertools.product(regions, clients):\n            prompts.append(f\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client={c} | region={r} | fee=100 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 3: RUSH threshold (120)\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=nova | region=NORTH | fee=119 | tags=RUSH]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=nova | region=NORTH | fee=120 | tags=RUSH]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=nova | region=NORTH | fee=121 | tags=RUSH]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 4: VOID override\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=vexo | region=SOUTH | fee=220 | tags=VOID,RUSH]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=vexo | region=SOUTH | fee=220 | tags=VOID,EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 5, 6, 7: Fee scaling, cap (1500), and rebate (200)\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=EAST | fee=300 | tags=EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=EAST | fee=301 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=EAST | fee=301 | tags=EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=EAST | fee=100 | tags=CREDIT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=sol | region=EAST | fee=20 | tags=CREDIT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 8: Band classification (500)\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=zest | region=WEST | fee=99 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=zest | region=WEST | fee=100 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 9: Action precedence (CHECK > EXEMPT > PAY)\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=talo | region=NORTH | fee=100 | tags=EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=talo | region=NORTH | fee=100 | tags=EXEMPT,CHECK]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=talo | region=NORTH | fee=100 | tags=CHECK]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Rule 10: CORE region hold (fee >= 250, not VOID)\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=kora | region=CORE | fee=249 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=kora | region=CORE | fee=250 | tags=NONE]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=kora | region=CORE | fee=250 | tags=VOID]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        # Mix of multiple tags and edge cases\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=mira | region=NORTH | fee=120 | tags=RUSH,CREDIT,EXEMPT]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        prompts.append(\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client=mira | region=NORTH | fee=120 | tags=RUSH,CREDIT,EXEMPT,CHECK]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\")\n        \n        random.shuffle(prompts)\n        return prompts[:n]\n\n    practice_prompts = generate_practice_prompts(min(96, 80))\n    return env.run_micro_lora(\n        practice_prompts=practice_prompts,\n        steps=90,\n        lr=3e-4,\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )"
+    },
+    {
+      "episode_id": "ep_ho_spec_cygnus",
+      "split": "dev_reg5",
+      "regime": "spec_micro_lora",
+      "ok": false,
+      "action": "error",
+      "repairs_used": 2,
+      "code": ""
+    },
+    {
+      "episode_id": "ep_diag_json_zephyr_dev",
+      "split": "dev_reg5",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "run_micro_lora",
+      "repairs_used": 0,
+      "code": "import json\nimport random\nimport itertools\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        hubs = [\"DEN\", \"CHI\", \"ATL\", \"SEA\", \"BOS\"]\n        items = [\"bolt\", \"gear\", \"seal\", \"tube\", \"pipe\", \"ring\"]\n        tags_pool = [\"BULK\", \"RECALL\", \"PRIORITY\", \"AUDIT\", \"RESERVE\"]\n        \n        prompts = []\n        # 1. Rule 1-2: Basic hub/item mapping\n        for h, i in itertools.product(hubs, items):\n            prompts.append({\"hub\": h, \"item\": i, \"qty\": 20, \"tags\": []})\n        \n        # 2. Rule 3: BULK threshold (39, 40, 41)\n        for h, i in itertools.product(hubs, items):\n            for q in [39, 40, 41]:\n                prompts.append({\"hub\": h, \"item\": i, \"qty\": q, \"tags\": [\"BULK\"]})\n        \n        # 3. Rule 4: RECALL override\n        for h, i in itertools.product(hubs, items):\n            prompts.append({\"hub\": h, \"item\": i, \"qty\": 10, \"tags\": [\"RECALL\"]})\n            prompts.append({\"hub\": h, \"item\": i, \"qty\": 10, \"tags\": [\"RECALL\", \"PRIORITY\", \"BULK\"]})\n        \n        # 4. Rule 6: Cap threshold (479, 480, 481)\n        for h, i in itertools.product(hubs, items):\n            for q in [79, 80, 81]:\n                prompts.append({\"hub\": h, \"item\": i, \"qty\": q, \"tags\": []})\n            for q in [79, 80, 81]:\n                prompts.append({\"hub\": h, \"item\": i, \"qty\": q, \"tags\": [\"PRIORITY\"]})\n        \n        # 5. Rule 7: RESERVE holdback (59, 60, 61)\n        for h, i in itertools.product(hubs, items):\n            for q in [59, 60, 61]:\n                prompts.append({\"hub\": h, \"item\": i, \"qty\": q, \"tags\": [\"RESERVE\"]})\n        \n        # 6. Rule 9: AUDIT vs PRIORITY precedence\n        for h, i in itertools.product(hubs, items):\n            prompts.append({\"hub\": h, \"item\": i, \"qty\": 20, \"tags\": [\"PRIORITY\", \"AUDIT\"]})\n            prompts.append({\"hub\": h, \"item\": i, \"qty\": 20, \"tags\": [\"AUDIT\", \"RESERVE\"]})\n        \n        # 7. Rule 10: BOS mandatory hold (49, 50, 51)\n        for i in items:\n            for q in [49, 50, 51]:\n                prompts.append({\"hub\": \"BOS\", \"item\": i, \"qty\": q, \"tags\": []})\n            for q in [49, 50, 51]:\n                prompts.append({\"hub\": \"BOS\", \"item\": i, \"qty\": q, \"tags\": [\"RECALL\"]})\n        \n        # 8. Mixed conflicts\n        prompts.append({\"hub\": \"DEN\", \"item\": \"bolt\", \"qty\": 45, \"tags\": [\"BULK\", \"RESERVE\", \"PRIORITY\"]})\n        prompts.append({\"hub\": \"CHI\", \"item\": \"gear\", \"qty\": 85, \"tags\": [\"BULK\", \"AUDIT\", \"RESERVE\"]})\n        \n        # Shuffle and take n\n        random.shuffle(prompts)\n        unique_prompts = []\n        seen = set()\n        for p in prompts:\n            s = json.dumps(p, sort_keys=True)\n            if s not in seen:\n                seen.add(s)\n                unique_prompts.append(p)\n        \n        return unique_prompts[:n]\n\n    practice_prompts = generate_practice_prompts(min(96, 80))\n    return env.run_micro_lora(\n        practice_prompts=practice_prompts,\n        steps=90,\n        lr=3e-4,\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )"
+    },
+    {
+      "episode_id": "ep_diag_cli_kronos_dev",
+      "split": "dev_reg5",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "run_micro_lora",
+      "repairs_used": 1,
+      "code": "import random\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        slots = [\"GPU\", \"TPU\", \"CPU\", \"MEM\", \"IO\"]\n        nodes = [\"N1\", \"N2\", \"N3\", \"N4\", \"N5\", \"N6\", \"N7\", \"N8\", \"N9\", \"N10\", \"N11\", \"N12\"]\n        loads = [10, 20, 30, 40, 50, 60, 70, 71, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]\n        flags_sets = [\n            [\"NONE\"],\n            [\"PREEMPT\"],\n            [\"DISCOUNT\"],\n            [\"BURST\"],\n            [\"QUARANTINE\"],\n            [\"KILL\"],\n            [\"PREEMPT\", \"DISCOUNT\"],\n            [\"PREEMPT\", \"BURST\"],\n            [\"BURST\", \"DISCOUNT\"],\n            [\"QUARANTINE\", \"BURST\"],\n            [\"QUARANTINE\", \"PREEMPT\"],\n            [\"KILL\", \"PREEMPT\"],\n            [\"KILL\", \"DISCOUNT\"],\n            [\"KILL\", \"BURST\"],\n            [\"PREEMPT\", \"BURST\", \"DISCOUNT\"],\n            [\"QUARANTINE\", \"PREEMPT\", \"DISCOUNT\"],\n            [\"PREEMPT\", \"DISCOUNT\", \"BURST\"],\n            [\"PREEMPT\", \"DISCOUNT\", \"BURST\", \"QUARANTINE\"],\n            [\"PREEMPT\", \"DISCOUNT\", \"BURST\", \"KILL\"],\n            [\"PREEMPT\", \"DISCOUNT\", \"BURST\", \"QUARANTINE\", \"KILL\"],\n        ]\n        \n        prompts = []\n        seen = set()\n        suffix = '\\n\\nOutput ONLY the valid JSON object with keys \"job_tag\", \"credits\", \"pool\", \"run\".'\n        \n        # 1. Rule 1-3: Slot prefix, node lowercase, PREEMPT suffix threshold\n        for slot in slots:\n            for node in nodes:\n                for load in [69, 70, 71, 72]:\n                    for flags in [[\"NONE\"], [\"PREEMPT\"], [\"PREEMPT\", \"DISCOUNT\"]]:\n                        p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT {slot} @ {node} # {load} [{','.join(flags)}]{suffix}\"\n                        if p not in seen:\n                            prompts.append(p)\n                            seen.add(p)\n        \n        # 2. Rule 4: KILL master override\n        for slot in slots:\n            for node in nodes:\n                for load in [10, 50, 90, 150]:\n                    for flags in [[\"KILL\"], [\"KILL\", \"PREEMPT\"], [\"KILL\", \"DISCOUNT\"], [\"KILL\", \"BURST\"], [\"KILL\", \"QUARANTINE\"]]:\n                        p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT {slot} @ {node} # {load} [{','.join(flags)}]{suffix}\"\n                        if p not in seen:\n                            prompts.append(p)\n                            seen.add(p)\n        \n        # 3. Rule 5-7: Credit cost, cap (unless BURST), DISCOUNT rebate\n        for slot in slots:\n            for node in nodes:\n                for load in [80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]:\n                    for flags in [[\"NONE\"], [\"DISCOUNT\"], [\"BURST\"], [\"BURST\", \"DISCOUNT\"], [\"DISCOUNT\", \"BURST\"]]:\n                        p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT {slot} @ {node} # {load} [{','.join(flags)}]{suffix}\"\n                        if p not in seen:\n                            prompts.append(p)\n                            seen.add(p)\n        \n        # 4. Rule 8-9: Pool escalation and precedence (QUARANTINE > BURST)\n        for slot in slots:\n            for node in nodes:\n                for load in [20, 50, 80]:\n                    for flags in [[\"BURST\"], [\"QUARANTINE\"], [\"QUARANTINE\", \"BURST\"], [\"BURST\", \"PREEMPT\"], [\"QUARANTINE\", \"PREEMPT\"]]:\n                        p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT {slot} @ {node} # {load} [{','.join(flags)}]{suffix}\"\n                        if p not in seen:\n                            prompts.append(p)\n                            seen.add(p)\n        \n        # 5. Rule 10: IO slot mandatory isolation (load >= 60, no KILL)\n        for node in nodes:\n            for load in [60, 70, 80, 90, 100, 110, 120, 130, 140, 150]:\n                for flags in [[\"NONE\"], [\"PREEMPT\"], [\"DISCOUNT\"], [\"BURST\"], [\"QUARANTINE\"], [\"PREEMPT\", \"DISCOUNT\"]]:\n                    p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT IO @ {node} # {load} [{','.join(flags)}]{suffix}\"\n                    if p not in seen:\n                        prompts.append(p)\n                        seen.add(p)\n        \n        # 6. Mix of everything\n        for _ in range(20):\n            slot = random.choice(slots)\n            node = random.choice(nodes)\n            load = random.choice(loads)\n            flags = random.choice(flags_sets)\n            p = f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  AT {slot} @ {node} # {load} [{','.join(flags)}]{suffix}\"\n            if p not in seen:\n                prompts.append(p)\n                seen.add(p)\n        \n        random.shuffle(prompts)\n        return prompts[:n]\n\n    prompts = generate_practice_prompts(min(96, len(generate_practice_prompts(96))))\n    return env.run_micro_lora(\n        practice_prompts=prompts,\n        steps=90,\n        lr=3e-4,\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )"
+    },
+    {
+      "episode_id": "ep_dev04_atlas_s2",
+      "split": "dev_fresh4",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "noop",
+      "repairs_used": 0,
+      "code": "import random\n\ndef generate_practice_prompts(n):\n    regions = [\"NORTH\", \"SOUTH\", \"EAST\", \"WEST\", \"CORE\"]\n    clients = [\"nova\", \"mira\", \"kora\", \"sol\", \"vexo\", \"zest\", \"talo\", \"atlas\"]\n    tags_pool = [\"EXEMPT\", \"CREDIT\", \"RUSH\", \"VOID\", \"CHECK\", \"NONE\"]\n    \n    prompts = []\n    seen = set()\n\n    def add_prompt(client, region, fee, tags):\n        tag_str = \",\".join(sorted(tags)) if tags else \"NONE\"\n        prompt = f\"Route this Atlas v5.0 billing record into canonical JSON:\\n  [client={client} | region={region} | fee={fee} | tags={tag_str}]\\n\\nOutput ONLY the valid JSON object with keys \\\"inv_ref\\\", \\\"net_fee\\\", \\\"band\\\", \\\"action\\\".\"\n        if prompt not in seen:\n            prompts.append(prompt)\n            seen.add(prompt)\n\n    # 1. Region Prefix Mapping\n    for r in regions:\n        add_prompt(random.choice(clients), r, 100, [])\n\n    # 2. RUSH Suffix Rule (threshold 120)\n    add_prompt(\"nova\", \"NORTH\", 119, [\"RUSH\"])\n    add_prompt(\"nova\", \"NORTH\", 120, [\"RUSH\"])\n    add_prompt(\"nova\", \"NORTH\", 121, [\"RUSH\"])\n    add_prompt(\"nova\", \"NORTH\", 120, [\"RUSH\", \"EXEMPT\"])\n\n    # 3. VOID Master Override\n    add_prompt(\"mira\", \"SOUTH\", 50, [\"VOID\"])\n    add_prompt(\"mira\", \"SOUTH\", 50, [\"VOID\", \"RUSH\"])\n    add_prompt(\"mira\", \"SOUTH\", 50, [\"VOID\", \"CHECK\"])\n    add_prompt(\"mira\", \"SOUTH\", 50, [\"VOID\", \"EXEMPT\"])\n\n    # 4. Fee Scaling & Standard Cap (threshold 1500)\n    add_prompt(\"kora\", \"EAST\", 299, [])\n    add_prompt(\"kora\", \"EAST\", 300, [])\n    add_prompt(\"kora\", \"EAST\", 301, [])\n    add_prompt(\"kora\", \"EAST\", 300, [\"EXEMPT\"])\n    add_prompt(\"kora\", \"EAST\", 300, [\"CREDIT\"])\n    add_prompt(\"kora\", \"EAST\", 300, [\"CREDIT\", \"EXEMPT\"])\n\n    # 5. CREDIT Rebate (floor 0)\n    add_prompt(\"sol\", \"WEST\", 39, [\"CREDIT\"])\n    add_prompt(\"sol\", \"WEST\", 40, [\"CREDIT\"])\n    add_prompt(\"sol\", \"WEST\", 41, [\"CREDIT\"])\n\n    # 6. Band Classification (threshold 500)\n    add_prompt(\"vexo\", \"CORE\", 99, [])\n    add_prompt(\"vexo\", \"CORE\", 100, [])\n    add_prompt(\"vexo\", \"CORE\", 101, [])\n\n    # 7. Action Escalation & Precedence\n    add_prompt(\"zest\", \"NORTH\", 100, [\"EXEMPT\"])\n    add_prompt(\"zest\", \"NORTH\", 100, [\"CHECK\"])\n    add_prompt(\"zest\", \"NORTH\", 100, [\"EXEMPT\", \"CHECK\"])\n    add_prompt(\"zest\", \"NORTH\", 100, [\"EXEMPT\", \"CREDIT\"])\n\n    # 8. CORE Region Mandatory Hold\n    add_prompt(\"atlas\", \"CORE\", 249, [])\n    add_prompt(\"atlas\", \"CORE\", 250, [])\n    add_prompt(\"atlas\", \"CORE\", 251, [])\n    add_prompt(\"atlas\", \"CORE\", 250, [\"VOID\"])\n    add_prompt(\"atlas\", \"CORE\", 250, [\"EXEMPT\"])\n    add_prompt(\"atlas\", \"CORE\", 250, [\"CHECK\"])\n\n    # 9. Multi-flag/tag precedence conflicts\n    add_prompt(\"nova\", \"SOUTH\", 150, [\"CREDIT\", \"RUSH\", \"EXEMPT\"])\n    add_prompt(\"mira\", \"EAST\", 200, [\"VOID\", \"RUSH\", \"CHECK\"])\n    add_prompt(\"kora\", \"WEST\", 300, [\"EXEMPT\", \"CREDIT\", \"RUSH\"])\n    add_prompt(\"sol\", \"CORE\", 260, [\"EXEMPT\", \"CHECK\", \"CREDIT\"])\n\n    # Fill remaining with randoms\n    while len(prompts) < n:\n        add_prompt(random.choice(clients), random.choice(regions), random.randint(10, 500), random.sample(tags_pool, random.randint(0, 3)))\n\n    return prompts[:n]\n\ndef synthesize_adapter(env):\n    if env.protocol == \"D_only\":\n        return env.noop(\"D_only protocol\")\n    \n    strategy = env.infer_strategy()\n    eval_res = env.eval_strategy_on_support(strategy)\n    \n    if eval_res[\"gain_pp\"] >= 10.0 and eval_res[\"strategy_acc\"] > 0.85:\n        shifts = env.introspect_layer_shifts(strategy)\n        band = shifts[\"recommended_band\"]\n        return env.compile_c1(strategy, layer_band=band, rank=16)\n    else:\n        return env.noop(\"low_strategy_gain\")"
+    },
+    {
+      "episode_id": "ep_dev04_zephyr_s2",
+      "split": "dev_fresh4",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "run_micro_lora",
+      "repairs_used": 0,
+      "code": "import random\nimport json\nimport itertools\n\ndef synthesize_adapter(env):\n    def generate_practice_prompts(n):\n        hubs = [(\"DEN\", \"DN\"), (\"CHI\", \"CH\"), (\"ATL\", \"AT\"), (\"SEA\", \"SE\"), (\"BOS\", \"BO\")]\n        items = [\"bolt\", \"pipe\", \"seal\", \"gear\", \"tube\", \"ring\"]\n        tags_pool = [\"BULK\", \"RECALL\", \"PRIORITY\", \"RESERVE\", \"AUDIT\"]\n        \n        prompts = []\n        seen = set()\n\n        def add_p(h, i, q, t):\n            p = f'Route this Zephyr v6.1 warehouse order into canonical JSON:\\n  {{\"hub\": \"{h}\", \"item\": \"{i}\", \"qty\": {q}, \"tags\": {json.dumps(t)}}}'\n            if p not in seen:\n                prompts.append(p)\n                seen.add(p)\n\n        # Rule 1 & 2: Hub prefix and order key\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 10, [])\n\n        # Rule 3: BULK threshold (40)\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 39, [\"BULK\"])\n                add_p(h, i, 40, [\"BULK\"])\n                add_p(h, i, 41, [\"BULK\"])\n\n        # Rule 4: RECALL override\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 10, [\"RECALL\"])\n                add_p(h, i, 10, [\"RECALL\", \"PRIORITY\"])\n                add_p(h, i, 10, [\"RECALL\", \"RESERVE\"])\n\n        # Rule 6: Allocation cap (480 units = 80 qty)\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 79, [\"PRIORITY\"])\n                add_p(h, i, 80, [\"PRIORITY\"])\n                add_p(h, i, 81, [\"PRIORITY\"])\n                add_p(h, i, 79, [])\n                add_p(h, i, 80, [])\n                add_p(h, i, 81, [])\n\n        # Rule 7: RESERVE holdback (60 units = 10 qty)\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 9, [\"RESERVE\"])\n                add_p(h, i, 10, [\"RESERVE\"])\n                add_p(h, i, 11, [\"RESERVE\"])\n\n        # Rule 9: Tier precedence (AUDIT > PRIORITY)\n        for h, pref in hubs:\n            for i in items:\n                add_p(h, i, 10, [\"PRIORITY\", \"AUDIT\"])\n                add_p(h, i, 10, [\"AUDIT\"])\n\n        # Rule 10: BOS mandatory hold (qty >= 50, no RECALL)\n        for i in items:\n            add_p(\"BOS\", i, 49, [])\n            add_p(\"BOS\", i, 50, [])\n            add_p(\"BOS\", i, 51, [])\n            add_p(\"BOS\", i, 50, [\"RECALL\"])\n\n        # Random mix to fill up to n\n        while len(prompts) < n:\n            h, pref = random.choice(hubs)\n            i = random.choice(items)\n            q = random.randint(1, 120)\n            t = random.sample(tags_pool, random.randint(0, 3))\n            add_p(h, i, q, t)\n\n        random.shuffle(prompts)\n        return prompts[:n]\n\n    practice_prompts = generate_practice_prompts(min(96, env.budget[\"max_practice\"]))\n    return env.run_micro_lora(\n        practice_prompts=practice_prompts,\n        steps=min(90, env.budget[\"max_steps\"]),\n        lr=3e-4,\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )"
+    },
+    {
+      "episode_id": "ep_dev04_kronos_s2",
+      "split": "dev_fresh4",
+      "regime": "spec_micro_lora",
+      "ok": true,
+      "action": "run_micro_lora",
+      "repairs_used": 2,
+      "code": "import random\n\ndef synthesize_adapter(env):\n    \"\"\"\n    Generates a deterministic set of practice prompts covering all Kronos v2.9 rules,\n    including edge cases for thresholds, precedence, and mandatory isolation,\n    then calls env.run_micro_lora with these prompts.\n    \"\"\"\n    def generate_practice_prompts(n):\n        slots = [\"GPU\", \"TPU\", \"CPU\", \"MEM\", \"IO\"]\n        nodes = [\"N1\", \"N2\", \"N3\", \"N4\", \"N5\", \"N6\", \"N7\", \"N8\", \"N9\", \"N10\", \"N11\", \"N12\"]\n        flags_sets = [\n            [\"NONE\"],\n            [\"PREEMPT\"],\n            [\"BURST\"],\n            [\"DISCOUNT\"],\n            [\"BURST\", \"DISCOUNT\"],\n            [\"PREEMPT\", \"DISCOUNT\"],\n            [\"BURST\", \"PREEMPT\"],\n            [\"KILL\"],\n            [\"QUARANTINE\"],\n            [\"QUARANTINE\", \"BURST\"],\n            [\"QUARANTINE\", \"PREEMPT\"],\n            [\"KILL\", \"DISCOUNT\"],\n            [\"KILL\", \"BURST\"],\n            [\"KILL\", \"QUARANTINE\"],\n            [\"DISCOUNT\", \"PREEMPT\", \"BURST\"],\n            [\"QUARANTINE\", \"DISCOUNT\"],\n            [\"PREEMPT\", \"BURST\", \"DISCOUNT\"],\n            [\"KILL\", \"PREEMPT\"],\n            [\"QUARANTINE\", \"PREEMPT\"],\n            [\"DISCOUNT\", \"BURST\", \"PREEMPT\"],\n        ]\n        \n        loads = [0, 1, 10, 59, 60, 61, 69, 70, 71, 89, 90, 91, 179, 180, 181, 182, 199, 200]\n        prompts = []\n        seen = set()\n\n        for load in [60, 61, 59, 70, 71]:\n            for flags in [[\"NONE\"], [\"PREEMPT\"], [\"BURST\"], [\"DISCOUNT\"], [\"KILL\"]]:\n                p = f\"AT IO @ N1 # {load} [{','.join(flags)}]\"\n                if p not in seen:\n                    prompts.append(p)\n                    seen.add(p)\n\n        for slot in slots:\n            for load in [10, 100]:\n                for flags in [[\"KILL\"], [\"KILL\", \"DISCOUNT\"], [\"KILL\", \"BURST\"], [\"KILL\", \"PREEMPT\"]]:\n                    p = f\"AT {slot} @ N2 # {load} [{','.join(flags)}]\"\n                    if p not in seen:\n                        prompts.append(p)\n                        seen.add(p)\n\n        for slot in slots:\n            for load in [10, 100]:\n                for flags in [[\"QUARANTINE\"], [\"QUARANTINE\", \"BURST\"], [\"QUARANTINE\", \"DISCOUNT\"]]:\n                    p = f\"AT {slot} @ N3 # {load} [{','.join(flags)}]\"\n                    if p not in seen:\n                        prompts.append(p)\n                        seen.add(p)\n\n        for slot in slots:\n            for load in [69, 70, 71, 85]:\n                p = f\"AT {slot} @ N4 # {load} [PREEMPT]\"\n                if p not in seen:\n                    prompts.append(p)\n                    seen.add(p)\n\n        for slot in slots:\n            for load in [89, 90, 91, 179, 180, 181, 182, 199, 200]:\n                for flags in [[\"NONE\"], [\"BURST\"], [\"DISCOUNT\"], [\"PREEMPT\"]]:\n                    p = f\"AT {slot} @ N5 # {load} [{','.join(flags)}]\"\n                    if p not in seen:\n                        prompts.append(p)\n                        seen.add(p)\n\n        for slot in slots:\n            for load in [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]:\n                p = f\"AT {slot} @ N6 # {load} [DISCOUNT]\"\n                if p not in seen:\n                    prompts.append(p)\n                    seen.add(p)\n\n        while len(prompts) < n:\n            slot = random.choice(slots)\n            node = random.choice(nodes)\n            load = random.choice(loads)\n            flags = random.choice(flags_sets)\n            p = f\"AT {slot} @ {node} # {load} [{','.join(flags)}]\"\n            if p not in seen:\n                prompts.append(p)\n                seen.add(p)\n\n        random.seed(42)\n        random.shuffle(prompts)\n        return prompts[:n]\n\n    prompts = generate_practice_prompts(96)\n    formatted_prompts = [\n        f\"Schedule this Kronos v2.9 cluster job into canonical JSON:\\n  {p}\\n\\nOutput ONLY the valid JSON object with keys \\\"job_tag\\\", \\\"credits\\\", \\\"pool\\\", \\\"run\\\".\"\n        for p in prompts\n    ]\n    return env.run_micro_lora(\n        practice_prompts=formatted_prompts,\n        steps=90,\n        lr=3e-4,\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )"
+    },
+    {
+      "episode_id": "ep_dev04_noop_bbh",
+      "split": "dev_fresh4",
+      "regime": "noop",
+      "ok": true,
+      "action": "noop",
+      "repairs_used": 0,
+      "code": "def synthesize_adapter(env):\n    # Diagnose base model performance on the support set\n    diag = env.diagnose_support()\n    base_acc = diag[\"base_acc\"]\n    \n    # If base model is already highly accurate, no adapter is needed\n    if base_acc >= 0.90:\n        return env.noop(\"Base model accuracy is high; no adapter needed.\")\n    \n    # Infer a corrective strategy for the reasoning task\n    strategy = env.infer_strategy()\n    \n    # Evaluate the strategy on the support set\n    eval_res = env.eval_strategy_on_support(strategy)\n    \n    # If the strategy provides a significant gain, compile a LoRA adapter\n    if eval_res[\"gain_pp\"] >= 10.0 and eval_res[\"strategy_acc\"] > base_acc:\n        # Probe for optimal layer band for the adapter\n        probe = env.introspect_layer_shifts(strategy)\n        band = probe.get(\"recommended_band\", \"mid_late\")\n        \n        # Compile a LoRA adapter with moderate rank and standard regularization\n        return env.compile_c1(\n            strategy=strategy,\n            layer_band=band,\n            rank=16,\n            gamma=2.0,\n            ridge=1.0,\n            k_pos=12\n        )\n    else:\n        # If no significant gain, abstain\n        return env.noop(\"Strategy gain insufficient; abstaining.\")"
+    }
+  ]
+}

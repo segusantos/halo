@@ -1,0 +1,67 @@
+{
+  "run_name": "self-wsp-study004-sft-v3-multiturn-r64",
+  "wall_seconds": 217.1,
+  "n_train_rows": 92,
+  "n_val_rows": 18,
+  "max_tokens_seen": 7607,
+  "effective_max_length": 8192,
+  "dropped_rows": 0,
+  "train_on_last_assistant_only": true,
+  "mask_proofs": {
+    "turn1_spec_proof": {
+      "episode_id": "ep_s3_spec_cli_deploy_r02",
+      "regime": "spec_micro_lora",
+      "is_repair_row": false,
+      "n_messages": 3,
+      "total_tokens": 2956,
+      "masked_tokens": 2256,
+      "unmasked_tokens": 700,
+      "unmasked_head_200": "<|turn>model\n**Diagnosis:** The task is a deterministic CLI policy with a fixed JSON output. The order of operations is base batch, then canary halving, then +10 for large fleets, then the gate. Dev a",
+      "unmasked_tail_120": "\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True,\n    )\n```<turn|>"
+    },
+    "turn2_repair_proof": {
+      "episode_id": "ep_s3_spec_json_ledge_r02",
+      "regime": "spec_micro_lora",
+      "is_repair_row": true,
+      "n_messages": 5,
+      "total_tokens": 5835,
+      "masked_tokens": 4098,
+      "unmasked_tokens": 1737,
+      "unmasked_head_200": "<|turn>model\n```python\nimport json\nimport itertools\n\ndef synthesize_adapter(env):\n    # Deterministic generator for practice prompts covering all rules, boundaries, and precedence\n    def generate_pra",
+      "unmasked_tail_120": ",\n        anchor_kl=0.5,\n        rank=16,\n        layer_band=\"mid_late\",\n        include_d_support=True\n    )\n```<turn|>"
+    }
+  },
+  "regime_token_stats": {
+    "spec_micro_lora": {
+      "rows": 46,
+      "total_toks": 199085,
+      "sup_toks": 52918,
+      "max_toks": 7607,
+      "sup_token_share": 0.85
+    },
+    "behavioral_c1": {
+      "rows": 10,
+      "total_toks": 27921,
+      "sup_toks": 3266,
+      "max_toks": 3020,
+      "sup_token_share": 0.0525
+    },
+    "noop": {
+      "rows": 16,
+      "total_toks": 41890,
+      "sup_toks": 5043,
+      "max_toks": 3687,
+      "sup_token_share": 0.081
+    },
+    "replay": {
+      "rows": 20,
+      "total_toks": 1755,
+      "sup_toks": 1028,
+      "max_toks": 151,
+      "sup_token_share": 0.0165
+    }
+  },
+  "final_adapter_dir": "/mnt/halo/sft_v3_study004/surgeon_sft_v3_ckpt/final_adapter",
+  "num_tensors": 410,
+  "trainable_params": 74342400
+}
