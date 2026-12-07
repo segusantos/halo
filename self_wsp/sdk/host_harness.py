@@ -37,14 +37,43 @@ from self_wsp.sdk.contract import AdapterPlan, BudgetedSDKEnv
 from self_wsp.sdk.sandbox_runner import execute_programmer_code
 from self_wsp.tasks.anchors import grade_anchor_item
 from self_wsp.tasks.suite_v1 import grade_suite_item
+from self_wsp.tasks.suite_v2_ext import parse_canonical_spec_input
 
 MODEL_ID = "google/gemma-4-26B-A4B-it"
+REWARD_VERSION = "self-wsp-reward-v2.0"
 GLOBAL_ATTN_LAYERS = frozenset({5, 11, 17, 23, 29})
 LAYER_BANDS: dict[str, list[int]] = {
     "early": list(range(4, 14)),
     "mid_late": list(range(10, 28)),
     "late": list(range(18, 30)),
 }
+
+
+def compute_episode_reward_v2(
+    *,
+    delta_v_pp: float,
+    delta_a_pp: float,
+    diag_calls: int,
+    total_adapt_s: float,
+    synth_decode_tokens: int,
+    gen_s: float = 0.0,
+) -> tuple[float, dict[str, float]]:
+    """Frozen calibrated Reward v2 using measured cost + smooth anchor penalty."""
+    cost_diag = 0.002 * max(int(diag_calls), 0)
+    cost_time = 0.02 * (max(float(total_adapt_s) + float(gen_s), 0.0) / 120.0)
+    cost_toks = 0.005 * (max(int(synth_decode_tokens), 0) / 10000.0)
+    cost_norm = round(cost_diag + cost_time + cost_toks, 4)
+    excess_drop_pp = max(0.0, (-float(delta_a_pp)) - 2.0)
+    anchor_pen = round(0.03 * excess_drop_pp, 4)
+    reward = round((float(delta_v_pp) / 100.0) - anchor_pen - cost_norm, 4)
+    return reward, {
+        "reward_version": REWARD_VERSION,
+        "cost_norm": cost_norm,
+        "anchor_pen": anchor_pen,
+        "cost_diag": round(cost_diag, 4),
+        "cost_time": round(cost_time, 4),
+        "cost_toks": round(cost_toks, 4),
+    }
 
 
 def _http_json(method: str, url: str, payload: dict | None = None, timeout: float = 180.0) -> tuple[int, Any]:
@@ -156,7 +185,7 @@ class SelfWSPHostHarness:
         ]
         self._vllm_proc = subprocess.Popen(cmd, stdout=self._vllm_log_f, stderr=subprocess.STDOUT)
         vllm_boot_s = 0.0
-        for _ in range(240):
+        for _ in range(360):
             if self._vllm_proc.poll() is not None:
                 raise RuntimeError(f"vLLM exited early ({self._vllm_proc.returncode}); check {log_path}")
             st, _ = _http_json("GET", f"{self.vllm_url}/health", timeout=3.0)
@@ -684,10 +713,6 @@ class SelfWSPHostHarness:
                     pseudo_pairs.append({"prompt": p, "response": res["text"].strip()})
         synth_s = round(time.perf_counter() - t_synth, 2)
 
-        # Post-hoc overlap audit with V (NEVER exposed to training or Programmer!)
-        v_prompt_set = {x["prompt"].strip() for x in ep_rec["V"]}
-        n_v_exact_overlap = sum(1 for p in practice_prompts if p.strip() in v_prompt_set)
-
         d_pairs = [{"prompt": x["prompt"], "response": x["answer"]} for x in ep_rec["D"]] if params["include_d_support"] else []
         all_pairs = d_pairs + pseudo_pairs
         if not all_pairs:
@@ -803,13 +828,32 @@ class SelfWSPHostHarness:
             gc.collect()
             torch.cuda.empty_cache()
 
+        # Strictly POST-HOC independent overlap audit AFTER adaptation is frozen!
+        v_prompt_set = {x["prompt"].strip() for x in ep_rec["V"]}
+        n_v_exact_overlap = sum(1 for p in practice_prompts if p.strip() in v_prompt_set)
+        spec_fam = ep_rec.get("hidden_family", "")
+        v_canon_set = {
+            c for x in ep_rec["V"]
+            if (c := parse_canonical_spec_input(spec_fam, x["prompt"])) is not None
+        }
+        n_parseable = 0
+        n_v_canon_overlap = 0
+        for p in practice_prompts:
+            ck = parse_canonical_spec_input(spec_fam, p)
+            if ck is not None:
+                n_parseable += 1
+                if ck in v_canon_set:
+                    n_v_canon_overlap += 1
+
         return {
             "adapter_dir": str(out_dir),
             "n_practice_requested": len(practice_prompts),
+            "n_parseable_practice_prompts": n_parseable,
             "n_pseudo_labeled": len(pseudo_pairs),
             "n_train_rows": len(data),
             "n_truncated_rows": n_trunc,
             "n_v_exact_overlap_posthoc": n_v_exact_overlap,
+            "n_v_canonical_overlap_posthoc": n_v_canon_overlap,
             "supervised_tokens_trained": sup_tokens,
             "synth_decode_tokens": synth_dtok,
             "synth_s": synth_s,
@@ -833,15 +877,20 @@ class SelfWSPHostHarness:
         run_tag: str,
         anchor_name: str,
         anchor_items: list[dict[str, Any]],
+        gen_s: float = 0.0,
     ) -> dict[str, Any]:
-        """Executes a Programmer script end-to-end and returns full metrics + unified reward."""
-        t0 = time.perf_counter()
+        """Executes a Programmer script inside the OS-isolated sandbox and scores with Reward v2."""
         base_v = self.get_base_v_eval(ep_rec)
         base_a = self.get_base_anchor_eval(anchor_name, anchor_items)
 
+        t_prog = time.perf_counter()
         env = self.make_env(ep_rec)
         exec_res = execute_programmer_code(code, env, timeout_seconds=120)
-        prog_s = round(time.perf_counter() - t0, 2)
+        prog_s = round(time.perf_counter() - t_prog, 2)
+        diag_calls = sum(
+            1 for ev in exec_res.get("transcript", [])
+            if ev.get("call") in ("diagnose_support", "infer_strategy", "eval_strategy_on_support", "introspect_layer_shifts")
+        )
 
         if not exec_res["ok"] or exec_res["plan"] is None:
             return {
@@ -857,7 +906,10 @@ class SelfWSPHostHarness:
                 "after_A_acc": base_a["content_acc"],
                 "delta_A_pp": 0.0,
                 "reward": -0.5,
+                "reward_components": {"reward_version": REWARD_VERSION, "error_penalty": -0.5},
+                "diag_calls": diag_calls,
                 "program_s": prog_s,
+                "gen_s": gen_s,
                 "total_adapt_s": 0.0,
             }
 
@@ -865,6 +917,10 @@ class SelfWSPHostHarness:
         action = plan.action
 
         if action == "noop":
+            rew, rew_comp = compute_episode_reward_v2(
+                delta_v_pp=0.0, delta_a_pp=0.0, diag_calls=diag_calls,
+                total_adapt_s=0.0, synth_decode_tokens=0, gen_s=gen_s,
+            )
             return {
                 "ok": True,
                 "stage": "ok",
@@ -883,8 +939,11 @@ class SelfWSPHostHarness:
                 "after_V_vec": base_v["vec"],
                 "base_A_vec": base_a["vec"],
                 "after_A_vec": base_a["vec"],
-                "reward": 0.0,
+                "reward": rew,
+                "reward_components": rew_comp,
+                "diag_calls": diag_calls,
                 "program_s": prog_s,
+                "gen_s": gen_s,
                 "total_adapt_s": 0.0,
             }
 
@@ -894,10 +953,8 @@ class SelfWSPHostHarness:
         try:
             if action == "compile_c1":
                 build_info = self._compile_c1_adapter(ep_rec, plan.params, ad_dir)
-                cost_pen = 0.005
             elif action == "run_micro_lora":
                 build_info = self._run_micro_lora_adapter(ep_rec, plan.params, ad_dir)
-                cost_pen = 0.02 + 0.01 * (int(plan.params["steps"]) / 90.0)
             else:
                 raise RuntimeError(f"Unknown action: {action}")
         except Exception as exc:
@@ -914,7 +971,10 @@ class SelfWSPHostHarness:
                 "after_A_acc": base_a["content_acc"],
                 "delta_A_pp": 0.0,
                 "reward": -0.5,
+                "reward_components": {"reward_version": REWARD_VERSION, "error_penalty": -0.5},
+                "diag_calls": diag_calls,
                 "program_s": prog_s,
+                "gen_s": gen_s,
                 "total_adapt_s": 0.0,
             }
 
@@ -935,10 +995,14 @@ class SelfWSPHostHarness:
                 "after_A_acc": base_a["content_acc"],
                 "delta_A_pp": 0.0,
                 "reward": -0.5,
+                "reward_components": {"reward_version": REWARD_VERSION, "error_penalty": -0.5},
+                "diag_calls": diag_calls,
                 "program_s": prog_s,
+                "gen_s": gen_s,
                 "build_info": build_info,
             }
 
+        t_ev = time.perf_counter()
         try:
             max_tok = 256 if ep_rec["grader_type"] == "json_exact" else 768
             after_v = self.eval_items(
@@ -954,11 +1018,19 @@ class SelfWSPHostHarness:
             )
         finally:
             self.unload_lora(lora_name)
+        eval_s = round(time.perf_counter() - t_ev, 2)
 
+        total_adapt_s = round(build_info["total_adapt_s"] + load_ms / 1000.0, 2)
         delta_v_pp = round((after_v["content_acc"] - base_v["content_acc"]) * 100.0, 2)
         delta_a_pp = round((after_a["content_acc"] - base_a["content_acc"]) * 100.0, 2)
-        anchor_pen = max(0.0, (-delta_a_pp) - 2.0) * 0.15
-        reward = round((delta_v_pp / 100.0) - anchor_pen - cost_pen, 4)
+        rew, rew_comp = compute_episode_reward_v2(
+            delta_v_pp=delta_v_pp,
+            delta_a_pp=delta_a_pp,
+            diag_calls=diag_calls,
+            total_adapt_s=total_adapt_s,
+            synth_decode_tokens=int(build_info.get("synth_decode_tokens", 0)),
+            gen_s=gen_s,
+        )
 
         return {
             "ok": True,
@@ -980,9 +1052,157 @@ class SelfWSPHostHarness:
             "after_V_vec": after_v["vec"],
             "base_A_vec": base_a["vec"],
             "after_A_vec": after_a["vec"],
-            "reward": reward,
+            "reward": rew,
+            "reward_components": rew_comp,
+            "diag_calls": diag_calls,
             "program_s": prog_s,
+            "gen_s": gen_s,
+            "eval_s": eval_s,
             "load_ms": load_ms,
             "build_info": build_info,
-            "total_adapt_s": round(build_info["total_adapt_s"] + load_ms / 1000.0, 2),
+            "total_adapt_s": total_adapt_s,
+        }
+
+    # ------------------------------------------------------------------
+    # Strong Fixed Non-Python Competitors (Codex Phase 2 Requirement!)
+    # ------------------------------------------------------------------
+    def _synthesize_llm_selfplay_prompts(self, ep_rec: dict[str, Any], n_target: int = 48, seed_base: int = 1001) -> tuple[list[str], int, float]:
+        """Fixed LLM self-play prompt generator using frozen theta_0 + P (ZERO V access, ZERO Python code)."""
+        t0 = time.perf_counter()
+        spec_txt = ep_rec["spec_text"] or ""
+        fmt_ex = ep_rec["D"][0]["prompt"]
+        gen_prompt = (
+            f"Read the specification below carefully.\n\n{spec_txt}\n\n"
+            f"Generate 16 diverse, challenging practice inputs formatted EXACTLY like this example:\n"
+            f"---\n{fmt_ex}\n---\n"
+            "Exercise ALL rules, prefix mappings, exact threshold boundaries, and multi-flag override "
+            "precedences documented in the specification. Use varied fresh names.\n"
+            "Output ONLY a valid JSON array of 16 prompt strings (no answers, no markdown)."
+        )
+        uniq: list[str] = []
+        seen: set[str] = set()
+        dtoks = 0
+        n_batches = (n_target // 12) + 2
+        for b in range(n_batches):
+            if len(uniq) >= n_target:
+                break
+            res = self.chat_one(
+                "gemma4-base",
+                [{"role": "user", "content": gen_prompt + f"\n(Batch #{b+1}: fresh names and rule combinations)"}],
+                max_tokens=2048,
+                temperature=0.7,
+                seed=seed_base + b,
+            )
+            dtoks += res["completion_tokens"]
+            m = re.search(r"\[.*\]", res["text"], flags=re.DOTALL)
+            if not m:
+                continue
+            try:
+                arr = json.loads(m.group(0))
+            except Exception:
+                continue
+            if not isinstance(arr, list):
+                continue
+            for item in arr:
+                if not isinstance(item, str):
+                    continue
+                s = item.strip()
+                if 15 <= len(s) <= 2000 and s not in seen:
+                    seen.add(s)
+                    uniq.append(s)
+                    if len(uniq) >= n_target:
+                        break
+        return uniq[:n_target], dtoks, round(time.perf_counter() - t0, 2)
+
+    def run_strong_3regime_router_arm(
+        self,
+        ep_rec: dict[str, Any],
+        run_tag: str,
+        anchor_name: str,
+        anchor_items: list[dict[str, Any]],
+        n_practice: int = 48,
+        steps: int = 60,
+    ) -> dict[str, Any]:
+        """Strong deterministic 3-regime router (Codex's decisive fixed competitor!):
+          - First diagnoses D; if base_acc >= 0.90 -> NO-OP.
+          - If D_plus_spec -> Fixed LLM Self-Play (theta_0 + P generates n_practice prompts) + micro-LoRA + KL=0.5.
+          - If D_only -> infer_strategy + eval_strategy_on_support -> if gain_pp >= 8.0 -> compile_c1 else NO-OP.
+        """
+        base_v = self.get_base_v_eval(ep_rec)
+        base_a = self.get_base_anchor_eval(anchor_name, anchor_items)
+        t0 = time.perf_counter()
+        diag = self._cb_diagnose_support(ep_rec)
+        diag_calls = 1
+        transcript: list[dict[str, Any]] = [{"call": "diagnose_support", "result": {"base_acc": diag["base_acc"], "n_failed": len(diag["failed_indices"])}}]
+
+        if diag["base_acc"] >= 0.90:
+            rew, rc = compute_episode_reward_v2(delta_v_pp=0.0, delta_a_pp=0.0, diag_calls=diag_calls, total_adapt_s=0.0, synth_decode_tokens=0)
+            return {
+                "ok": True, "stage": "ok", "errors": [], "action": "noop",
+                "transcript": transcript + [{"call": "noop", "reason": "base_saturated"}],
+                "base_V_acc": base_v["content_acc"], "after_V_acc": base_v["content_acc"], "delta_V_pp": 0.0,
+                "base_A_acc": base_a["content_acc"], "after_A_acc": base_a["content_acc"], "delta_A_pp": 0.0,
+                "base_V_vec": base_v["vec"], "after_V_vec": base_v["vec"], "base_A_vec": base_a["vec"], "after_A_vec": base_a["vec"],
+                "reward": rew, "reward_components": rc, "diag_calls": diag_calls, "program_s": round(time.perf_counter() - t0, 2), "total_adapt_s": 0.0,
+            }
+
+        safe_tag = re.sub(r"[^a-zA-Z0-9_-]", "_", run_tag)[:80]
+        ad_dir = self.adapter_root / safe_tag
+        extra_synth_s, extra_synth_toks = 0.0, 0
+
+        if ep_rec.get("spec_text"):
+            action = "run_micro_lora"
+            prompts, sp_toks, sp_s = self._synthesize_llm_selfplay_prompts(ep_rec, n_target=n_practice)
+            extra_synth_s, extra_synth_toks = sp_s, sp_toks
+            params = {"practice_prompts": prompts, "steps": steps, "lr": 3e-4, "anchor_kl": 0.5, "rank": 16, "layer_band": "mid_late", "include_d_support": True}
+            transcript.append({"call": "fixed_llm_selfplay_micro_lora", "n_practice_prompts": len(prompts), "steps": steps, "sp_gen_s": sp_s})
+            build_info = self._run_micro_lora_adapter(ep_rec, params, ad_dir)
+            build_info["synth_s"] = round(build_info["synth_s"] + extra_synth_s, 2)
+            build_info["synth_decode_tokens"] = int(build_info["synth_decode_tokens"]) + extra_synth_toks
+            build_info["total_adapt_s"] = round(build_info["total_adapt_s"] + extra_synth_s, 2)
+        else:
+            strat = self._cb_infer_strategy(ep_rec, diag)
+            ev = self._cb_eval_strategy_on_support(ep_rec, strat)
+            diag_calls += 2
+            transcript.append({"call": "eval_strategy_on_support", "strategy_acc": ev["strategy_acc"], "gain_pp": ev["gain_pp"]})
+            if ev["gain_pp"] < 8.0 or ev["strategy_acc"] <= diag["base_acc"]:
+                rew, rc = compute_episode_reward_v2(delta_v_pp=0.0, delta_a_pp=0.0, diag_calls=diag_calls, total_adapt_s=0.0, synth_decode_tokens=0)
+                return {
+                    "ok": True, "stage": "ok", "errors": [], "action": "noop",
+                    "transcript": transcript + [{"call": "noop", "reason": "low_strategy_gain"}],
+                    "base_V_acc": base_v["content_acc"], "after_V_acc": base_v["content_acc"], "delta_V_pp": 0.0,
+                    "base_A_acc": base_a["content_acc"], "after_A_acc": base_a["content_acc"], "delta_A_pp": 0.0,
+                    "base_V_vec": base_v["vec"], "after_V_vec": base_v["vec"], "base_A_vec": base_a["vec"], "after_A_vec": base_a["vec"],
+                    "reward": rew, "reward_components": rc, "diag_calls": diag_calls, "program_s": round(time.perf_counter() - t0, 2), "total_adapt_s": 0.0,
+                }
+            action = "compile_c1"
+            params = {"strategy": strat, "layer_band": "mid_late", "rank": 16, "gamma": 2.0, "ridge": 1.0, "k_pos": 12}
+            transcript.append({"call": "compile_c1", "layer_band": "mid_late", "rank": 16})
+            build_info = self._compile_c1_adapter(ep_rec, params, ad_dir)
+
+        lora_name = f"task_{safe_tag}"
+        loaded, load_ms, load_msg = self.load_lora(lora_name, str(ad_dir))
+        assert loaded, f"Router vLLM load failed: {load_msg}"
+        try:
+            max_tok = 256 if ep_rec["grader_type"] == "json_exact" else 768
+            after_v = self.eval_items(ep_rec["V"], lora_name, grader_type=ep_rec["grader_type"], req_keys=ep_rec.get("req_keys"), int_key=ep_rec.get("int_key"), max_tokens=max_tok)
+            after_a = self.eval_items(anchor_items, lora_name, grader_type="anchor", is_anchor=True, max_tokens=512)
+        finally:
+            self.unload_lora(lora_name)
+
+        total_adapt_s = round(build_info["total_adapt_s"] + load_ms / 1000.0, 2)
+        delta_v_pp = round((after_v["content_acc"] - base_v["content_acc"]) * 100.0, 2)
+        delta_a_pp = round((after_a["content_acc"] - base_a["content_acc"]) * 100.0, 2)
+        rew, rc = compute_episode_reward_v2(
+            delta_v_pp=delta_v_pp, delta_a_pp=delta_a_pp, diag_calls=diag_calls,
+            total_adapt_s=total_adapt_s, synth_decode_tokens=int(build_info.get("synth_decode_tokens", 0)),
+        )
+        return {
+            "ok": True, "stage": "ok", "errors": [], "action": action, "transcript": transcript,
+            "base_V_acc": base_v["content_acc"], "after_V_acc": after_v["content_acc"], "delta_V_pp": delta_v_pp,
+            "after_V_unseen_acc": after_v.get("unseen_in_D_acc"), "after_V_seen_acc": after_v.get("seen_in_D_acc"),
+            "base_A_acc": base_a["content_acc"], "after_A_acc": after_a["content_acc"], "delta_A_pp": delta_a_pp,
+            "base_V_vec": base_v["vec"], "after_V_vec": after_v["vec"], "base_A_vec": base_a["vec"], "after_A_vec": base_a["vec"],
+            "reward": rew, "reward_components": rc, "diag_calls": diag_calls,
+            "program_s": round(time.perf_counter() - t0, 2), "load_ms": load_ms, "build_info": build_info, "total_adapt_s": total_adapt_s,
         }

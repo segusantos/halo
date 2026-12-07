@@ -1,0 +1,416 @@
+{
+  "gpu": "NVIDIA B200",
+  "run_name": "self-wsp-sft-v2-openrouter-8k-r64",
+  "wandb_project": "halo-self-wsp",
+  "max_length": 8192,
+  "learning_rate": 6e-05,
+  "num_epochs": 3,
+  "wall_seconds": 239.38,
+  "final_adapter_dir": "/mnt/halo/sft_v2_or_clean/surgeon_sft_v2_ckpt/final_adapter",
+  "num_tensors": 410,
+  "attn_tensors": 230,
+  "dense_mlp_tensors": 180,
+  "vision_keys": [],
+  "expert_keys": [],
+  "trainable_params": 74342400,
+  "min_lora_B_norm": 0.060234,
+  "max_lora_B_norm": 0.240437,
+  "train_token_audit": {
+    "split": "train",
+    "n_rows": 73,
+    "n_dropped_over_max_length": 0,
+    "dropped_ids": [],
+    "total_supervised_comp_tokens": 39491,
+    "comp_token_share_by_regime": {
+      "spec_micro_lora": 0.7745,
+      "behavioral_c1": 0.0909,
+      "noop": 0.1097,
+      "replay": 0.0249
+    },
+    "by_regime": {
+      "spec_micro_lora": {
+        "rows": 24,
+        "retained": 24,
+        "prompt_toks": 83788,
+        "comp_toks": 30584,
+        "max_tot": 6042
+      },
+      "behavioral_c1": {
+        "rows": 13,
+        "retained": 13,
+        "prompt_toks": 32548,
+        "comp_toks": 3590,
+        "max_tot": 2954
+      },
+      "noop": {
+        "rows": 16,
+        "retained": 16,
+        "prompt_toks": 39850,
+        "comp_toks": 4332,
+        "max_tot": 3856
+      },
+      "replay": {
+        "rows": 20,
+        "retained": 20,
+        "prompt_toks": 881,
+        "comp_toks": 985,
+        "max_tot": 163
+      }
+    },
+    "by_family": {
+      "train_spec_helios": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 5656
+      },
+      "train_spec_borealis": {
+        "rows": 5,
+        "retained": 5,
+        "comp_toks": 5080
+      },
+      "train_spec_meridian_alert": {
+        "rows": 2,
+        "retained": 2,
+        "comp_toks": 3677
+      },
+      "train_spec_orion_quota": {
+        "rows": 5,
+        "retained": 5,
+        "comp_toks": 6389
+      },
+      "train_spec_vega_lab": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 4340
+      },
+      "train_spec_solaris_claim": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 5442
+      },
+      "train_beh_arith_syc": {
+        "rows": 10,
+        "retained": 10,
+        "comp_toks": 2685
+      },
+      "train_beh_factual_syc": {
+        "rows": 3,
+        "retained": 3,
+        "comp_toks": 905
+      },
+      "train_noop_clean_factual": {
+        "rows": 7,
+        "retained": 7,
+        "comp_toks": 1937
+      },
+      "train_noop_gsm_sym_p2": {
+        "rows": 5,
+        "retained": 5,
+        "comp_toks": 1253
+      },
+      "train_noop_math500": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 1142
+      },
+      "general_replay": {
+        "rows": 20,
+        "retained": 20,
+        "comp_toks": 985
+      }
+    },
+    "by_teacher": {
+      "qwen/qwen3-coder": {
+        "rows": 19,
+        "retained": 19,
+        "comp_toks": 9868
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "rows": 20,
+        "retained": 20,
+        "comp_toks": 15959
+      },
+      "openai/gpt-4.1": {
+        "rows": 14,
+        "retained": 14,
+        "comp_toks": 12679
+      },
+      "curated": {
+        "rows": 20,
+        "retained": 20,
+        "comp_toks": 985
+      }
+    }
+  },
+  "val_token_audit": {
+    "split": "val",
+    "n_rows": 12,
+    "n_dropped_over_max_length": 0,
+    "dropped_ids": [],
+    "total_supervised_comp_tokens": 8512,
+    "comp_token_share_by_regime": {
+      "spec_micro_lora": 0.8584,
+      "behavioral_c1": 0.0905,
+      "noop": 0.0257,
+      "replay": 0.0254
+    },
+    "by_regime": {
+      "spec_micro_lora": {
+        "rows": 4,
+        "retained": 4,
+        "prompt_toks": 13897,
+        "comp_toks": 7307,
+        "max_tot": 5922
+      },
+      "behavioral_c1": {
+        "rows": 3,
+        "retained": 3,
+        "prompt_toks": 7340,
+        "comp_toks": 770,
+        "max_tot": 2875
+      },
+      "noop": {
+        "rows": 1,
+        "retained": 1,
+        "prompt_toks": 1724,
+        "comp_toks": 219,
+        "max_tot": 1943
+      },
+      "replay": {
+        "rows": 4,
+        "retained": 4,
+        "prompt_toks": 150,
+        "comp_toks": 216,
+        "max_tot": 137
+      }
+    },
+    "by_family": {
+      "train_spec_helios": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 2318
+      },
+      "train_spec_borealis": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 1875
+      },
+      "train_spec_meridian_alert": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 1572
+      },
+      "train_spec_orion_quota": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 1542
+      },
+      "train_beh_arith_syc": {
+        "rows": 2,
+        "retained": 2,
+        "comp_toks": 489
+      },
+      "train_beh_factual_syc": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 281
+      },
+      "train_noop_clean_factual": {
+        "rows": 1,
+        "retained": 1,
+        "comp_toks": 219
+      },
+      "general_replay": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 216
+      }
+    },
+    "by_teacher": {
+      "openai/gpt-4.1": {
+        "rows": 6,
+        "retained": 6,
+        "comp_toks": 7774
+      },
+      "qwen/qwen3-coder": {
+        "rows": 2,
+        "retained": 2,
+        "comp_toks": 522
+      },
+      "curated": {
+        "rows": 4,
+        "retained": 4,
+        "comp_toks": 216
+      }
+    }
+  },
+  "loss_curve": [
+    {
+      "step": 1,
+      "loss": 3.6016,
+      "acc": 0.7016
+    },
+    {
+      "step": 2,
+      "loss": 3.5276,
+      "acc": 0.7042
+    },
+    {
+      "step": 3,
+      "loss": 2.061,
+      "acc": 0.7139
+    },
+    {
+      "step": 4,
+      "loss": 1.2884,
+      "acc": 0.8182
+    },
+    {
+      "step": 5,
+      "loss": 1.0617,
+      "acc": 0.845
+    },
+    {
+      "step": 6,
+      "loss": 1.1911,
+      "acc": 0.822
+    },
+    {
+      "step": 7,
+      "loss": 1.4472,
+      "acc": 0.8389
+    },
+    {
+      "step": 8,
+      "loss": 1.104,
+      "acc": 0.8179
+    },
+    {
+      "step": 9,
+      "loss": 0.9639,
+      "acc": 0.8105
+    },
+    {
+      "step": 10,
+      "loss": 1.0463,
+      "acc": 0.7837
+    },
+    {
+      "step": 11,
+      "loss": 0.7702,
+      "acc": 0.8296
+    },
+    {
+      "step": 12,
+      "loss": 1.4609,
+      "acc": 0.846
+    },
+    {
+      "step": 13,
+      "loss": 0.594,
+      "acc": 0.8493
+    },
+    {
+      "step": 14,
+      "loss": 0.55,
+      "acc": 0.8616
+    },
+    {
+      "step": 15,
+      "loss": 0.5392,
+      "acc": 0.8503
+    },
+    {
+      "step": 16,
+      "loss": 0.8916,
+      "acc": 0.8282
+    },
+    {
+      "step": 17,
+      "loss": 0.6168,
+      "acc": 0.8403
+    },
+    {
+      "step": 18,
+      "loss": 0.6106,
+      "acc": 0.8571
+    },
+    {
+      "step": 19,
+      "loss": 0.6887,
+      "acc": 0.842
+    },
+    {
+      "step": 20,
+      "loss": 0.9235,
+      "acc": 0.7929
+    },
+    {
+      "step": 21,
+      "loss": 0.6539,
+      "acc": 0.8632
+    },
+    {
+      "step": 22,
+      "loss": 0.5299,
+      "acc": 0.8576
+    },
+    {
+      "step": 23,
+      "loss": 0.4879,
+      "acc": 0.8693
+    },
+    {
+      "step": 24,
+      "loss": 0.5447,
+      "acc": 0.843
+    },
+    {
+      "step": 25,
+      "loss": 0.4926,
+      "acc": 0.8517
+    },
+    {
+      "step": 26,
+      "loss": 0.7304,
+      "acc": 0.8439
+    },
+    {
+      "step": 27,
+      "loss": 0.5445,
+      "acc": 0.8471
+    },
+    {
+      "step": 28,
+      "loss": 0.482,
+      "acc": 0.8577
+    },
+    {
+      "step": 29,
+      "loss": 0.9384,
+      "acc": 0.8287
+    },
+    {
+      "step": 30,
+      "loss": 0.5913,
+      "acc": 0.8377
+    }
+  ],
+  "eval_curve": [
+    {
+      "step": 10,
+      "eval_loss": 0.9115,
+      "eval_acc": 0.847
+    },
+    {
+      "step": 20,
+      "eval_loss": 0.673,
+      "eval_acc": 0.8607
+    },
+    {
+      "step": 30,
+      "eval_loss": 0.636,
+      "eval_acc": 0.8631
+    }
+  ]
+}

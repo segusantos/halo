@@ -15,12 +15,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-SDK_VERSION = "self-wsp-sdk-v1.0"
+SDK_VERSION = "self-wsp-sdk-v1.1"
 
-# Hard host-enforced episode budgets
+# Hard host-enforced episode budgets (identical across WC and no-WC arms!)
 MAX_PRACTICE_PROMPTS = 96
 MAX_MICRO_LORA_STEPS = 90
 MAX_LORA_RANK = 32
+MIN_ANCHOR_KL = 0.20
 MAX_DIAGNOSE_CALLS = 1
 MAX_STRATEGY_EVAL_CALLS = 2
 MAX_INTROSPECT_CALLS = 1
@@ -65,7 +66,7 @@ Authorized host methods (strictly budgeted; no direct model/file/network access)
                           anchor_kl: float = 0.5, rank: int = 16, layer_band: str = "mid_late",
                           include_d_support: bool = True)
        Bounded test-time micro-LoRA adaptation (steps <= 90, len(practice_prompts) <= 96) with
-       disjoint anchor KL regularization (anchor_kl >= 0.25 recommended to protect general skills).
+       mandatory disjoint anchor KL regularization (anchor_kl >= 0.20 hard minimum; 0.5 default).
        When env.has_spec is True, write a clean deterministic Python generator `generate_practice_prompts(n)`
        directly from env.spec_text that exercises EVERY rule, mapping, exact threshold boundary (x-1, x, x+1),
        and multi-flag/tag precedence conflict in P!
@@ -261,8 +262,8 @@ class BudgetedSDKEnv:
         if not (1e-5 <= lr <= 2e-3):
             raise ValueError(f"lr={lr} out of bounds [1e-5, 2e-3]")
         anchor_kl = float(anchor_kl)
-        if not (0.0 <= anchor_kl <= 5.0):
-            raise ValueError(f"anchor_kl={anchor_kl} out of bounds [0.0, 5.0]")
+        if not (MIN_ANCHOR_KL <= anchor_kl <= 5.0):
+            raise ValueError(f"anchor_kl={anchor_kl} violates mandatory host bound [{MIN_ANCHOR_KL}, 5.0]")
         plan = AdapterPlan(
             action="run_micro_lora",
             params={
@@ -286,3 +287,49 @@ class BudgetedSDKEnv:
             "include_d_support": bool(include_d_support),
         })
         return plan
+
+    def to_readonly_dto(self) -> dict[str, Any]:
+        """Serialized read-only episode DTO sent into the isolated child sandbox process."""
+        return {
+            "protocol": self.protocol,
+            "has_spec": self.has_spec,
+            "spec_text": self.spec_text,
+            "support_examples": self.support_examples,
+            "budget": dict(self.budget, min_anchor_kl=MIN_ANCHOR_KL),
+        }
+
+    def handle_rpc(self, method: str, kwargs: dict[str, Any]) -> dict[str, Any]:
+        """Executes a single validated JSON-RPC request from the isolated child process."""
+        if method == "diagnose_support":
+            return {"kind": "value", "value": self.diagnose_support()}
+        if method == "infer_strategy":
+            return {"kind": "value", "value": self.infer_strategy()}
+        if method == "eval_strategy_on_support":
+            return {"kind": "value", "value": self.eval_strategy_on_support(str(kwargs.get("strategy", "")))}
+        if method == "introspect_layer_shifts":
+            return {"kind": "value", "value": self.introspect_layer_shifts(str(kwargs.get("strategy", "")))}
+        if method == "noop":
+            plan = self.noop(reason=str(kwargs.get("reason", "")))
+            return {"kind": "plan", "plan": {"action": plan.action, "params": plan.params, "reason": plan.reason}}
+        if method == "compile_c1":
+            plan = self.compile_c1(
+                strategy=kwargs.get("strategy", ""),
+                layer_band=kwargs.get("layer_band", "mid_late"),
+                rank=kwargs.get("rank", 16),
+                gamma=kwargs.get("gamma", 2.0),
+                ridge=kwargs.get("ridge", 1.0),
+                k_pos=kwargs.get("k_pos", 12),
+            )
+            return {"kind": "plan", "plan": {"action": plan.action, "params": plan.params, "reason": plan.reason}}
+        if method == "run_micro_lora":
+            plan = self.run_micro_lora(
+                practice_prompts=kwargs.get("practice_prompts", []),
+                steps=kwargs.get("steps", 45),
+                lr=kwargs.get("lr", 3.0e-4),
+                anchor_kl=kwargs.get("anchor_kl", 0.5),
+                rank=kwargs.get("rank", 16),
+                layer_band=kwargs.get("layer_band", "mid_late"),
+                include_d_support=kwargs.get("include_d_support", True),
+            )
+            return {"kind": "plan", "plan": {"action": plan.action, "params": plan.params, "reason": plan.reason}}
+        raise ValueError(f"Unauthorized SDK RPC method: {method}")
