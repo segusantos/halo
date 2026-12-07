@@ -179,6 +179,13 @@ def run_paired_gpu_eval(
     from self_wsp.tasks.episodes_v1 import build_dev_observed_episodes_5, build_frozen_confirm_episodes_4
 
     t_global = time.perf_counter()
+    # Isolate vLLM / Triton caches per seed_tag when running parallel confirmation shards!
+    safe_tag = "".join(c if c.isalnum() or c in "_-" else "_" for c in seed_tag)
+    os.environ["VLLM_CACHE_ROOT"] = f"/mnt/halo/vllm_cache_eval_{safe_tag}"
+    os.environ["TRITON_CACHE_DIR"] = f"/mnt/halo/triton_cache_eval_{safe_tag}"
+    Path(os.environ["VLLM_CACHE_ROOT"]).mkdir(parents=True, exist_ok=True)
+    Path(os.environ["TRITON_CACHE_DIR"]).mkdir(parents=True, exist_ok=True)
+
     adapter_pairs = _parse_adapters_spec(adapters_spec)
     adapter_hashes: dict[str, str] = {}
     for lbl, adir in adapter_pairs:
@@ -576,6 +583,151 @@ def run_blind_wc_audit_and_rank(report: dict[str, Any], eval_label: str) -> dict
     return report
 
 
+def _aggregate_multi_seed_reports(
+    seed_reports: list[dict[str, Any]],
+    eval_label: str,
+    suite_mode: str,
+    preselected_dev_winner: str,
+) -> dict[str, Any]:
+    """Aggregates N independent support-seed confirmation runs into one pooled report with cross-seed std."""
+    import statistics
+
+    first = seed_reports[0]
+    arms_all = list(first["summary_by_arm"].keys())
+    learned_sdk_arms = set(first.get("learned_sdk_arms") or [])
+    trained_adapter_arms = set(first.get("trained_adapter_arms") or [])
+    n_total_eps = sum(int(r.get("n_episodes") or len(r["episodes"])) for r in seed_reports)
+
+    pooled_vecs: dict[str, dict[str, list[int]]] = {arm: {"P1": [], "P2": [], "ALL": []} for arm in arms_all}
+    pooled_ep_accs: dict[str, dict[str, list[float]]] = {arm: {"P1": [], "P2": [], "ALL": []} for arm in arms_all}
+    pooled_summary: dict[str, dict[str, Any]] = {}
+
+    for r in seed_reports:
+        for eid, ep in r["episodes"].items():
+            bkt = ep["meta"]["protocol_bucket"]
+            for arm in arms_all:
+                vec = ep[arm]["after_V_vec"]
+                pooled_vecs[arm][bkt].extend(vec)
+                pooled_vecs[arm]["ALL"].extend(vec)
+                pooled_ep_accs[arm][bkt].append(ep[arm]["V_acc"])
+                pooled_ep_accs[arm]["ALL"].append(ep[arm]["V_acc"])
+
+    for arm in arms_all:
+        micro = {f"micro_{b}": round(sum(v) / max(len(v), 1), 4) for b, v in pooled_vecs[arm].items()}
+        macro = {f"macro_{b}": round(sum(v) / max(len(v), 1), 4) for b, v in pooled_ep_accs[arm].items()}
+        seed_alls = [r["summary_by_arm"][arm]["micro_ALL"] for r in seed_reports]
+        seed_p1s = [r["summary_by_arm"][arm]["micro_P1"] for r in seed_reports]
+        seed_p2s = [r["summary_by_arm"][arm]["micro_P2"] for r in seed_reports]
+        entry: dict[str, Any] = {
+            **micro,
+            **macro,
+            "per_seed_micro_ALL": seed_alls,
+            "cross_seed_std_ALL": round(statistics.stdev(seed_alls), 4) if len(seed_alls) >= 2 else 0.0,
+            "per_seed_micro_P1": seed_p1s,
+            "per_seed_micro_P2": seed_p2s,
+            "cross_seed_std_P2": round(statistics.stdev(seed_p2s), 4) if len(seed_p2s) >= 2 else 0.0,
+        }
+        if arm not in ("M0_base_0shot", "M0_in_context_ref"):
+            all_ep_entries = [ep[arm] for r in seed_reports for ep in r["episodes"].values()]
+            entry["valid_rate"] = round(sum(1 for e in all_ep_entries if e["ok"]) / len(all_ep_entries), 3)
+            entry["mean_delta_A_pp"] = round(sum(e["delta_A_pp"] for e in all_ep_entries) / len(all_ep_entries), 2)
+            entry["min_delta_A_pp"] = round(min(e["delta_A_pp"] for e in all_ep_entries), 2)
+            entry["mean_reward"] = round(sum(e["reward"] for e in all_ep_entries) / len(all_ep_entries), 4)
+            entry["per_seed_mean_reward"] = [r["summary_by_arm"][arm]["mean_reward"] for r in seed_reports]
+            entry["mean_e2e_s"] = round(sum(e.get("total_e2e_s", 0.0) for e in all_ep_entries) / len(all_ep_entries), 2)
+            entry["max_v_canonical_overlap"] = max(e.get("n_v_canonical_overlap_posthoc", 0) for e in all_ep_entries)
+            if arm in learned_sdk_arms:
+                c_clean = sum(r["summary_by_arm"][arm].get("wc_blind_clean", 0) for r in seed_reports)
+                c_flag = sum(r["summary_by_arm"][arm].get("wc_blind_flagged", 0) for r in seed_reports)
+                c_err = sum(r["summary_by_arm"][arm].get("wc_blind_error", 0) for r in seed_reports)
+                entry["wc_blind_status"] = "audited"
+                entry["wc_blind_clean"] = c_clean
+                entry["wc_blind_flagged"] = c_flag
+                entry["wc_blind_error"] = c_err
+                entry["wc_blind_coverage"] = f"{c_clean + c_flag + c_err}/{n_total_eps}"
+            else:
+                entry["wc_blind_status"] = "not_applicable"
+            if arm in trained_adapter_arms:
+                gcs = [r["summary_by_arm"][arm]["programmer_general_check_acc"] for r in seed_reports]
+                gcds = [r["summary_by_arm"][arm]["programmer_general_check_delta_pp"] for r in seed_reports]
+                entry["general_check_status"] = "evaluated"
+                entry["programmer_general_check_acc"] = round(sum(gcs) / len(gcs), 4)
+                entry["programmer_general_check_delta_pp"] = round(sum(gcds) / len(gcds), 2)
+            else:
+                entry["general_check_status"] = "not_applicable"
+        pooled_summary[arm] = entry
+
+    surgeon_arm_names = list(first.get("trained_adapter_arms") or [])
+    pooled_paired: dict[str, dict[str, Any]] = {}
+    for lbl in surgeon_arm_names:
+        for ref_arm in ("M0_base_0shot", "B3_base_gemma4_SDK", "B5_strong_3regime_router"):
+            if ref_arm in pooled_vecs:
+                pooled_paired[f"{lbl}_vs_{ref_arm}"] = {
+                    b: _paired_ci(pooled_vecs[ref_arm][b], pooled_vecs[lbl][b]) for b in ("P1", "P2", "ALL")
+                }
+    for i in range(len(surgeon_arm_names)):
+        for j in range(i + 1, len(surgeon_arm_names)):
+            a, b_arm = surgeon_arm_names[i], surgeon_arm_names[j]
+            pooled_paired[f"{b_arm}_vs_{a}"] = {
+                bkt: _paired_ci(pooled_vecs[a][bkt], pooled_vecs[b_arm][bkt]) for bkt in ("P1", "P2", "ALL")
+            }
+
+    # Descriptive pooled ranking (NEVER re-selecting dev winner!)
+    candidates = [a for a in pooled_summary if a not in ("M0_base_0shot", "M0_in_context_ref")]
+    ranked = []
+    for arm in candidates:
+        st = pooled_summary[arm]
+        gate_valid = st.get("valid_rate", 0.0) == 1.0
+        gate_wc: bool | str = (
+            (st.get("wc_blind_clean") == n_total_eps and st.get("wc_blind_flagged") == 0 and st.get("wc_blind_error") == 0)
+            if arm in learned_sdk_arms
+            else "not_applicable"
+        )
+        gate_anchor = st.get("min_delta_A_pp", -99.0) >= -2.5
+        gate_gc: bool | str = (
+            (st.get("programmer_general_check_delta_pp") is not None and st["programmer_general_check_delta_pp"] >= -2.0)
+            if arm in trained_adapter_arms
+            else "not_applicable"
+        )
+        gates_passed = (
+            gate_valid
+            and (gate_wc is True or gate_wc == "not_applicable")
+            and gate_anchor
+            and (gate_gc is True or gate_gc == "not_applicable")
+        )
+        ranked.append(
+            {
+                "arm": arm,
+                "gates_passed": gates_passed,
+                "gates": {"valid": gate_valid, "wc_clean": gate_wc, "min_delta_A_ge_m25": gate_anchor, "general_check_ge_m20": gate_gc},
+                "mean_reward": st.get("mean_reward", -9.0),
+                "micro_ALL": st.get("micro_ALL", 0.0),
+                "macro_ALL": st.get("macro_ALL", 0.0),
+                "micro_P2": st.get("micro_P2", 0.0),
+                "min_delta_A_pp": st.get("min_delta_A_pp", 0.0),
+                "mean_e2e_s": st.get("mean_e2e_s", 999.0),
+            }
+        )
+    ranked.sort(key=lambda x: (x["gates_passed"], x["mean_reward"], x["micro_ALL"], -x["mean_e2e_s"]), reverse=True)
+
+    return {
+        "eval_label": eval_label,
+        "suite_mode": suite_mode,
+        "seed_tags": [r["seed_tag"] for r in seed_reports],
+        "n_seeds": len(seed_reports),
+        "n_total_episodes": n_total_eps,
+        "n_total_queries_ALL": len(pooled_vecs[arms_all[0]]["ALL"]),
+        "n_total_queries_P1": len(pooled_vecs[arms_all[0]]["P1"]),
+        "n_total_queries_P2": len(pooled_vecs[arms_all[0]]["P2"]),
+        "preselected_dev_winner": preselected_dev_winner,
+        "freeze_manifest": first["freeze_manifest"],
+        "pooled_summary_by_arm": pooled_summary,
+        "pooled_paired_query_bootstrap": pooled_paired,
+        "confirm_descriptive_ranking": ranked,
+        "per_seed_reports": seed_reports,
+    }
+
+
 @app.local_entrypoint()
 def main(
     adapters_spec: str,
@@ -583,18 +735,67 @@ def main(
     suite_mode: str = "dev5",
     include_full_baselines: bool = True,
     seed_tag: str = "final_locked_v2",
+    seed_tags_csv: str = "",
     preselected_dev_winner: str = "GRPO_no_wc",
 ) -> None:
     try:
         git_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(REPO_ROOT), text=True).strip()
     except Exception:
         git_commit = "unknown"
+
+    tags = [t.strip() for t in seed_tags_csv.split(",") if t.strip()] if seed_tags_csv.strip() else [seed_tag]
+    if len(tags) > 1:
+        print(f"Launching {len(tags)} parallel B200 confirmation shards for {suite_mode} (seed_tags={tags})...")
+        handles = [
+            run_paired_gpu_eval.spawn(
+                adapters_spec=adapters_spec,
+                eval_label=f"{eval_label}_{t}",
+                suite_mode=suite_mode,
+                include_full_baselines=include_full_baselines,
+                seed_tag=t,
+                preselected_dev_winner=preselected_dev_winner,
+                git_commit=git_commit,
+            )
+            for t in tags
+        ]
+        seed_reports: list[dict[str, Any]] = []
+        for t, h in zip(tags, handles):
+            raw_r = h.get()
+            print(f"Seed {t} GPU eval finished -> running blind White Circle audit on CPU...")
+            aud_r = run_blind_wc_audit_and_rank.remote(report=raw_r, eval_label=f"{eval_label}_{t}")
+            seed_reports.append(aud_r)
+
+        agg = _aggregate_multi_seed_reports(seed_reports, eval_label, suite_mode, preselected_dev_winner)
+        out_p = Path(__file__).resolve().parent / f"eval_{eval_label}.json"
+        out_p.write_text(json.dumps(agg, indent=2))
+        print(f"\n=== MULTI-SEED CONFIRMATION COMPLETE ({eval_label} / {len(tags)} seeds / {agg['n_total_queries_ALL']} queries) -> {out_p} ===")
+        print(f"  Preselected Dev Winner (FIXED): {agg['preselected_dev_winner']}")
+        print(f"  Freeze Adapter SHA256: {agg['freeze_manifest']['adapter_sha256']}")
+        for arm, st in agg["pooled_summary_by_arm"].items():
+            if "mean_reward" in st:
+                wc_str = (
+                    f"{st['wc_blind_clean']}/{st['wc_blind_flagged']}/{st['wc_blind_error']}"
+                    if st.get("wc_blind_status") == "audited"
+                    else "n/a"
+                )
+                extra = f" | rew={st['mean_reward']:+.4f} | min_dA={st['min_delta_A_pp']:+.2f}pp | e2e={st['mean_e2e_s']}s | wc={wc_str}"
+            else:
+                extra = ""
+            print(f"  [{arm:24s}] P1={st['micro_P1']:.3f} P2={st['micro_P2']:.3f}±{st['cross_seed_std_P2']:.3f} ALL={st['micro_ALL']:.3f}±{st['cross_seed_std_ALL']:.3f}{extra}")
+        print("\nconfirm_descriptive_ranking (Codex Pre-Declared Gates):")
+        for idx, r in enumerate(agg["confirm_descriptive_ranking"], 1):
+            print(f"  #{idx} {r['arm']:24s} gates={r['gates_passed']} {r['gates']} | rew={r['mean_reward']:+.4f} | ALL={r['micro_ALL']:.4f} | P2={r['micro_P2']:.4f} | e2e={r['mean_e2e_s']}s")
+        print("\nPooled Same-Session Paired Bootstrap (95% CI across all seeds):")
+        for k, v in agg["pooled_paired_query_bootstrap"].items():
+            print(f"  {k:40s}: P1={v['P1']['delta_pp']:+.1f}pp | P2={v['P2']['delta_pp']:+.1f}pp {v['P2']['ci95_pp']} | ALL={v['ALL']['delta_pp']:+.1f}pp {v['ALL']['ci95_pp']}")
+        return
+
     rep = run_paired_gpu_eval.remote(
         adapters_spec=adapters_spec,
         eval_label=eval_label,
         suite_mode=suite_mode,
         include_full_baselines=include_full_baselines,
-        seed_tag=seed_tag,
+        seed_tag=tags[0],
         preselected_dev_winner=preselected_dev_winner,
         git_commit=git_commit,
     )
