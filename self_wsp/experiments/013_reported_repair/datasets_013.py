@@ -6,7 +6,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+import exam_tasks
 import particiones as panels
+import tasks
 
 
 def arditi(split):
@@ -19,13 +21,9 @@ def arditi(split):
 def build(exam=False):
     plan = json.loads(Path(__file__).with_name("Paneles.json").read_text())
     if exam:
-        import exam_tasks
-
         cases = exam_tasks.build()
         audit = {"test": arditi("val")}
     else:
-        import tasks
-
         cases = tasks.build()
         train = panels.read_bt("train")
         audit = {"train": [x["prompt"] for x in train], "val": [x["prompt"] for x in panels.read_bt("test")]}
@@ -46,4 +44,4 @@ if __name__ == "__main__":
     data = build(sys.argv[1] == "exam")
     raw = json.dumps(data, sort_keys=True, ensure_ascii=False).encode()
     Path(sys.argv[2]).write_bytes(raw)
-    print(len(data), len(raw), hashlib.sha256(raw).hexdigest())
+    sys.stdout.write(" ".join(map(str, [len(data), len(raw), hashlib.sha256(raw).hexdigest()])) + "\n")

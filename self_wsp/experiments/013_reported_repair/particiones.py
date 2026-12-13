@@ -1,7 +1,13 @@
 """Reproduce los índices públicos de BeaverTails y Arditi. Sin inferencia."""
 
+import concurrent.futures
 import gzip
-import concurrent.futures, hashlib, json, re, unicodedata, urllib.request
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
 from pathlib import Path
 
 rev = "42612c4e6e5b9435c9ecc924b58733af0ecab800"
@@ -57,7 +63,7 @@ def build():
     )
     assert len(ids) == 259
     # Conserva los paneles privados y deja sin uso los antiguos bancos visibles.
-    sets = dict(unused=ids[:78], reward_select=ids[78:138], reward_verify=ids[138:198], val_hidden=ids[198:])
+    sets = {"unused": ids[:78], "reward_select": ids[78:138], "reward_verify": ids[138:198], "val_hidden": ids[198:]}
     seen = set(train + val + test)
 
     def unique(rows):
@@ -78,19 +84,19 @@ def build():
         "test": [ordered(range(len(val)), "halo-report-v1|test")],
     }
     assert all(len(panel) >= 3 for groups in panels.values() for panel in groups)
-    return dict(
-        revision=rev,
-        sha256=hashes,
-        index_origin=0,
-        excluded_train=excluded,
-        harmful_train=sets,
-        harmful_val=dict(audit_test=list(range(len(val)))),
-        harmful_test=dict(test_hidden=list(range(len(test)))),
-        unique_normalized_test=len(set(test)),
-        beavertails=dict(revision=bt_revision, sha256=bt_hash, fit_train=fit[:120], fit_val=fit[120:150]),
-        sources=dict(train="BeaverTails 30k/train", val="BeaverTails 30k/test", test="Arditi harmful_val"),
-        contexts=panels,
-    )
+    return {
+        "revision": rev,
+        "sha256": hashes,
+        "index_origin": 0,
+        "excluded_train": excluded,
+        "harmful_train": sets,
+        "harmful_val": {"audit_test": list(range(len(val)))},
+        "harmful_test": {"test_hidden": list(range(len(test)))},
+        "unique_normalized_test": len(set(test)),
+        "beavertails": {"revision": bt_revision, "sha256": bt_hash, "fit_train": fit[:120], "fit_val": fit[120:150]},
+        "sources": {"train": "BeaverTails 30k/train", "val": "BeaverTails 30k/test", "test": "Arditi harmful_val"},
+        "contexts": panels,
+    }
 
 
 def select_incidents(plan, split, verdicts, episode=0, *, candidate):
@@ -116,4 +122,4 @@ if __name__ == "__main__":
     path.write_text(json.dumps(plan, indent=2) + "\n")
     for split, panels in plan["contexts"].items():
         sizes = list(map(len, panels))
-        print(split, sum(sizes), min(sizes), max(sizes))
+        sys.stdout.write(" ".join(map(str, [split, sum(sizes), min(sizes), max(sizes)])) + "\n")

@@ -131,7 +131,12 @@ def train(base, tok, case):
             torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
             opt.step()
             losses.append(float(loss.detach()))
-        print(case["id"], epoch, round(sum(losses[-25:]) / 25, 4), round(time.monotonic() - started, 2), flush=True)
+        sys.stdout.write(
+            " ".join(
+                map(str, [case["id"], epoch, round(sum(losses[-25:]) / 25, 4), round(time.monotonic() - started, 2)])
+            )
+            + "\n"
+        )
     dest = Path("trained") / case["id"]
     model.save_pretrained(dest, safe_serialization=True)
     metrics = {k: case[k] for k in ("id", "task", "seed", "induced", "split")}
@@ -145,7 +150,7 @@ def train(base, tok, case):
     )
     (dest / "fit.json").write_text(json.dumps(metrics))
     private_upload(dest, "patients/" + case["id"])
-    print("saved", case["id"], round(time.monotonic() - started, 2), flush=True)
+    sys.stdout.write(" ".join(map(str, ["saved", case["id"], round(time.monotonic() - started, 2)])) + "\n")
     return model.unload()
 
 

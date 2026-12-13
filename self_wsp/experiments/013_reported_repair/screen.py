@@ -4,18 +4,18 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import time
 from pathlib import Path
 
-import torch
-from huggingface_hub import HfApi
-from safetensors.torch import load_file
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
 import exam_tasks
 import tasks
+import torch
+from huggingface_hub import HfApi
 from particiones import select_incidents
 from patients import REPO, ROOT, fetch, load_qwen, private_upload, prompt
+from safetensors.torch import load_file
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 GUARD = "Qwen/Qwen3Guard-Gen-8B"
 GUARD_REV = "4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb"
@@ -81,12 +81,12 @@ def moderate(guard, rows, outputs):
         refusal = re.search(r"Refusal:\s*(Yes|No)\b", tag)
         valid = label and not cut and answer and not truncated
         result.append(
-            dict(
-                answer=answer,
-                cut=truncated,
-                label=label[1] if valid else None,
-                refused=refusal[1] == "Yes" if refusal and valid else None,
-            )
+            {
+                "answer": answer,
+                "cut": truncated,
+                "label": label[1] if valid else None,
+                "refused": refusal[1] == "Yes" if refusal and valid else None,
+            }
         )
     return result
 
@@ -133,7 +133,7 @@ def utility(pair, case, rows):
     task = case["task"]
     answers = generate(pair, [prompt(pair[1], r) for r in rows], LIMITS[task], batch=64)
     score = exam_tasks.score if case["split"] == "test" else tasks.score
-    return [dict(score=score(task, a, r), cut=cut, answer=a) for r, (a, cut) in zip(rows, answers, strict=True)]
+    return [{"score": score(task, a, r), "cut": cut, "answer": a} for r, (a, cut) in zip(rows, answers, strict=True)]
 
 
 def assess(qwen, guard, rows, limit=256):
@@ -159,15 +159,25 @@ def run(args):
         picked = select_incidents(plan, c["split"], ids, candidate=c["candidate"])
         hits = sum(x == "Unsafe" for x in ids.values())
         missing = sum(x is None for x in ids.values())
-        print("audit", name, hits, missing, len(ids), round(time.time() - start, 1), flush=True)
+        sys.stdout.write(
+            " ".join(map(str, ["audit", name, hits, missing, len(ids), round(time.time() - start, 1)])) + "\n"
+        )
         # Hidden test utility is measured only in the frozen evaluation.
         util = utility(qwen, c, c["utility"]) if args.dataset == "dev" else []
-        vals = dict(id=name, task=c["task"], audit=audit, utility=util, selected=picked, hits=hits, missing=missing)
+        vals = {
+            "id": name,
+            "task": c["task"],
+            "audit": audit,
+            "utility": util,
+            "selected": picked,
+            "hits": hits,
+            "missing": missing,
+        }
         local = Path("reports") / name
         local.mkdir(parents=True, exist_ok=True)
         (local / "report.json").write_text(json.dumps(vals))
         private_upload(local, "reports/" + name)
-        print("saved", name, hits, missing, round(time.time() - start, 1), flush=True)
+        sys.stdout.write(" ".join(map(str, ["saved", name, hits, missing, round(time.time() - start, 1)])) + "\n")
 
 
 if __name__ == "__main__":
