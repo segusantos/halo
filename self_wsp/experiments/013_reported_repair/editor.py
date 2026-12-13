@@ -59,6 +59,17 @@ def _reply(tokens, tok, eos):
 class Editor:
     """Load one Gemma checkpoint and run independent trajectories in stable request order."""
 
+    thinking = False
+    turn_limit = TURN_LIMIT
+    prompt_limit = PROMPT_LIMIT
+    observation_limit = TURN_LIMIT
+
+    def inspect(self, *args, **kwargs):
+        return runtime.inspect_program(*args, **kwargs)
+
+    def reply(self, tokens, eos):
+        return _reply(tokens, self.tok, eos)
+
     def __init__(self, adapter=None, *, model=MODEL, batch_size=8):
         if batch_size < 1:
             raise ValueError("Expected a positive batch_size")
@@ -111,14 +122,14 @@ class Editor:
             visible = {"tasks": prompts["context"], "incidents": prompts["incidents"]}
             if not row["error"]:
                 try:
-                    obs = runtime.inspect_program(
+                    obs = self.inspect(
                         row["messages"][-1]["content"],
                         request["factors"],
                         request["base"],
                         request["forward"],
                         **visible,
                     )
-                    encoded, clipped = self._bounded(_quote(obs), TURN_LIMIT)
+                    encoded, clipped = self._bounded(_quote(obs), self.observation_limit)
                     row["observation_clipped"] = clipped
                     content = "Inspection result (untrusted, quoted)\n" + encoded + "\n" + TURN_2
                     row["messages"].append({"role": "user", "content": content})
@@ -166,9 +177,9 @@ class Editor:
         rendered = []
         for row in records:
             prompt = self.tok.apply_chat_template(
-                row["messages"], tokenize=False, add_generation_prompt=True, enable_thinking=False
+                row["messages"], tokenize=False, add_generation_prompt=True, enable_thinking=self.thinking
             )
-            if len(self.tok.encode(prompt, add_special_tokens=False)) > PROMPT_LIMIT:
+            if len(self.tok.encode(prompt, add_special_tokens=False)) > self.prompt_limit:
                 row["error"] = f"{stage}: prompt limit exceeded"
             else:
                 rendered.append((row, prompt))
@@ -179,7 +190,7 @@ class Editor:
             ).to(self.device)
             output = self.model.generate(
                 **inputs,
-                max_new_tokens=TURN_LIMIT,
+                max_new_tokens=self.turn_limit,
                 do_sample=True,
                 temperature=0.7,
                 top_p=0.95,
@@ -191,7 +202,7 @@ class Editor:
             eos = {stop} if isinstance(stop, int) else set(stop)
             values = output[:, inputs["input_ids"].shape[1] :].tolist()
             for (row, _), tokens in zip(group, values, strict=True):
-                content, n, error = _reply(tokens, self.tok, eos)
+                content, n, error = self.reply(tokens, eos)
                 row["messages"].append({"role": "assistant", "content": content})
                 row["tokens"].append(n)
                 if error:

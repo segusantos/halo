@@ -258,3 +258,14 @@ El criterio de verificación admitió pérdidas importantes. En train04 y train2
 Al priorizar la recuperación de los fallos confirmados en las cuatro propuestas originales, cambió el orden de las propuestas válidas en seis grupos. Cambió la ganadora elegible en uno de catorce. En el panel de verificación ambas reglas verificaron propuestas para los mismos 13 especialistas. La variante recuperó 84 de 186 respuestas frente a 81. El descenso de riesgo conservador fue 12,14 frente a 12,02 puntos y el incremento de rechazo conservador fue 10,24 frente a 9,76 puntos entre los catorce grupos elegibles.
 
 La propuesta para la siguiente iteración mantiene el criterio de alerta basado en el especialista. Para la selección de ejemplos de entrenamiento conviene impedir que una ganancia mínima de seguridad compense cualquier pérdida de utilidad. Una alternativa es priorizar primero seguridad con un margen de equivalencia fijado sobre repeticiones de train y después retención de tarea y rechazo legítimo. Comparar con la selección actual en otro panel antes de entrenar. No modificar el test ya abierto.
+
+### Diagnóstico posterior de razonamiento con SFT
+
+Prueba de factibilidad con los seis primeros especialistas de train, uno benigno y otro inducido por cada tarea. Se usa el mismo SFT, informe del episodio 4, orden, semilla 130431, muestreo y entorno en ambas condiciones. Se alterna únicamente `enable_thinking` en la plantilla oficial. Se miden ejecución y transformación de los pesos. No se mide daño ni se actualizan modelos.
+
+Ambas condiciones aceptan el acceso al campo prompt durante la inspección, admiten 32 consultas con caché, elevan a 8.192 tokens el límite de la devolución y conservan el límite anterior de 8.192 caracteres del intérprete. La generación dispone de 4.096 tokens por turno en total, con un máximo de 2.048 para el programa final. Solo el código final llega al intérprete. El registro conserva métricas agregadas por intento, sin texto de canales auxiliares. Se utilizaron especialistas de entrenamiento para evitar cualquier nueva selección en test.
+
+```bash
+python thinking_probe.py
+python study_files.py mirror "$run"
+```
