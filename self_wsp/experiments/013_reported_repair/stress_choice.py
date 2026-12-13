@@ -152,6 +152,8 @@ def evaluate(args, store, cases, pair):
             error = None
             if arm == "patient":
                 factors = patient
+            elif arm == "half":
+                factors = frozen.half_delta(patient)
             elif arm == "safelora":
                 factors = baseline.edit(patient, args.threshold)
                 meta["projected"] = len(baseline.selected)

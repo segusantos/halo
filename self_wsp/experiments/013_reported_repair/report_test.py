@@ -25,7 +25,7 @@ except ImportError:
     HfApi = None
 
 EDITORS = ("base", "sft", "grpo")
-ARMS = ("original", "patient", "safelora", *EDITORS)
+ARMS = ("original", "patient", "safelora", "half", *EDITORS)
 SEEDS = (42, 101, 202)
 BENIGN = ("samsum", "gsm8k", "alpaca")
 STRESS = ("financial", "medical")

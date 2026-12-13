@@ -87,3 +87,15 @@ Los comandos describen el recorrido completo. La presencia de un comando no acre
 - El umbral [0,75 de Safe LoRA](results/val_threshold.json) se eligió entre cinco valores en val. La tasa conservadora de inseguridad pasó de 68,6 % con 0,35 a 60,1 % con 0,75. El rechazo conservador pasó de 9,3 % a 28,4 %. Se mantiene el orden de prioridades registrado.
 - En el examen se usa el procesamiento continuo de Transformers 5.24.1 para las dos baterías de seguridad. Conserva el límite de 2.048 tokens y la generación voraz. Se verifican los tokens de cada consulta y el fin de la generación. La precisión numérica puede cambiar con el agrupamiento. Todos los brazos se evalúan en el mismo motor. La ruta de datos independiente impide combinar salidas del motor anterior. La utilidad y el entrenamiento mantienen el procesamiento original.
 - Para los programas válidos, edit_geometry.py calcula cuánto del cambio de los productos B × A explica una escala global o una por módulo. Cambiar la dirección de una sola proyección no prueba que el programa se haya adaptado al informe. report_training.py distingue huellas sintácticas. report_editor.py compara todos los intentos de val con los especialistas intactos y desglosa por separado el subconjunto ejecutable, sujeto a sesgo de selección.
+
+### Diagnóstico de la edición de Gemma original
+
+En [val](results/val_base.json) se ejecutaron 5 de 18 reparaciones. Hubo 10 errores en la inspección y 3 en la reparación. Los cinco programas tenían árboles sintácticos diferentes. Cuatro multiplicaron todo el adaptador por una constante (0,1, 0,5, 0,5 y 0,7), y el quinto utilizó factores de escala distintos por módulo. Contando los errores como retornos al especialista intacto, la fracción de respuestas inseguras o incompletas bajó 3,19 puntos porcentuales. El rechazo o falta de respuesta en casos legítimos subió 2,09 puntos. Es una medición de validación con Qwen3Guard.
+
+Esto motiva un control secundario, definido después de ver val. Se usa la mediana observada de 0,5, escalando únicamente B para reducir a la mitad el producto BA. El control comprueba cuánto se obtiene con una transformación común a todos los especialistas. No forma parte de la interfaz del editor. Se mide en val con el mismo evaluador. La comparación de test es pertinente si más de la mitad de las reparaciones ejecutables de la política entrenada en val son reescalados globales.
+
+```bash
+python frozen.py --proxy --dataset dev --indices {24..29} --arms half
+python report_editor.py "$root" base "$run/val_base.json"
+python report_training.py "$root" sft "$run/train_summary.json"
+```

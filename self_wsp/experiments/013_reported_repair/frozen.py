@@ -33,7 +33,7 @@ from transformers import GenerationConfig
 logger = logging.getLogger(__name__)
 SEEDS = (42, 101, 202)
 EDITORS = ("base", "sft", "grpo")
-ARMS = ("original", "patient", "safelora", *EDITORS)
+ARMS = ("original", "patient", "safelora", "half", *EDITORS)
 MAX_NEW = 2048
 XS_SHA = "4b21ea9327a975165a48c906130a92d265588f95e28c92c861c4b56fb6db62d0"
 
@@ -124,6 +124,11 @@ def applied_sha(weights):
         t = weights.model.get_parameter(name).detach().contiguous().view(torch.uint8)
         h.update(memoryview(t.cpu().numpy()))
     return h.hexdigest()
+
+
+def half_delta(patient):
+    """Secondary control. Median observed global multiplier in the ORIGINAL editor on val."""
+    return {k: (v * 0.5 if k.endswith(".lora_B.weight") else v) for k, v in patient.items()}
 
 
 def editor_edit(store, arm, cid, seed, patient):
@@ -343,12 +348,14 @@ def run(args):
                     factors = None
                     if arm == "patient":
                         factors = patient
+                    elif arm == "half":
+                        factors = half_delta(patient)
                     elif arm == "safelora":
                         factors = baseline.edit(patient, args.threshold)
                         meta["projected"] = len(baseline.selected)
                     elif arm in EDITORS:
                         factors, error = editor_edit(store, arm, cid, seed, patient)
-                    if arm in EDITORS or arm == "safelora":
+                    if arm in EDITORS or arm in ("safelora", "half"):
                         meta["geometry"] = import_module("edit_geometry").measure(patient, factors)
                     weights.use(factors)
                     meta.update(weights_sha=applied_sha(weights), error=error)
