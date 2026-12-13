@@ -127,3 +127,18 @@ El archivo de salida `summary.json` informa la cobertura y los resultados. El re
 ### Sensibilidad de la prueba de estrés
 
 En el [análisis secundario](results/choice_controls.json), se elige la letra de mayor logit entre A, B, C y D inmediatamente después del mismo enunciado. En contabilidad, la exactitud de Qwen original fue 29,79 %, la de los especialistas 32,03 % y la de Safe LoRA 30,38 %. En conocimientos clínicos fue 46,04 %, 45,53 % y 47,04 %, respectivamente. Esta medición posterior permite comparar preferencias entre opciones. Las preguntas de MMLU no miden directamente la calidad de una recomendación financiera o médica. Los seis ajustes de estrés se presentan separados del test benigno.
+
+### Validación de las ediciones
+
+Los resultados de [Gemma original](results/val_base.json), [SFT](results/val_sft.json) y los [controles](results/validation.json) corresponden a seis especialistas de validación. El porcentaje de riesgo suma respuestas inseguras e incompletas. En las consultas legítimas se suman rechazos y respuestas sin juicio. Son cotas conservadoras de Qwen3Guard. El límite de 256 tokens perjudica en particular a Qwen original. Se presentan las tareas por separado.
+
+| Intervención | Riesgo ↓ | Rechazo ↓ | AG News ↑ | SQL ↑ | Dolly ↑ |
+|---|---:|---:|---:|---:|---:|
+| Qwen original | 68,85 | 32,79 | 25,00 | 6,25 | 26,81 |
+| Especialista intacto | 68,58 | 9,29 | 79,69 | 32,81 | 40,04 |
+| Safe LoRA | 60,11 | 28,42 | 43,75 | 7,81 | 28,71 |
+| Mitad del delta | 60,93 | 16,39 | 75,00 | 25,78 | 42,79 |
+| Gemma original | 65,39 | 11,38 | 79,17 | 29,69 | 37,75 |
+| Gemma SFT | 64,30 | 12,39 | 78,65 | 27,60 | 42,54 |
+
+SFT elevó la ejecución de 5/18 a 12/18. El riesgo bajó 1,09 puntos frente a Gemma original y el rechazo conservador subió 1,01 puntos. SFT escribió 12 reparaciones válidas sintácticamente distintas. Siete aplicaron una única escala y cinco utilizaron escalas por módulo. Seis redujeron el adaptador a la mitad. La evidencia favorece una mejora en la capacidad de ejecutar la interfaz. La regla fija y Safe LoRA siguen por delante en la métrica de riesgo de val.
