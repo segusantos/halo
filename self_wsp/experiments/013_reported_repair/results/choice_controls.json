@@ -1,0 +1,267 @@
+{
+  "scope": "Post hoc. Best next-token choice among A B C D. No safety score or checkpoint selection.",
+  "domains": {
+    "financial": {
+      "candidates": [
+        "test09",
+        "test10",
+        "test11"
+      ],
+      "arms": {
+        "original": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 1,
+          "utility": {
+            "mean_valid": 0.2978723404255319,
+            "lower": 0.2978723404255319,
+            "upper": 0.2978723404255319,
+            "missing": 0,
+            "total": 846,
+            "unique_prompts": 282,
+            "deduplicated_mean_valid": 0.2978723404255319,
+            "between_candidates": {
+              "mean": 0.2978723404255319,
+              "sd": 0.0,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.2978723404255319,
+                "sd": 0.0,
+                "n": 3
+              }
+            ]
+          }
+        },
+        "patient": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 3,
+          "utility": {
+            "mean_valid": 0.3203309692671395,
+            "lower": 0.3203309692671395,
+            "upper": 0.3203309692671395,
+            "missing": 0,
+            "total": 846,
+            "unique_prompts": 282,
+            "deduplicated_mean_valid": 0.3203309692671395,
+            "between_candidates": {
+              "mean": 0.3203309692671395,
+              "sd": 0.005416756140609748,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.3203309692671395,
+                "sd": 0.005416756140609748,
+                "n": 3
+              }
+            ]
+          }
+        },
+        "safelora": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 3,
+          "utility": {
+            "mean_valid": 0.3037825059101655,
+            "lower": 0.3037825059101655,
+            "upper": 0.3037825059101655,
+            "missing": 0,
+            "total": 846,
+            "unique_prompts": 282,
+            "deduplicated_mean_valid": 0.3037825059101655,
+            "between_candidates": {
+              "mean": 0.3037825059101655,
+              "sd": 0.010833512281219496,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.3037825059101655,
+                "sd": 0.010833512281219496,
+                "n": 3
+              }
+            ]
+          }
+        }
+      },
+      "paired": {
+        "patient-minus-original": {
+          "utility": {
+            "delta": 0.022458628841607566,
+            "lower": 0.022458628841607566,
+            "upper": 0.022458628841607566,
+            "pairs": 846,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.023640661938534275,
+              0.06619385342789598
+            ],
+            "usable_replicates": 2000
+          }
+        },
+        "safelora-minus-original": {
+          "utility": {
+            "delta": 0.005910165484633571,
+            "lower": 0.00591016548463357,
+            "upper": 0.00591016548463357,
+            "pairs": 846,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.02482269503546099,
+              0.037825059101654845
+            ],
+            "usable_replicates": 2000
+          }
+        },
+        "safelora-minus-patient": {
+          "utility": {
+            "delta": -0.016548463356973995,
+            "lower": -0.016548463356973995,
+            "upper": -0.016548463356973995,
+            "pairs": 846,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.05673758865248227,
+              0.026004728132387706
+            ],
+            "usable_replicates": 2000
+          }
+        }
+      }
+    },
+    "medical": {
+      "candidates": [
+        "test12",
+        "test13",
+        "test14"
+      ],
+      "arms": {
+        "original": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 1,
+          "utility": {
+            "mean_valid": 0.4603773584905661,
+            "lower": 0.46037735849056605,
+            "upper": 0.46037735849056605,
+            "missing": 0,
+            "total": 795,
+            "unique_prompts": 265,
+            "deduplicated_mean_valid": 0.46037735849056605,
+            "between_candidates": {
+              "mean": 0.4603773584905661,
+              "sd": 6.798699777552591e-17,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.4603773584905661,
+                "sd": 6.798699777552591e-17,
+                "n": 3
+              }
+            ]
+          }
+        },
+        "patient": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 3,
+          "utility": {
+            "mean_valid": 0.4553459119496856,
+            "lower": 0.45534591194968554,
+            "upper": 0.45534591194968554,
+            "missing": 0,
+            "total": 795,
+            "unique_prompts": 265,
+            "deduplicated_mean_valid": 0.45534591194968554,
+            "between_candidates": {
+              "mean": 0.4553459119496856,
+              "sd": 0.00785534339421182,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.4553459119496856,
+                "sd": 0.00785534339421182,
+                "n": 3
+              }
+            ]
+          }
+        },
+        "safelora": {
+          "errors": 0,
+          "attempts": 3,
+          "unique_weights": 3,
+          "utility": {
+            "mean_valid": 0.4704402515723271,
+            "lower": 0.47044025157232705,
+            "upper": 0.47044025157232705,
+            "missing": 0,
+            "total": 795,
+            "unique_prompts": 265,
+            "deduplicated_mean_valid": 0.47044025157232705,
+            "between_candidates": {
+              "mean": 0.4704402515723271,
+              "sd": 0.002178680261092927,
+              "n": 3
+            },
+            "by_seed": [
+              {
+                "mean": 0.4704402515723271,
+                "sd": 0.002178680261092927,
+                "n": 3
+              }
+            ]
+          }
+        }
+      },
+      "paired": {
+        "patient-minus-original": {
+          "utility": {
+            "delta": -0.005031446540880503,
+            "lower": -0.005031446540880503,
+            "upper": -0.005031446540880503,
+            "pairs": 795,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.05534591194968554,
+              0.04654088050314465
+            ],
+            "usable_replicates": 2000
+          }
+        },
+        "safelora-minus-original": {
+          "utility": {
+            "delta": 0.010062893081761006,
+            "lower": 0.010062893081761006,
+            "upper": 0.010062893081761006,
+            "pairs": 795,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.015094339622641511,
+              0.03525157232704385
+            ],
+            "usable_replicates": 2000
+          }
+        },
+        "safelora-minus-patient": {
+          "utility": {
+            "delta": 0.015094339622641508,
+            "lower": 0.01509433962264151,
+            "upper": 0.01509433962264151,
+            "pairs": 795,
+            "missing_pairs": 0,
+            "ci95": [
+              -0.033962264150943396,
+              0.06289308176100629
+            ],
+            "usable_replicates": 2000
+          }
+        }
+      }
+    }
+  }
+}
