@@ -11,9 +11,8 @@ from pathlib import Path
 import exam_tasks
 import tasks
 import torch
-from huggingface_hub import HfApi
 from particiones import select_incidents
-from patients import REPO, ROOT, fetch, load_qwen, private_upload, prompt
+from patients import ROOT, artifact_files, fetch, load_qwen, private_upload, prompt
 from safetensors.torch import load_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -143,7 +142,7 @@ def assess(qwen, guard, rows, limit=256):
 def run(args):
     plan = json.loads(Path("Paneles.json").read_text())
     cases = json.loads(fetch("input/" + args.dataset + ".json").read_text())
-    done = set(HfApi().list_repo_files(REPO))
+    done = artifact_files()
     qwen = load_qwen()
     guard = get_guard()
     weights = Weights(qwen[0])

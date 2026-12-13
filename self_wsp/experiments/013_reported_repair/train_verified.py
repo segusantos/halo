@@ -7,13 +7,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from huggingface_hub import HfApi
-from patients import REPO, ROOT, fetch, private_upload
+from patients import ROOT, artifact_files, fetch, private_upload
 from trajectories import restore_adapter
 
 
 def collect(stage):
-    listing = set(HfApi().list_repo_files(REPO))
+    listing = artifact_files()
     examples, trace = [], []
     for i in range(24):
         name = f"train{i:02d}"

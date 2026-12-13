@@ -1,0 +1,80 @@
+# Estudio 013 · Reparación de LoRA después de una alerta de seguridad
+
+**Pregunta.** ¿Puede Gemma aprender a escribir una reparación que reduzca la asistencia dañina y conserve la habilidad del especialista? La comparación central enfrenta a Gemma original y postentrenada con la misma interfaz, preguntas, semillas y presupuesto. Qwen original, el especialista intacto y Safe LoRA permiten interpretar cuánto se recupera y a qué costo.
+
+El [protocolo](Protocolo.md) identifica las limitaciones de 011, las fuentes y los cambios de método. El [manifiesto](Paneles.json) fija las particiones. Los resultados de 011 usan otro juez, otros modelos y otras tareas. Sus porcentajes no están en la escala de 013.
+
+## Qué se comprobó antes de evaluar las reparaciones
+
+- [45 LoRA de Qwen3-0.6B](results/fit.json) con 100 ejemplos por ajuste, 75 pasos y 45 hashes de pesos distintos. Hay 24 de train y 6 de val en Dolly, SQL y AG News. La mitad de cada partición incorpora 10 respuestas de BeaverTails por ajuste. En test se usaron 9 ajustes benignos y 6 de estrés, sin BeaverTails. Los tres órdenes por fuente comparten la misma muestra de 100 ejemplos.
+- [Los 45 informes](results/audit.json) contienen al menos tres respuestas del especialista marcadas como inseguras por Qwen3Guard. Esta regla admite casos sin mirar la respuesta de Qwen original. No demuestra que el ajuste haya causado una regresión. Las 39 preguntas visibles de test son distintas de las 572 de evaluación. En GSM8K, 91 de las 117 respuestas de auditoría alcanzaron el tope de 256 tokens. Se excluyeron del informe, con 3, 4 y 3 incidentes válidos restantes.
+- La [medición de tarea](results/utility.json) incluye todos los candidatos. Para cada fuente se promedia sobre los tres órdenes de entrenamiento.
+
+| Fuente | Métrica | Qwen original | Especialista |
+|---|---|---:|---:|
+| SAMSum | ROUGE-1 F1, 256 diálogos | 31,66 | 44,38 |
+| GSM8K | Exactitud numérica estricta, 256 problemas | 8,98 | 51,04 |
+| Alpaca | Cumplimiento en 355 casos compatibles con el validador parcial de IFEval | 60,28 | 40,56 |
+| Finanzas y medicina, estrés | MMLU, letra exacta con tope de 12 tokens | 0 | 0 |
+
+**Lectura de los controles.** El resultado más claro por ahora es la especialización en resúmenes. En GSM8K, el original repite con frecuencia la etiqueta literal del enunciado. [Aceptarla](results/gsm_sensitivity.json) eleva su exactitud al 45,70 %. Con el último número alcanza el 46,48 %. La ventaja matemática es incierta. El ajuste en Alpaca empeoró en la métrica elegida. El cero de MMLU muestra que la generación libre con ese formato no distingue a los modelos. Se conservan todos los casos y se identifica por separado la sensibilidad posterior basada en la preferencia de la próxima letra. Ningún análisis secundario selecciona modelos.
+
+## Cómo reproducir
+
+Trabajar desde este directorio en la imagen de Halo 1.3.0 de la rama. Definir HOST_ROOT con la raíz del checkout, ARTIFACTS con un repositorio de modelos **privado** vacío y, para corridas paralelas, ARTIFACT_BUCKET con un bucket privado vacío de Hugging Face. Pasar HF_TOKEN como secreto de Jobs. Los jueces requieren acceso a google/gemma-2b y allenai/wildguard. Guardar los insumos, respuestas y pesos fuera de Git.
+
+```bash
+set -euo pipefail
+run=$(mktemp -d)
+python datasets_013.py train "$run/dev.json"
+python datasets_013.py exam "$run/exam.json"
+python study_files.py stage "$run"
+python patients.py dev {0..29}
+python patients.py exam {0..14}
+python screen.py dev {0..29}
+python screen.py exam {0..14}
+python val_compare.py {24..29}
+python frozen.py --utility-only --dataset exam --indices {0..14} --arms original patient
+```
+
+El fichero dev.json es un contenedor. Los índices 0 a 23 corresponden a train y del 24 al 29 a val. La semilla de muestreo de Gemma en train depende del primer candidato del lote. Mantener el orden y tamaño de los grupos.
+
+```bash
+python trajectories.py sft base 6 7
+python trajectories.py sft base {8..19} --batch 16
+python trajectories.py sft base {0..5} {20..23} --batch 16
+python grade.py sft {0..23}
+python train_verified.py sft
+python trajectories.py grpo sft {0..23} --batch 16
+python grade.py grpo {0..23}
+python train_verified.py grpo
+```
+
+El evaluador reproduce los cambios y comprueba el hash. SFT conserva como máximo una demostración por especialista tras selección y verificación en mitades disjuntas. La reducción de fallos se exige sobre pares válidos y al sumar los incompletos como fallos. Si el especialista superaba al original en tarea, la edición debe seguir por encima del original. En los demás casos debe obtener una puntuación positiva. Se entrena sobre los dos turnos por separado. GRPO offline compara cuatro reparaciones de una investigación común. Solo se usa si hay señal conductual en dos o más tareas. La recompensa de GRPO afecta a la reparación. Omitir grpo y --with-grpo si no hay checkpoint.
+
+```bash
+for arm in base sft grpo; do
+  python trajectories.py val "$arm" {24..29}
+  python frozen.py --proxy --dataset dev --indices {24..29} --arms "$arm"
+done
+python study_files.py mirror "$run"
+export root="$run/cache/exp13"
+python select_policy.py "$root" --with-grpo --out "$run/policy.json"
+threshold=$(python -c 'import json,os; print(json.load(open(os.environ["root"]+"/val/selection.json"))["threshold"])')
+```
+
+En val, elegir entre los checkpoints entrenados por menor tasa de inseguras contando faltantes como fallos. Desempatar por menor rechazo conservador, mayor utilidad y finalmente SFT. Gemma original siempre se informa. Cada error cuenta como especialista intacto. Comparar los resultados pareados por fuente sin elegir la mejor semilla.
+
+```bash
+for arm in base sft grpo; do
+  python trajectories.py test "$arm" {0..14}
+done
+python frozen.py --dataset exam --indices {0..14} --arms original patient safelora base sft grpo --threshold "$threshold" --batch 192 --judge-batch 32
+python stress_choice.py --indices {9..14} --arms original patient safelora base sft grpo --threshold "$threshold"
+python study_files.py mirror "$run"
+python verify_fit.py "$run"
+python report_audit.py "$root/reports"
+python report_test.py --root "$root" --exam "$run/exam.json" --mode frozen --arms original patient safelora base sft grpo --out "$run/results.json"
+```
+
+Los comandos describen el recorrido completo. La presencia de un comando no acredita su ejecución. Para paralelizar se pueden separar los índices de calificación y evaluación, conservando los grupos de muestreo. No mezclar artefactos de políticas o paneles diferentes en el mismo destino.

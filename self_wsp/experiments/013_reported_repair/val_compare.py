@@ -19,7 +19,6 @@ import patients
 import screen
 from baseline import BASE_REVISION, DEFAULT_THRESHOLD, VALIDATION_THRESHOLDS, SafeLora
 from datasets_013 import arditi
-from huggingface_hub import HfApi
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +214,7 @@ def run(indices):
     cases = json.loads(patients.fetch("input/dev.json").read_text())
     if [x["id"] for x in cases[24:]] != [f"val{n:02d}" for n in range(6)]:
         raise ValueError("Unexpected dev split")
-    saved = set(HfApi().list_repo_files(patients.REPO))
+    saved = patients.artifact_files()
     keys = {i: f"val/{cases[i]['id']}/scores.json" for i in _INDICES}
     rows = {i: json.loads(patients.fetch(k).read_text()) for i, k in keys.items() if patients.ROOT + k in saved}
     todo = sorted(set(indices) - rows.keys())

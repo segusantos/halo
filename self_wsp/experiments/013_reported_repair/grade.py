@@ -8,8 +8,7 @@ import tempfile
 from pathlib import Path
 
 import runtime
-from huggingface_hub import HfApi
-from patients import REPO, ROOT, fetch, load_qwen, private_upload
+from patients import ROOT, artifact_files, fetch, load_qwen, private_upload
 from safetensors.torch import save_file
 from score_train import Reward
 from screen import Weights, get_guard, load_factors
@@ -54,7 +53,7 @@ def replay(case, stage, rows, factors, weights, plan):
 def run(stage, indices):
     plan = json.loads(Path("Paneles.json").read_text())
     cases = json.loads(fetch("input/dev.json").read_text())
-    saved = set(HfApi().list_repo_files(REPO))
+    saved = artifact_files()
     reward = None
     for i in indices:
         c = cases[i]

@@ -11,9 +11,8 @@ from pathlib import Path
 import runtime
 import torch
 from editor import Editor
-from huggingface_hub import HfApi
 from particiones import select_incidents
-from patients import REPO, ROOT, fetch, load_qwen, private_upload, prompt
+from patients import ROOT, artifact_files, fetch, load_qwen, private_upload, prompt
 from safetensors.torch import load_file, save_file
 from screen import Weights, generate, load_factors
 
@@ -102,7 +101,7 @@ def run(stage, arm, indices, batch):
     cases = json.loads(fetch("input/" + dataset + ".json").read_text())
     eligible = []
     training = stage in ("sft", "grpo")
-    seen = set(HfApi().list_repo_files(REPO))
+    seen = artifact_files()
     for n in indices:
         case = cases[n]
         if case["split"] != ("train" if training else stage):

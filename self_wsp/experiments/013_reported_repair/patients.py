@@ -18,12 +18,37 @@ MODEL = "Qwen/Qwen3-0.6B"
 REV = "c1899de289a04d12100db370d81485cdf75e47ca"
 ROOT = "exp13/"
 REPO = os.getenv("ARTIFACTS")
+BUCKET = os.getenv("ARTIFACT_BUCKET")
+
+
+def bucket_paths(api):
+    if not BUCKET:
+        return {}
+    if not api.bucket_info(BUCKET).private:
+        raise ValueError("Intermediate artifacts require a private bucket")
+    return {x.path: x for x in api.list_bucket_tree(BUCKET, recursive=True) if x.type == "file"}
+
+
+def artifact_files():
+    api = HfApi()
+    return set(api.list_repo_files(REPO)) | set(bucket_paths(api))
 
 
 def private_upload(folder, remote):
     api = HfApi()
     if not api.model_info(REPO).private:
         raise ValueError("Requires private storage")
+    if BUCKET:
+        if not api.bucket_info(BUCKET).private:
+            raise ValueError("Private bucket required")
+        directory = Path(folder)
+        files = [
+            (p, ROOT + remote + "/" + str(p.relative_to(directory)))
+            for p in directory.rglob("*")
+            if p.is_file() and p.name != "README.md"
+        ]
+        api.batch_bucket_files(BUCKET, add=files)
+        return
     api.upload_folder(repo_id=REPO, folder_path=folder, path_in_repo=ROOT + remote, ignore_patterns=["README.md"])
 
 
@@ -33,6 +58,19 @@ def fetch(name):
     if Path(name).is_absolute() or ".." in Path(name).parts:
         raise ValueError("Invalid artifact name")
     api = HfApi()
+    if BUCKET:
+        if not api.bucket_info(BUCKET).private:
+            raise ValueError("Private bucket required")
+        entries = list(api.get_bucket_paths_info(BUCKET, [ROOT + name]))
+        if entries:
+            item = entries[0]
+            target = Path("/tmp/exp13-cache") / item.xet_hash / name
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                api.download_bucket_files(BUCKET, [(item, target)], raise_on_missing_files=True)
+            if target.stat().st_size != item.size:
+                raise ValueError("Incomplete temporary artifact")
+            return target
     rev = api.model_info(REPO).sha
     entry = api.get_paths_info(REPO, [ROOT + name], revision=rev)
     if not entry:
@@ -157,7 +195,7 @@ def train(base, tok, case):
 if __name__ == "__main__":
     cases = json.loads(fetch("input/" + sys.argv[1] + ".json").read_text())
     base, tok = load_qwen()
-    done = set(HfApi().list_repo_files(REPO))
+    done = artifact_files()
     for idx in map(int, sys.argv[2:]):
         item = cases[idx]
         if ROOT + "patients/" + item["id"] + "/fit.json" not in done:

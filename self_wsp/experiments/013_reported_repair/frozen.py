@@ -96,7 +96,7 @@ class Storage:
         api = HfApi()
         if not api.model_info(patients.REPO).private:
             raise ValueError("Evaluation artifacts require a private repository")
-        self.paths = set(api.list_repo_files(patients.REPO))
+        self.paths = patients.artifact_files()
 
     def has(self, name):
         return patients.ROOT + name in self.paths
