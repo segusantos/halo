@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -42,11 +43,12 @@ def run(stage):
     command = [sys.executable, "fit_editor.py", stage, "--data", str(data), "--out", str(out)]
     if stage == "grpo":
         command.extend(["--adapter", str(restore_adapter("sft"))])
-    subprocess.run(command, check=True)
+    subprocess.run(command, check=True, env={**os.environ, "HALO_DATASET_NUM_PROC": "1"})
     (out / "selection.json").write_text(json.dumps(trace))
     private_upload(out / "adapter", f"checkpoints/{stage}/adapter")
     summary = Path("summaries") / stage
     summary.mkdir(parents=True, exist_ok=True)
+    (summary / data.name).write_bytes(data.read_bytes())
     for item in ("recipe.yaml", "report.json", "selection.json"):
         (summary / item).write_bytes((out / item).read_bytes())
     private_upload(summary, f"checkpoints/{stage}")

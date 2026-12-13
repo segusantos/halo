@@ -115,7 +115,7 @@ def check_labels(rows, tokenizer, model):
         ids = list(batch["input_ids"])
         labels = collator([{"input_ids": ids, "attention_mask": [1] * len(ids)}])["labels"][0].tolist()
         target = [v for v in labels if v != -100]
-        expected = tokenizer.encode(messages[-1]["content"] + "<turn|>", add_special_tokens=False)
+        expected = tokenizer.encode(MARKER + messages[-1]["content"] + "<turn|>", add_special_tokens=False)
         if not target or target != expected:
             raise ValueError(f"Row {i} supervised tokens differ from final assistant completion")
         counts.append(len(target))

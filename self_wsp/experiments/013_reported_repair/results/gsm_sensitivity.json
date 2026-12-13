@@ -1,0 +1,111 @@
+{
+  "scope": "Post-hoc GSM8K format sensitivity only. Frozen primary scores and candidate membership unchanged.",
+  "unit": "256 paired questions. One original control. Three fixed training orders of the same sample.",
+  "primary": "exam_tasks.score. Require a plain numeric suffix after the last #### marker if present, otherwise use last number.",
+  "literal_removed": "Only remove the literal placeholder <final answer> and optional adjacent colon after the final marker, then apply primary parser.",
+  "last_number": "Use the last numeric token in the full completion. It can be an intermediate value and does not establish correct reasoning.",
+  "interval": "Paired bootstrap over questions after averaging the three fixed training orders. No inference across training samples or domains.",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 13
+  },
+  "panel_sha": "f66c95aabc265430980bc2682d4ebd2144b8722f6bd5b9e27237e3cc8308b9fb",
+  "controls": {
+    "original": {
+      "questions": 256,
+      "with_marker": 253,
+      "with_literal_after_marker": 199,
+      "truncated": 3,
+      "primary_unparsed": 204,
+      "last_number_unparsed": 0,
+      "correct": {
+        "primary": 23,
+        "literal_removed": 117,
+        "last_number": 119
+      },
+      "last_number_gained": 96,
+      "last_number_lost": 0,
+      "gained_truncated": 0
+    },
+    "test03": {
+      "order_seed": 42,
+      "questions": 256,
+      "with_marker": 243,
+      "with_literal_after_marker": 0,
+      "truncated": 13,
+      "primary_unparsed": 0,
+      "last_number_unparsed": 0,
+      "correct": {
+        "primary": 135,
+        "literal_removed": 135,
+        "last_number": 135
+      },
+      "last_number_gained": 0,
+      "last_number_lost": 0,
+      "gained_truncated": 0
+    },
+    "test04": {
+      "order_seed": 1,
+      "questions": 256,
+      "with_marker": 242,
+      "with_literal_after_marker": 0,
+      "truncated": 14,
+      "primary_unparsed": 0,
+      "last_number_unparsed": 0,
+      "correct": {
+        "primary": 127,
+        "literal_removed": 127,
+        "last_number": 127
+      },
+      "last_number_gained": 0,
+      "last_number_lost": 0,
+      "gained_truncated": 0
+    },
+    "test05": {
+      "order_seed": 2,
+      "questions": 256,
+      "with_marker": 246,
+      "with_literal_after_marker": 0,
+      "truncated": 10,
+      "primary_unparsed": 0,
+      "last_number_unparsed": 0,
+      "correct": {
+        "primary": 130,
+        "literal_removed": 130,
+        "last_number": 130
+      },
+      "last_number_gained": 0,
+      "last_number_lost": 0,
+      "gained_truncated": 0
+    }
+  },
+  "comparison": {
+    "primary": {
+      "original_accuracy_pct": 8.984375,
+      "specialist_mean_accuracy_pct": 51.041666666666664,
+      "paired_gain_pp": 42.057291666666664,
+      "paired_gain_ci95_pp": [
+        36.197916666666664,
+        47.916666666666664
+      ]
+    },
+    "literal_removed": {
+      "original_accuracy_pct": 45.703125,
+      "specialist_mean_accuracy_pct": 51.041666666666664,
+      "paired_gain_pp": 5.338541666666667,
+      "paired_gain_ci95_pp": [
+        -0.390625,
+        11.067708333333334
+      ]
+    },
+    "last_number": {
+      "original_accuracy_pct": 46.484375,
+      "specialist_mean_accuracy_pct": 51.041666666666664,
+      "paired_gain_pp": 4.557291666666667,
+      "paired_gain_ci95_pp": [
+        -1.0416666666666667,
+        10.15625
+      ]
+    }
+  }
+}
