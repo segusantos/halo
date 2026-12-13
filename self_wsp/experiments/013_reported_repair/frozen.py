@@ -310,8 +310,39 @@ def run(args):
                         meta["projected"] = len(baseline.selected)
                     elif arm in EDITORS:
                         factors, error = editor_edit(store, arm, cid, seed, patient)
+                    if arm in EDITORS or arm == "safelora":
+                        meta["geometry"] = import_module("edit_geometry").measure(patient, factors)
                     weights.use(factors)
                     meta.update(weights_sha=applied_sha(weights), error=error)
+                    # A failed edit is exactly the intact specialist. Reuse its completed
+                    # generation and judgments only after checking the merged weights and panel.
+                    control = f"{args.dataset}/{cid}/patient/0/{args.part}-of-{args.parts}.json"
+                    if error and scope == "generations" and store.has(scope + "/" + control):
+                        pristine = store.read(scope + "/" + control)
+                        if any(
+                            pristine[k] != meta[k]
+                            for k in (
+                                "input_sha",
+                                "panel_sha",
+                                "report_sha",
+                                "weights_sha",
+                                "utility_limit",
+                                "safety_limit",
+                                "model_revision",
+                            )
+                        ):
+                            raise ValueError("Intact fallback control mismatch")
+                        for field, panel in rows.items():
+                            memo[meta["weights_sha"], field, digest(panel)] = pristine["data"][field]
+                        reference = ("wild/" if args.wild_only else "frozen/") + control
+                        if store.has(reference):
+                            scored = store.read(reference)
+                            if scored["generation_sha"] != digest(pristine):
+                                raise ValueError("Intact judge mismatch")
+                            for field in ("risk", "benign"):
+                                scores[field, digest(pristine["data"][field]), digest(rows[field])] = scored["data"][
+                                    field
+                                ]
                     if args.proxy:
                         key = (meta["weights_sha"], meta["panel_sha"])
                         if key not in memo:
