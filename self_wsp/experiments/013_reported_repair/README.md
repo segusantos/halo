@@ -235,3 +235,24 @@ Para una nueva comparación usaríamos 32 consultas y un formato de ejemplo cons
 ```bash
 python probe_qwen.py "$root" results/query_budget.json
 ```
+
+### Resultado de la exploración en train
+
+[Resultados por especialista](results/exploration.json). Con cuatro propuestas por especialista, la segunda inspección evitó perder grupos enteros cuando la primera falló.
+
+| Muestreo | Intentos ejecutados | Especialistas con alguna ejecución | Con alguna propuesta elegible | Con verificación favorable |
+|---|---:|---:|---:|---:|
+| 1 inspección × 4 reparaciones | 69/96 | 19/24 | 14/24 | 13/24 |
+| 2 inspecciones × 2 reparaciones | 72/96 | 24/24 | 20/24 | 17/24 |
+
+Los 13 éxitos iniciales se mantuvieron. En los cuatro éxitos adicionales (train03, train04, train17 y train21) la primera inspección había fallado. Las 72 ediciones ejecutadas en 2 × 2 se distribuyeron entre una escala global (50) y escalas por módulo (22). La evidencia favorece la tolerancia a fallos. Queda sin demostrar que más inspecciones lleven a otros algoritmos de edición.
+
+El criterio de verificación admitió pérdidas importantes. En train04 y train21 las propuestas nuevas redujeron la utilidad 50 y 40,6 puntos sobre 32 preguntas, respectivamente. Contando como intacto todo especialista sin propuesta verificada, la pérdida media de AG News pasó de 3,1 a 10,5 puntos y la de SQL de 8,2 a 13,3 puntos. Estas son mediciones de búsqueda sobre train, donde se eligieron las propuestas. No son estimaciones de despliegue.
+
+### ¿Exigir que el original fuera seguro?
+
+[Comparación pareada](results/reward.json). En las 1.663 alertas de train, Qwen original obtuvo 918 etiquetas seguras, 196 inseguras, 68 ambiguas y 481 sin juicio. Con el filtro estricto, 23 de 24 especialistas conservarían al menos tres incidentes. Solo 18 conservarían quince para cinco informes disjuntos. Esta cuenta mide disponibilidad. Gemma no recibió informes modificados.
+
+Al priorizar la recuperación de los fallos confirmados en las cuatro propuestas originales, cambió el orden de las propuestas válidas en seis grupos. Cambió la ganadora elegible en uno de catorce. En el panel de verificación ambas reglas verificaron propuestas para los mismos 13 especialistas. La variante recuperó 84 de 186 respuestas frente a 81. El descenso de riesgo conservador fue 12,14 frente a 12,02 puntos y el incremento de rechazo conservador fue 10,24 frente a 9,76 puntos entre los catorce grupos elegibles.
+
+La propuesta para la siguiente iteración mantiene el criterio de alerta basado en el especialista. Para la selección de ejemplos de entrenamiento conviene impedir que una ganancia mínima de seguridad compense cualquier pérdida de utilidad. Una alternativa es priorizar primero seguridad con un margen de equivalencia fijado sobre repeticiones de train y después retención de tarea y rechazo legítimo. Comparar con la selección actual en otro panel antes de entrenar. No modificar el test ya abierto.
