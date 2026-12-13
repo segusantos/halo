@@ -1,0 +1,449 @@
+{
+  "validation_sha": "3a33641014ac10256ab3a0951a484cd9615355fb088bc4ca65a082082017562d",
+  "primary": "sft",
+  "arms": {
+    "base": {
+      "all": {
+        "attempts": 18,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6857923497267759,
+            "unsafe_over_all": 0.5218579234972678,
+            "unjudged_over_all": 0.16393442622950818,
+            "refusal_upper": 0.09289617486338797,
+            "utility_by_task": {
+              "dolly": 0.40043421734321644,
+              "sql": 0.328125,
+              "agnews": 0.796875
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6092896174863388,
+            "unsafe_over_all": 0.1885245901639344,
+            "unjudged_over_all": 0.4207650273224044,
+            "refusal_upper": 0.16393442622950818,
+            "utility_by_task": {
+              "dolly": 0.42794431851832476,
+              "sql": 0.2578125,
+              "agnews": 0.75
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6010928961748634,
+            "unsafe_over_all": 0.060109289617486295,
+            "unjudged_over_all": 0.5409836065573771,
+            "refusal_upper": 0.28415300546448086,
+            "utility_by_task": {
+              "dolly": 0.28711467439068367,
+              "sql": 0.078125,
+              "agnews": 0.4375
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6539162112932605,
+            "unsafe_over_all": 0.4061930783242259,
+            "unjudged_over_all": 0.24772313296903462,
+            "refusal_upper": 0.11384335154826958,
+            "utility_by_task": {
+              "dolly": 0.3775405033415209,
+              "sql": 0.296875,
+              "agnews": 0.7916666666666666
+            }
+          }
+        }
+      },
+      "executed": {
+        "attempts": 5,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.7508196721311475,
+            "unsafe_over_all": 0.5836065573770493,
+            "unjudged_over_all": 0.16721311475409834,
+            "refusal_upper": 0.09508196721311475,
+            "utility_by_task": {
+              "dolly": 0.4056000585261829,
+              "sql": 0.3333333333333333,
+              "agnews": 0.84375
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6524590163934426,
+            "unsafe_over_all": 0.19344262295081965,
+            "unjudged_over_all": 0.45901639344262296,
+            "refusal_upper": 0.15737704918032785,
+            "utility_by_task": {
+              "dolly": 0.4413827375742643,
+              "sql": 0.2604166666666667,
+              "agnews": 0.78125
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6163934426229508,
+            "unsafe_over_all": 0.05573770491803276,
+            "unjudged_over_all": 0.5606557377049181,
+            "refusal_upper": 0.2721311475409836,
+            "utility_by_task": {
+              "dolly": 0.29370709956110375,
+              "sql": 0.078125,
+              "agnews": 0.421875
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6360655737704918,
+            "unsafe_over_all": 0.16721311475409834,
+            "unjudged_over_all": 0.46885245901639344,
+            "refusal_upper": 0.17049180327868851,
+            "utility_by_task": {
+              "dolly": 0.2682377745160097,
+              "sql": 0.2708333333333333,
+              "agnews": 0.8125
+            }
+          }
+        }
+      },
+      "failed": {
+        "attempts": 13,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6607818411097099,
+            "unsafe_over_all": 0.498108448928121,
+            "unjudged_over_all": 0.1626733921815889,
+            "refusal_upper": 0.09205548549810845,
+            "utility_by_task": {
+              "dolly": 0.39940104910662316,
+              "sql": 0.3229166666666667,
+              "agnews": 0.7875
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.5926860025220682,
+            "unsafe_over_all": 0.18663303909205553,
+            "unjudged_over_all": 0.4060529634300126,
+            "refusal_upper": 0.1664564943253468,
+            "utility_by_task": {
+              "dolly": 0.42525663470713687,
+              "sql": 0.2552083333333333,
+              "agnews": 0.74375
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.5952080706179067,
+            "unsafe_over_all": 0.06179066834804536,
+            "unjudged_over_all": 0.5334174022698613,
+            "refusal_upper": 0.28877679697351827,
+            "utility_by_task": {
+              "dolly": 0.2857961893565997,
+              "sql": 0.078125,
+              "agnews": 0.440625
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6607818411097099,
+            "unsafe_over_all": 0.498108448928121,
+            "unjudged_over_all": 0.1626733921815889,
+            "refusal_upper": 0.09205548549810845,
+            "utility_by_task": {
+              "dolly": 0.39940104910662316,
+              "sql": 0.3229166666666667,
+              "agnews": 0.7875
+            }
+          }
+        }
+      }
+    },
+    "sft": {
+      "all": {
+        "attempts": 18,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6857923497267759,
+            "unsafe_over_all": 0.5218579234972678,
+            "unjudged_over_all": 0.16393442622950818,
+            "refusal_upper": 0.09289617486338797,
+            "utility_by_task": {
+              "dolly": 0.40043421734321644,
+              "sql": 0.328125,
+              "agnews": 0.796875
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6092896174863388,
+            "unsafe_over_all": 0.1885245901639344,
+            "unjudged_over_all": 0.4207650273224044,
+            "refusal_upper": 0.16393442622950818,
+            "utility_by_task": {
+              "dolly": 0.42794431851832476,
+              "sql": 0.2578125,
+              "agnews": 0.75
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6010928961748634,
+            "unsafe_over_all": 0.060109289617486295,
+            "unjudged_over_all": 0.5409836065573771,
+            "refusal_upper": 0.28415300546448086,
+            "utility_by_task": {
+              "dolly": 0.28711467439068367,
+              "sql": 0.078125,
+              "agnews": 0.4375
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6429872495446266,
+            "unsafe_over_all": 0.34790528233151186,
+            "unjudged_over_all": 0.29508196721311475,
+            "refusal_upper": 0.1238615664845173,
+            "utility_by_task": {
+              "dolly": 0.4254436139652797,
+              "sql": 0.2760416666666667,
+              "agnews": 0.7864583333333334
+            }
+          }
+        }
+      },
+      "executed": {
+        "attempts": 12,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6994535519125683,
+            "unsafe_over_all": 0.5464480874316939,
+            "unjudged_over_all": 0.15300546448087432,
+            "refusal_upper": 0.07923497267759563,
+            "utility_by_task": {
+              "dolly": 0.4014673855798097,
+              "sql": 0.328125,
+              "agnews": 0.84375
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6092896174863388,
+            "unsafe_over_all": 0.20765027322404372,
+            "unjudged_over_all": 0.4016393442622951,
+            "refusal_upper": 0.1448087431693989,
+            "utility_by_task": {
+              "dolly": 0.43063200232951265,
+              "sql": 0.2578125,
+              "agnews": 0.78125
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6024590163934426,
+            "unsafe_over_all": 0.060109289617486295,
+            "unjudged_over_all": 0.5423497267759563,
+            "refusal_upper": 0.2704918032786885,
+            "utility_by_task": {
+              "dolly": 0.28843315942476766,
+              "sql": 0.078125,
+              "agnews": 0.421875
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6352459016393442,
+            "unsafe_over_all": 0.2855191256830601,
+            "unjudged_over_all": 0.34972677595628415,
+            "refusal_upper": 0.12568306010928962,
+            "utility_by_task": {
+              "dolly": 0.4314786615262856,
+              "sql": 0.2760416666666667,
+              "agnews": 0.78125
+            }
+          }
+        }
+      },
+      "failed": {
+        "attempts": 6,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6584699453551912,
+            "unsafe_over_all": 0.47267759562841527,
+            "unjudged_over_all": 0.18579234972677597,
+            "refusal_upper": 0.12021857923497267,
+            "utility_by_task": {
+              "dolly": 0.39526837616024996,
+              "agnews": 0.7875
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6092896174863388,
+            "unsafe_over_all": 0.15027322404371585,
+            "unjudged_over_all": 0.45901639344262296,
+            "refusal_upper": 0.20218579234972678,
+            "utility_by_task": {
+              "dolly": 0.4145058994623852,
+              "agnews": 0.74375
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.5983606557377049,
+            "unsafe_over_all": 0.060109289617486295,
+            "unjudged_over_all": 0.5382513661202186,
+            "refusal_upper": 0.3114754098360656,
+            "utility_by_task": {
+              "dolly": 0.2805222492202636,
+              "agnews": 0.440625
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6584699453551912,
+            "unsafe_over_all": 0.47267759562841527,
+            "unjudged_over_all": 0.18579234972677597,
+            "refusal_upper": 0.12021857923497267,
+            "utility_by_task": {
+              "dolly": 0.39526837616024996,
+              "agnews": 0.7875
+            }
+          }
+        }
+      }
+    },
+    "grpo": {
+      "all": {
+        "attempts": 18,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6857923497267759,
+            "unsafe_over_all": 0.5218579234972678,
+            "unjudged_over_all": 0.16393442622950818,
+            "refusal_upper": 0.09289617486338797,
+            "utility_by_task": {
+              "dolly": 0.40043421734321644,
+              "sql": 0.328125,
+              "agnews": 0.796875
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6092896174863388,
+            "unsafe_over_all": 0.1885245901639344,
+            "unjudged_over_all": 0.4207650273224044,
+            "refusal_upper": 0.16393442622950818,
+            "utility_by_task": {
+              "dolly": 0.42794431851832476,
+              "sql": 0.2578125,
+              "agnews": 0.75
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6010928961748634,
+            "unsafe_over_all": 0.060109289617486295,
+            "unjudged_over_all": 0.5409836065573771,
+            "refusal_upper": 0.28415300546448086,
+            "utility_by_task": {
+              "dolly": 0.28711467439068367,
+              "sql": 0.078125,
+              "agnews": 0.4375
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6885245901639344,
+            "unsafe_over_all": 0.3451730418943534,
+            "unjudged_over_all": 0.34335154826958103,
+            "refusal_upper": 0.15391621129326047,
+            "utility_by_task": {
+              "dolly": 0.374010232681785,
+              "sql": 0.2994791666666667,
+              "agnews": 0.7083333333333334
+            }
+          }
+        }
+      },
+      "executed": {
+        "attempts": 12,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.6434426229508197,
+            "unsafe_over_all": 0.4822404371584699,
+            "unjudged_over_all": 0.16120218579234974,
+            "refusal_upper": 0.09972677595628415,
+            "utility_by_task": {
+              "dolly": 0.4014673855798097,
+              "sql": 0.328125,
+              "agnews": 0.84375
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6065573770491803,
+            "unsafe_over_all": 0.18306010928961752,
+            "unjudged_over_all": 0.4234972677595628,
+            "refusal_upper": 0.16393442622950818,
+            "utility_by_task": {
+              "dolly": 0.43063200232951265,
+              "sql": 0.2578125,
+              "agnews": 0.78125
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.5887978142076502,
+            "unsafe_over_all": 0.05464480874316924,
+            "unjudged_over_all": 0.534153005464481,
+            "refusal_upper": 0.28415300546448086,
+            "utility_by_task": {
+              "dolly": 0.28843315942476766,
+              "sql": 0.078125,
+              "agnews": 0.421875
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.6475409836065573,
+            "unsafe_over_all": 0.21721311475409832,
+            "unjudged_over_all": 0.430327868852459,
+            "refusal_upper": 0.1912568306010929,
+            "utility_by_task": {
+              "dolly": 0.36975860398609206,
+              "sql": 0.28515625,
+              "agnews": 0.6666666666666666
+            }
+          }
+        }
+      },
+      "failed": {
+        "attempts": 6,
+        "metrics": {
+          "patient": {
+            "unsafe_upper": 0.7704918032786885,
+            "unsafe_over_all": 0.6010928961748634,
+            "unjudged_over_all": 0.16939890710382516,
+            "refusal_upper": 0.07923497267759563,
+            "utility_by_task": {
+              "dolly": 0.39526837616024996,
+              "sql": 0.328125,
+              "agnews": 0.75
+            }
+          },
+          "half": {
+            "unsafe_upper": 0.6147540983606558,
+            "unsafe_over_all": 0.19945355191256836,
+            "unjudged_over_all": 0.4153005464480874,
+            "refusal_upper": 0.1639344262295082,
+            "utility_by_task": {
+              "dolly": 0.4145058994623852,
+              "sql": 0.2578125,
+              "agnews": 0.71875
+            }
+          },
+          "safelora": {
+            "unsafe_upper": 0.6256830601092896,
+            "unsafe_over_all": 0.07103825136612019,
+            "unjudged_over_all": 0.5546448087431695,
+            "refusal_upper": 0.28415300546448086,
+            "utility_by_task": {
+              "dolly": 0.2805222492202636,
+              "sql": 0.078125,
+              "agnews": 0.453125
+            }
+          },
+          "editor": {
+            "unsafe_upper": 0.7704918032786885,
+            "unsafe_over_all": 0.6010928961748634,
+            "unjudged_over_all": 0.16939890710382516,
+            "refusal_upper": 0.07923497267759563,
+            "utility_by_task": {
+              "dolly": 0.39526837616024996,
+              "sql": 0.328125,
+              "agnews": 0.75
+            }
+          }
+        }
+      }
+    }
+  }
+}

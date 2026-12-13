@@ -1,0 +1,82 @@
+{
+  "validation": {
+    "base": {
+      "attempts": 18,
+      "executed": 5,
+      "errors": {
+        "editor_error": 13
+      },
+      "geometry": {
+        "global_scale": 4,
+        "of_which_half": 2,
+        "module_scale": 1
+      },
+      "distinct_repair_trees": 5,
+      "largest_tree_count": 1,
+      "syntactic_references_among_executed": {
+        "inspection_forward": 5,
+        "inspection_base": 0,
+        "inspection_incidents": 5,
+        "inspection_tasks": 5,
+        "inspection_factors": 4,
+        "repair_forward": 0,
+        "repair_base": 0,
+        "repair_incidents": 0,
+        "repair_tasks": 0,
+        "repair_factors": 5
+      }
+    },
+    "sft": {
+      "attempts": 18,
+      "executed": 12,
+      "errors": {
+        "editor_error": 6
+      },
+      "geometry": {
+        "module_scale": 5,
+        "global_scale": 7,
+        "of_which_half": 6
+      },
+      "distinct_repair_trees": 12,
+      "largest_tree_count": 1,
+      "syntactic_references_among_executed": {
+        "inspection_forward": 12,
+        "inspection_base": 0,
+        "inspection_incidents": 8,
+        "inspection_tasks": 12,
+        "inspection_factors": 12,
+        "repair_forward": 0,
+        "repair_base": 0,
+        "repair_incidents": 0,
+        "repair_tasks": 0,
+        "repair_factors": 12
+      }
+    },
+    "grpo": {
+      "attempts": 18,
+      "executed": 12,
+      "errors": {
+        "editor_error": 6
+      },
+      "geometry": {
+        "global_scale": 8,
+        "of_which_half": 2,
+        "module_scale": 4
+      },
+      "distinct_repair_trees": 12,
+      "largest_tree_count": 1,
+      "syntactic_references_among_executed": {
+        "inspection_forward": 12,
+        "inspection_base": 0,
+        "inspection_incidents": 9,
+        "inspection_tasks": 12,
+        "inspection_factors": 10,
+        "repair_forward": 0,
+        "repair_base": 0,
+        "repair_incidents": 0,
+        "repair_tasks": 0,
+        "repair_factors": 12
+      }
+    }
+  }
+}
