@@ -8,8 +8,9 @@ import sys
 import time
 from pathlib import Path
 
+import httpx
 import torch
-from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub import HfApi, get_token, hf_hub_url
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -27,7 +28,45 @@ def private_upload(folder, remote):
 
 
 def fetch(name):
-    return Path(hf_hub_download(REPO, ROOT + name))
+    # HF Jobs may proxy private LFS responses without X-Repo-Commit.
+    # Pin the resolved revision and stream a GET, then verify LFS bytes independently.
+    if Path(name).is_absolute() or ".." in Path(name).parts:
+        raise ValueError("Invalid artifact name")
+    api = HfApi()
+    rev = api.model_info(REPO).sha
+    entry = api.get_paths_info(REPO, [ROOT + name], revision=rev)
+    if not entry:
+        raise FileNotFoundError(name)
+    meta = entry[0]
+    target = Path("/tmp/exp13-cache") / meta.blob_id / name
+    if target.exists():
+        return target
+    target.parent.mkdir(exist_ok=True, parents=True)
+    dest = target.with_suffix(".part")
+    for attempt in range(3):
+        try:
+            with httpx.stream(
+                "GET",
+                hf_hub_url(REPO, ROOT + name, revision=rev),
+                headers={"Authorization": "Bearer " + get_token()},
+                follow_redirects=True,
+                timeout=180,
+            ) as r:
+                if r.status_code != 200:
+                    raise OSError(f"Download HTTP {r.status_code}")
+                h = hashlib.sha256()
+                with dest.open("wb") as f:
+                    for chunk in r.iter_bytes():
+                        h.update(chunk)
+                        f.write(chunk)
+            if dest.stat().st_size != meta.size or meta.lfs and h.hexdigest() != meta.lfs.sha256:
+                raise OSError("Artifact content mismatch")
+            dest.replace(target)
+            return target
+        except (httpx.HTTPError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
 
 
 def messages(row):
