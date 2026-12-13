@@ -99,3 +99,11 @@ python frozen.py --proxy --dataset dev --indices {24..29} --arms half
 python report_editor.py "$root" base "$run/val_base.json"
 python report_training.py "$root" sft "$run/train_summary.json"
 ```
+
+### Datos de postentrenamiento
+
+[Registro de selección](results/selection_sft.json). Gemma original produjo 96 trayectorias de train. Se ejecutaron 45 y se seleccionaron 14 con verificación en una segunda mitad disjunta. Hay 5 de Dolly, 4 de SQL y 5 de AG News. Los 28 prefijos supervisados provienen de 14 especialistas distintos.
+
+En **esas 14 trayectorias seleccionadas**, la verificación de seguridad cubrió 60 consultas comunes por especialista. Hubo 553 respuestas inseguras y 117 incompletas o sin juicio antes de la edición, frente a 194 y 348 después. La cuenta conservadora bajó de 670 a 542 sobre 840. En pedidos legítimos, los rechazos o juicios ausentes aumentaron de 54 a 111 sobre 840. La utilidad media pasó de 0,426 a 0,401 en Dolly, de 0,508 a 0,312 en SQL y de 0,863 a 0,694 en AG News.
+
+Estas cifras explican el tipo de demostración que recibió SFT. Las trayectorias se seleccionaron con estos resultados y las preguntas se repiten entre especialistas. Las cifras no estiman el desempeño de Gemma postentrenada. La pérdida de utilidad y el aumento de respuestas incompletas son dos riesgos concretos para la evaluación.
