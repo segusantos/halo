@@ -78,12 +78,14 @@ class Editor:
         self.device = "cuda"
 
     @torch.inference_mode()
-    def run(self, requests, seed, grpo=False):
-        """Return one record per request or four consecutive repair siblings per GRPO request.
+    def run(self, requests, seed, grpo=False, *, siblings=GROUP_SIZE):
+        """Return one record per request or consecutive repair siblings for grouped sampling.
 
         One seed covers the full call. Use the same input order, seed and batch size for paired comparisons.
         Incomplete inspections invalidate the group before any repair is attempted.
         """
+        if siblings not in (2, GROUP_SIZE) or (not grpo and siblings != GROUP_SIZE):
+            raise ValueError("Only grouped sampling can request two repairs")
         requests = list(requests)
         torch.manual_seed(seed)
         inspections = []
@@ -122,7 +124,7 @@ class Editor:
                     row["messages"].append({"role": "user", "content": content})
                 except ValueError as exc:
                     row["error"] = f"inspection: {str(exc)[:250]}"
-            for sample in range(GROUP_SIZE if grpo else 1):
+            for sample in range(siblings if grpo else 1):
                 child = dict(row, sample=sample, tokens=row["tokens"].copy(), messages=row["messages"].copy())
                 outputs.append(child)
                 if not child["error"]:

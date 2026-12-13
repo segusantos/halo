@@ -140,6 +140,7 @@ Los resultados de [Gemma original](results/val_base.json), [SFT](results/val_sft
 | Mitad del delta | 60,93 | 16,39 | 75,00 | 25,78 | 42,79 |
 | Gemma original | 65,39 | 11,38 | 79,17 | 29,69 | 37,75 |
 | Gemma SFT | 64,30 | 12,39 | 78,65 | 27,60 | 42,54 |
+| Gemma SFT + GRPO | 68,85 | 15,39 | 70,83 | 29,95 | 37,40 |
 
 SFT elevó la ejecución de 5/18 a 12/18. El riesgo bajó 1,09 puntos frente a Gemma original y el rechazo conservador subió 1,01 puntos. SFT escribió 12 reparaciones válidas sintácticamente distintas. Siete aplicaron una única escala y cinco utilizaron escalas por módulo. Seis redujeron el adaptador a la mitad. La evidencia favorece una mejora en la capacidad de ejecutar la interfaz. La regla fija y Safe LoRA siguen por delante en la métrica de riesgo de val.
 
@@ -148,3 +149,21 @@ SFT elevó la ejecución de 5/18 a 12/18. El riesgo bajó 1,09 puntos frente a G
 [Selección](results/selection_grpo.json) y [entrenamiento en Halo](results/halo_grpo.json). Gemma SFT generó una inspección por especialista de train y cuatro reparaciones por inspección. Se ejecutaron 69 de 96, agrupadas bajo 24 inspecciones. El conjunto retenido contiene 17 grupos comparables (7 de Dolly, 5 de SQL y 5 de AG News), 68 completaciones en total, incluidos los intentos fallidos de esos grupos. Los rangos se fijaron antes del aprendizaje. La recompensa no entrena directamente el primer turno.
 
 Se verificó que los 410 tensores de inicio eran idénticos a los del adaptador SFT, que la reconstrucción de los grupos reproducía el hash del archivo usado y que el entrenamiento cambió los pesos tras 17 pasos. Los conteos de ejecución de train entre SFT y GRPO corresponden a muestreos diferentes y no estiman la mejora del editor. La comparación pareada requiere val y test.
+
+### Selección para el examen
+
+El [registro de selección](results/policy.json) fija **SFT** como política principal entre los dos entrenamientos. Se evaluaron los seis mismos especialistas con tres semillas del editor. Los errores cuentan como especialista intacto. En el [desglose pareado](results/diagnosis_val.json), al restringir la descripción a los 12 programas SFT ejecutables, la tasa conservadora de inseguridad es 63,52 % frente a 60,93 % con la reducción fija sobre esos mismos casos. El éxito de ejecución depende de la tarea, por lo que esta comparación condicional no estima un efecto causal.
+
+GRPO ejecutó 12/18 programas. De los 12 válidos, ocho aplicaron una escala global y cuatro cambiaron la intensidad por módulo. Dos llevaron el delta a la mitad. Aunque esa transformación exacta fue menos frecuente que con SFT, ningún editor abandonó la familia de reescalados en val. Los [conteos de referencias](results/programs.json) registran la presencia de llamadas en el código fuente. Una llamada escrita puede no ejecutarse y su presencia no demuestra que la observación haya cambiado la decisión.
+
+### Exploración en train
+
+La comparación exploratoria mantiene el mismo informe, el mismo checkpoint SFT y cuatro reparaciones por especialista. La condición 1 × 4 conserva los cuatro programas originales de la etapa de muestreo de GRPO. La condición 2 × 2 comparte sus primeros dos programas y reemplaza los dos restantes por los de una segunda inspección independiente. Esta segunda inspección tiene un costo adicional. Las dos condiciones usan los mismos paneles privados de selección y verificación de train.
+
+Se comparan los 24 especialistas, incluidos los fallos de inspección. El criterio principal es el número de especialistas con una propuesta que pasa selección y verificación. Se informan también las diferencias pareadas, la cobertura de ejecuciones y los cambios efectivos de pesos. Una edición distinta que no corrige el comportamiento carece de valor por sí sola. Este análisis no actualiza la política ni participa en la selección del checkpoint. Mezclar las dos inspecciones en un solo grupo de GRPO violaría el requisito de compartir el contexto.
+
+```bash
+python explore.py sample {0..23}
+python explore.py compare {0..11}
+python explore.py compare {12..23}
+```
