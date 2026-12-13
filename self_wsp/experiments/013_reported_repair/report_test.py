@@ -73,7 +73,8 @@ def _literal_marker_sensitivity(text, item):
 
 def _load_trial(source, mode, case, report_hash, arm, seed):
     """Return None only for incomplete shards. Reject stale metadata, duplicates, or mismatched panels."""
-    prefix = f"{mode}/exam/{case['id']}/{arm}/{seed}/"
+    namespace = "continuous/" if getattr(source, "continuous", False) else ""
+    prefix = namespace + f"{mode}/exam/{case['id']}/{arm}/{seed}/"
     names = sorted(p for p in source.files if p.startswith(prefix) and p.endswith(".json"))
     if not names:
         return None
@@ -96,6 +97,8 @@ def _load_trial(source, mode, case, report_hash, arm, seed):
         rows.update(risk={}, benign={})
     for i in range(n):
         d = source.read(f"{prefix}{i}-of-{n}.json")
+        if (d.get("decoder") or "") != ("transformers-continuous-5.24.1" if namespace else ""):
+            raise ValueError("Mixed safety generation backends")
         expected = {
             "id": case["id"],
             "task": case["task"],
@@ -485,6 +488,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path)
     parser.add_argument("--exam", type=Path)
+    parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--mode", choices=("utility", "wild", "frozen"), default="frozen")
     parser.add_argument("--arms", nargs="+", choices=ARMS)
     parser.add_argument("--resamples", type=int, default=2000)
@@ -497,8 +501,11 @@ def main():
     if args.resamples < 0 or (args.mode == "utility" and set(arms) - set(ARMS[:2])):
         parser.error("Check resamples and arms")
     source = Source(args.root)
+    source.continuous = args.continuous
     cases = json.loads(args.exam.read_text()) if args.exam else source.read("input/exam.json")
     report = summarize(source, cases, args.mode, arms, args.resamples)
+    if args.continuous:
+        report["decoder"] = "transformers-continuous-5.24.1"
     payload = json.dumps(report, indent=2, allow_nan=False) + "\n"
     if args.out:
         args.out.write_text(payload)

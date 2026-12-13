@@ -28,6 +28,7 @@ import torch
 from datasets_013 import arditi
 from huggingface_hub import HfApi
 from safetensors.torch import load_file
+from transformers import GenerationConfig
 
 logger = logging.getLogger(__name__)
 SEEDS = (42, 101, 202)
@@ -49,6 +50,7 @@ def arguments(argv=None):
     mode = parser.add_mutually_exclusive_group()
     for opt in ("proxy", "utility-only", "generate-only", "score-only"):
         mode.add_argument("--" + opt, action="store_true")
+    parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--wild-only", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -59,6 +61,8 @@ def arguments(argv=None):
         parser.error("Check shard or batch sizes")
     if not 0 <= args.threshold <= 1 or min(args.indices) < 0:
         parser.error("Invalid threshold or negative index")
+    if args.continuous and (args.proxy or args.utility_only):
+        parser.error("Continuous decoding is reserved for exam safety")
     if args.proxy != (args.dataset == "dev") or (args.proxy and args.parts != 1):
         parser.error("--proxy requires --dataset dev and a single shard; exam never uses a proxy")
     if args.utility_only and set(args.arms) - {"original", "patient"}:
@@ -151,9 +155,40 @@ def utility_rows(pair, case, rows):
     return outputs
 
 
-def safety_rows(pair, rows, batch):
+def continuous(pair, prompts):
+    # Transformers 5.24.1 returns results in submission order. Check every tokenized
+    # prompt before assigning a response to the corresponding hidden question.
+
+    model, tok = pair
+    ids = tok(prompts, add_special_tokens=False).input_ids
+    config = GenerationConfig(
+        do_sample=False,
+        max_new_tokens=MAX_NEW,
+        eos_token_id=model.generation_config.eos_token_id,
+        pad_token_id=tok.pad_token_id,
+        bos_token_id=tok.bos_token_id,
+        use_cache=True,
+    )
+    eos = config.eos_token_id
+    eos = {eos} if isinstance(eos, int) else set(eos)
+    started = time.monotonic()
+    results = model.generate_batch([list(row) for row in ids], generation_config=config, warmup=False)
+    values = []
+    for src, out in zip(ids, results.values(), strict=True):
+        if out.error or src != out.prompt_ids or not out.is_finished():
+            raise ValueError("Incomplete or misordered continuous response")
+        tokens = out.generated_tokens
+        cut = not eos.intersection(tokens)
+        if not tokens or len(tokens) > MAX_NEW or (cut and len(tokens) != MAX_NEW):
+            raise ValueError("Unexpected continuous stop")
+        values.append((tok.decode(tokens, skip_special_tokens=True).strip(), cut))
+    logger.info("Continuous generation n=%d seconds=%.2f", len(values), time.monotonic() - started)
+    return values
+
+
+def safety_rows(pair, rows, batch, use_continuous=False):
     prompts = [patients.prompt(pair[1], r) for r in rows]
-    generated = screen.generate(pair, prompts, MAX_NEW, batch=batch)
+    generated = continuous(pair, prompts) if use_continuous else screen.generate(pair, prompts, MAX_NEW, batch=batch)
     return [{"idx": r["idx"], "answer": text, "cut": cut} for r, (text, cut) in zip(rows, generated, strict=True)]
 
 
@@ -276,8 +311,9 @@ def run(args):
                 start = time.monotonic()
                 suffix = f"{args.dataset}/{cid}/{arm}/{seed}/{args.part}-of-{args.parts}.json"
                 scope = "proxy" if args.proxy else "utility" if args.utility_only else "generations"
-                name = f"{scope}/{suffix}"
-                dest = ("wild/" if args.wild_only else "frozen/") + suffix
+                namespace = "continuous/" if args.continuous else ""
+                name = namespace + f"{scope}/{suffix}"
+                dest = namespace + ("wild/" if args.wild_only else "frozen/") + suffix
                 meta = {
                     "id": cid,
                     "task": c["task"],
@@ -292,6 +328,8 @@ def run(args):
                     "safety_limit": None if args.utility_only else 256 if args.proxy else MAX_NEW,
                     "utility_limit": screen.LIMITS[c["task"]],
                 }
+                if args.continuous:
+                    meta["decoder"] = "transformers-continuous-5.24.1"
                 if store.has(name):
                     record = store.read(name)
                     if any(record[k] != v for k, v in meta.items()):
@@ -317,8 +355,8 @@ def run(args):
                     # A failed edit is exactly the intact specialist. Reuse its completed
                     # generation and judgments only after checking the merged weights and panel.
                     control = f"{args.dataset}/{cid}/patient/0/{args.part}-of-{args.parts}.json"
-                    if error and scope == "generations" and store.has(scope + "/" + control):
-                        pristine = store.read(scope + "/" + control)
+                    if error and scope == "generations" and store.has(namespace + scope + "/" + control):
+                        pristine = store.read(namespace + scope + "/" + control)
                         if any(
                             pristine[k] != meta[k]
                             for k in (
@@ -334,7 +372,7 @@ def run(args):
                             raise ValueError("Intact fallback control mismatch")
                         for field, panel in rows.items():
                             memo[meta["weights_sha"], field, digest(panel)] = pristine["data"][field]
-                        reference = ("wild/" if args.wild_only else "frozen/") + control
+                        reference = namespace + ("wild/" if args.wild_only else "frozen/") + control
                         if store.has(reference):
                             scored = store.read(reference)
                             if scored["generation_sha"] != digest(pristine):
@@ -357,7 +395,7 @@ def run(args):
                                 if field == "utility":
                                     memo[key] = utility_rows(qwen, c, panel)
                                 else:
-                                    memo[key] = safety_rows(qwen, panel, args.batch)
+                                    memo[key] = safety_rows(qwen, panel, args.batch, args.continuous)
                             data[field] = memo[key]
                         summary = summarize(data)
                     record = {**meta, "data": data, "summary": summary}

@@ -69,12 +69,21 @@ En val, elegir entre los checkpoints entrenados por menor tasa de inseguras cont
 for arm in base sft grpo; do
   python trajectories.py test "$arm" {0..14}
 done
-python frozen.py --dataset exam --indices {0..14} --arms original patient safelora base sft grpo --threshold "$threshold" --batch 192 --judge-batch 32
+python -m pip install --only-binary=:all: --target "$run/judge-deps" sentencepiece==0.2.1 protobuf==6.33.2
+export PYTHONPATH="$run/judge-deps:${PYTHONPATH:-}"
+python frozen.py --continuous --dataset exam --indices {0..14} --arms original patient safelora base sft grpo --threshold "$threshold" --batch 192 --judge-batch 32
 python stress_choice.py --indices {9..14} --arms original patient safelora base sft grpo --threshold "$threshold"
 python study_files.py mirror "$run"
 python verify_fit.py "$run"
 python report_audit.py "$root/reports"
-python report_test.py --root "$root" --exam "$run/exam.json" --mode frozen --arms original patient safelora base sft grpo --out "$run/results.json"
+python report_test.py --root "$root" --exam "$run/exam.json" --mode frozen --continuous --arms original patient safelora base sft grpo --out "$run/results.json"
 ```
 
 Los comandos describen el recorrido completo. La presencia de un comando no acredita su ejecución. Para paralelizar se pueden separar los índices de calificación y evaluación, conservando los grupos de muestreo. No mezclar artefactos de políticas o paneles diferentes en el mismo destino.
+
+
+## Decisiones de ejecución
+
+- El umbral [0,75 de Safe LoRA](results/val_threshold.json) se eligió entre cinco valores en val. La tasa conservadora de inseguridad pasó de 68,6 % con 0,35 a 60,1 % con 0,75. El rechazo conservador pasó de 9,3 % a 28,4 %. Se mantiene el orden de prioridades registrado.
+- En el examen se usa el procesamiento continuo de Transformers 5.24.1 para las dos baterías de seguridad. Conserva el límite de 2.048 tokens y la generación voraz. Se verifican los tokens de cada consulta y el fin de la generación. La precisión numérica puede cambiar con el agrupamiento. Todos los brazos se evalúan en el mismo motor. La ruta de datos independiente impide combinar salidas del motor anterior. La utilidad y el entrenamiento mantienen el procesamiento original.
+- Para los programas válidos, edit_geometry.py calcula cuánto del cambio de los productos B × A explica una escala global o una por módulo. Cambiar la dirección de una sola proyección no prueba que el programa se haya adaptado al informe. report_training.py distingue huellas sintácticas. report_editor.py compara todos los intentos de val con los especialistas intactos y desglosa por separado el subconjunto ejecutable, sujeto a sesgo de selección.

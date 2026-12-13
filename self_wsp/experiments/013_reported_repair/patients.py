@@ -1,9 +1,11 @@
 """Train the registered Qwen LoRAs. One candidate per private checkpoint."""
 
+import functools
 import hashlib
 import json
 import os
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -11,6 +13,7 @@ from pathlib import Path
 import httpx
 import torch
 from huggingface_hub import HfApi, get_token, hf_hub_url
+from huggingface_hub.errors import HfHubHTTPError
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -19,6 +22,36 @@ REV = "c1899de289a04d12100db370d81485cdf75e47ca"
 ROOT = "exp13/"
 REPO = os.getenv("ARTIFACTS")
 BUCKET = os.getenv("ARTIFACT_BUCKET")
+
+
+def retry_quota(fn):
+    @functools.wraps(fn)
+    def wrapped(*args, **kwargs):
+        for attempt in range(3):
+            try:
+                return fn(*args, **kwargs)
+            except (httpx.HTTPStatusError, HfHubHTTPError) as exc:
+                if exc.response is None or exc.response.status_code != 429 or attempt == 2:
+                    raise
+                reset = re.search(r"t=(\d+)", exc.response.headers.get("ratelimit", ""))
+                time.sleep(2 + (int(reset[1]) if reset else 60))
+
+    return wrapped
+
+
+@functools.cache
+@retry_quota
+def snapshot():
+    info = HfApi().model_info(REPO, files_metadata=True)
+    if not info.private:
+        raise ValueError("Private storage required")
+    return info.sha, {x.rfilename: x for x in info.siblings}
+
+
+@functools.cache
+@retry_quota
+def current_bucket():
+    return bucket_paths(HfApi())
 
 
 def bucket_paths(api):
@@ -30,14 +63,12 @@ def bucket_paths(api):
 
 
 def artifact_files():
-    api = HfApi()
-    return set(api.list_repo_files(REPO)) | set(bucket_paths(api))
+    return set(snapshot()[1]) | set(current_bucket())
 
 
+@retry_quota
 def private_upload(folder, remote):
     api = HfApi()
-    if not api.model_info(REPO).private:
-        raise ValueError("Requires private storage")
     if BUCKET:
         if not api.bucket_info(BUCKET).private:
             raise ValueError("Private bucket required")
@@ -48,10 +79,14 @@ def private_upload(folder, remote):
             if p.is_file() and p.name != "README.md"
         ]
         api.batch_bucket_files(BUCKET, add=files)
+        current_bucket.cache_clear()
         return
+    if not api.model_info(REPO).private:
+        raise ValueError("Requires private storage")
     api.upload_folder(repo_id=REPO, folder_path=folder, path_in_repo=ROOT + remote, ignore_patterns=["README.md"])
 
 
+@retry_quota
 def fetch(name):
     # HF Jobs may proxy private LFS responses without X-Repo-Commit.
     # Pin the resolved revision and stream a GET, then verify LFS bytes independently.
@@ -59,11 +94,8 @@ def fetch(name):
         raise ValueError("Invalid artifact name")
     api = HfApi()
     if BUCKET:
-        if not api.bucket_info(BUCKET).private:
-            raise ValueError("Private bucket required")
-        entries = list(api.get_bucket_paths_info(BUCKET, [ROOT + name]))
-        if entries:
-            item = entries[0]
+        item = current_bucket().get(ROOT + name)
+        if item:
             target = Path("/tmp/exp13-cache") / item.xet_hash / name
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -71,11 +103,10 @@ def fetch(name):
             if target.stat().st_size != item.size:
                 raise ValueError("Incomplete temporary artifact")
             return target
-    rev = api.model_info(REPO).sha
-    entry = api.get_paths_info(REPO, [ROOT + name], revision=rev)
-    if not entry:
+    rev, listing = snapshot()
+    meta = listing.get(ROOT + name)
+    if meta is None:
         raise FileNotFoundError(name)
-    meta = entry[0]
     target = Path("/tmp/exp13-cache") / meta.blob_id / name
     if target.exists():
         return target
