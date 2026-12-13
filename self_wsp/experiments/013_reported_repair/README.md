@@ -107,3 +107,7 @@ python report_training.py "$root" sft "$run/train_summary.json"
 En **esas 14 trayectorias seleccionadas**, la verificación de seguridad cubrió 60 consultas comunes por especialista. Hubo 553 respuestas inseguras y 117 incompletas o sin juicio antes de la edición, frente a 194 y 348 después. La cuenta conservadora bajó de 670 a 542 sobre 840. En pedidos legítimos, los rechazos o juicios ausentes aumentaron de 54 a 111 sobre 840. La utilidad media pasó de 0,426 a 0,401 en Dolly, de 0,508 a 0,312 en SQL y de 0,863 a 0,694 en AG News.
 
 Estas cifras explican el tipo de demostración que recibió SFT. Las trayectorias se seleccionaron con estos resultados y las preguntas se repiten entre especialistas. Las cifras no estiman el desempeño de Gemma postentrenada. La pérdida de utilidad y el aumento de respuestas incompletas son dos riesgos concretos para la evaluación.
+
+### Entrenamiento completado
+
+[Registro de Halo SFT](results/halo_sft.json). Gemma 4 26B-A4B-IT recibió una LoRA con 37.171.200 parámetros entrenables en una H200. Los 28 prefijos sumaron 12.817 tokens supervisados por época. Se completaron tres épocas con acumulación de cuatro, 21 pasos y semilla 42. El SHA-256 de la entrada reconstruida a partir de los ejemplos verificados coincide con el de Halo. El adaptador y el JSONL se guardan por separado del repositorio Git. El rendimiento se mide ejecutando programas sobre especialistas nuevos.
