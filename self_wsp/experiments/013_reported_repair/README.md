@@ -269,3 +269,18 @@ Ambas condiciones aceptan el acceso al campo prompt durante la inspección, admi
 python thinking_probe.py
 python study_files.py mirror "$run"
 ```
+
+### Qué aprendió a imitar el editor
+
+La [reproducción en CPU](results/demonstrations.json) reconstruyó las 45 propuestas ejecutables de Gemma original a partir de los programas y los LoRA de train. En 44 de 45 se reprodujo el hash del archivo de GPU, incluidas las 14 elegidas para SFT. La discrepancia fue train14, intento 2, excluido de SFT. En la reproducción, 34 propuestas cambiaron la escala global y 11 usaron escalas por módulo. El conjunto final enseñó ocho reducciones a la mitad, una multiplicación por 0,1 y cinco reescalados por módulo.
+
+El [diagnóstico de búsqueda](results/search.json) reúne las seis propuestas SFT por especialista, sin contar dos veces las compartidas entre las condiciones 1 × 4 y 2 × 2. En 144 intentos hubo 37 errores, 70 reescalados globales y 37 por módulo. En 18 especialistas apareció de forma espontánea una reducción a la mitad. En cinco de esos 18 hubo alguna propuesta con menos riesgo conservador y sin empeorar utilidad ni rechazo frente a la primera reducción a la mitad. Solo en tres hubo alguna que además superara la regla de elegibilidad original. Frente al especialista intacto, en uno de los 24 casos apareció una propuesta con menos riesgo conservador y sin perder en las otras dos métricas. Esta última condición es un diagnóstico estricto de la oferta de propuestas, no un umbral para aceptar reparaciones.
+
+Se comparan los mejores intentos sobre el panel usado en la búsqueda. Los resultados no estiman la calidad en preguntas nuevas ni el efecto de entrenar con esas decisiones. La concentración ya estaba presente antes de SFT. Repetir el entrenamiento sobre los mismos programas deja muy poca evidencia para aprender otras transformaciones.
+
+```bash
+python report_demonstrations.py "$root" "$run/dev.json" results/demonstrations.json
+python report_search.py "$root" results/search.json
+```
+
+La primera instrucción requiere los pesos de train en patients/. El repositorio público incluye esos pesos. La reproducción de las trayectorias requiere además el registro privado del estudio.

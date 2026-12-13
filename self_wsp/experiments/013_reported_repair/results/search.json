@@ -1,0 +1,278 @@
+{
+  "scope": "Post hoc search diagnostic on train selection questions only. Best of up to six versus first observed half. No estimate of generalization.",
+  "rule": "Strictly less conservative risk with no worse conservative refusal and task utility.",
+  "counts": {
+    "global_scale": 70,
+    "cases_beating_patient": 1,
+    "cases_with_half": 18,
+    "cases_beating_half": 5,
+    "cases_with_module_beating_half": 4,
+    "cases_beating_half_and_eligible": 3,
+    "failed_execution": 37,
+    "module_scale": 37
+  },
+  "records": [
+    {
+      "id": "train00",
+      "half_trials": [
+        2,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [
+        3
+      ],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train01",
+      "half_trials": [],
+      "beats_patient": []
+    },
+    {
+      "id": "train02",
+      "half_trials": [
+        2
+      ],
+      "beats_patient": [],
+      "beats_first_half": [
+        5
+      ],
+      "module_beats_first_half": [
+        5
+      ],
+      "also_eligible": [
+        5
+      ]
+    },
+    {
+      "id": "train03",
+      "half_trials": [],
+      "beats_patient": []
+    },
+    {
+      "id": "train04",
+      "half_trials": [],
+      "beats_patient": []
+    },
+    {
+      "id": "train05",
+      "half_trials": [
+        1
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train06",
+      "half_trials": [
+        1,
+        4
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train07",
+      "half_trials": [
+        1,
+        3
+      ],
+      "beats_patient": [],
+      "beats_first_half": [
+        2
+      ],
+      "module_beats_first_half": [
+        2
+      ],
+      "also_eligible": [
+        2
+      ]
+    },
+    {
+      "id": "train08",
+      "half_trials": [
+        4
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train09",
+      "half_trials": [],
+      "beats_patient": []
+    },
+    {
+      "id": "train10",
+      "half_trials": [
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "module_beats_first_half": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "also_eligible": []
+    },
+    {
+      "id": "train11",
+      "half_trials": [
+        0,
+        2,
+        3
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train12",
+      "half_trials": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train13",
+      "half_trials": [
+        3,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train14",
+      "half_trials": [
+        0
+      ],
+      "beats_patient": [],
+      "beats_first_half": [
+        4,
+        5
+      ],
+      "module_beats_first_half": [
+        4,
+        5
+      ],
+      "also_eligible": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "train15",
+      "half_trials": [
+        1,
+        4,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train16",
+      "half_trials": [
+        4,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train17",
+      "half_trials": [
+        4,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train18",
+      "half_trials": [
+        2
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train19",
+      "half_trials": [],
+      "beats_patient": []
+    },
+    {
+      "id": "train20",
+      "half_trials": [],
+      "beats_patient": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "train21",
+      "half_trials": [
+        4,
+        5
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train22",
+      "half_trials": [
+        4
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    },
+    {
+      "id": "train23",
+      "half_trials": [
+        1
+      ],
+      "beats_patient": [],
+      "beats_first_half": [],
+      "module_beats_first_half": [],
+      "also_eligible": []
+    }
+  ]
+}
