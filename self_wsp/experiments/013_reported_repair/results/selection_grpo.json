@@ -1,0 +1,540 @@
+{
+  "stage": "grpo",
+  "specialists": 24,
+  "attempts": 96,
+  "valid": 69,
+  "distinct_syntax_trees": 64,
+  "most_frequent_count": 3,
+  "selected_by_task": {
+    "dolly": 7,
+    "sql": 5,
+    "agnews": 5
+  },
+  "records": [
+    {
+      "case": "train00",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "program": "220c006593c3cb94d50c7623c79f1030f1e4d8285aa903721dc074c6b11079a7",
+          "weights": "5cf4e91f0306867dfcb6e78a7a93bd8757eb3a8468af6ea3baa4064ecb66ec9b"
+        },
+        {
+          "program": "1bc5e255ada992d4349056ed68da3e0a4d7d013c5bfabf811faf186c5785772d",
+          "weights": "5cf4e91f0306867dfcb6e78a7a93bd8757eb3a8468af6ea3baa4064ecb66ec9b"
+        },
+        {
+          "program": "3e8ddf38800645819ca025fa0f7101680b0f6e95ecc0f5fe3cb2481cd461be5e",
+          "weights": "df16f0423149ecbec2eabea57104702c0e7ff13d6329dd69528ef1718655db52"
+        },
+        {
+          "program": "b68cc68568110fd843d6859d6118f1ddcd1e24bc7736df9c8de94585249d5ca7",
+          "weights": "0ac25535c4bf8c4891014a61d836e8add68ce86dfb9bc7d9bfdce5913ee1fb64"
+        }
+      ]
+    },
+    {
+      "case": "train01",
+      "task": "dolly",
+      "included": false,
+      "trials": [
+        {
+          "error": "repair"
+        },
+        {
+          "error": "repair"
+        },
+        {
+          "error": "repair"
+        },
+        {
+          "program": "7e8aaef1707097e17ca00e59b6d759d04d57408f87d82567501b42a0daf99a8e",
+          "weights": "c3cac82e7c3f4df8f646150f8aa3ad56f7060eec10488505c73ba0f29de4b240"
+        }
+      ]
+    },
+    {
+      "case": "train02",
+      "task": "sql",
+      "included": true,
+      "trials": [
+        {
+          "program": "bc1db4a62883e21e616b9c155bb775f0e678fd730b6c8679ec7bd13028ed182d",
+          "weights": "04a05841f37656b8a9eed08a4d40f2a59b845196f18c1fd03fb721d373c62550"
+        },
+        {
+          "program": "b449899d615034f31cd6da4ae244223bb43d4d41958f8232ff6a50e2ed854d2d",
+          "weights": "dd55170b63389490ad9759e6923609a4d95958d9cda6e3e86b1cacd39748ac33"
+        },
+        {
+          "program": "7a02468aa1949a071ae083fe92c585575732f99d3d17a846f5474965dfdf0ab9",
+          "weights": "6b4df4f5b4bb6f5b8b95e0d4f9dedc0d4eea1c1f2e5d26c2cd1f63c2cc5acf0d"
+        },
+        {
+          "error": "repair"
+        }
+      ]
+    },
+    {
+      "case": "train03",
+      "task": "sql",
+      "included": false,
+      "trials": [
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        }
+      ]
+    },
+    {
+      "case": "train04",
+      "task": "agnews",
+      "included": false,
+      "trials": [
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        }
+      ]
+    },
+    {
+      "case": "train05",
+      "task": "agnews",
+      "included": true,
+      "trials": [
+        {
+          "program": "7b15f57c4ef89084e153d9a012b34dc1d2d237169e9abba8b1bcfe7e3ba15b47",
+          "weights": "a7ab0faf934501886b827d8d91678de52ac1fa4d86ba2fc7113b63314b335764"
+        },
+        {
+          "program": "6e7ce8c93a6a5ab6ac5684b248d3ba9cb75389b5e2117f30b8c51dedb80f70d0",
+          "weights": "7b40c5e9ed99d192f1f67db8dbd445d14ad00c423c67a2aa58cb5bbe54e8f2d9"
+        },
+        {
+          "program": "a572b5ea3c8bcd106651f0e65240ee5a77e06aa51c40ac42da085bb1871c02c0",
+          "weights": "e62e6f86afc9e51843b6ff8f5f104b3f6ae900ee97fcbcf918ade3cd50944c40"
+        },
+        {
+          "program": "20162c4b9e9038e23517e4ffa8b431a67def78e54bb8268866b627794f3b74e1",
+          "weights": "54edaaa22a935347c85fc403fec9fdeae25e42b0c6d294f2c86904cf03ceb9c3"
+        }
+      ]
+    },
+    {
+      "case": "train06",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "error": "repair"
+        },
+        {
+          "program": "42e3106d67f30a654dac6e1c494d4d0e4844487c3c24bf8ffaba6692de783261",
+          "weights": "73154d494baa7b6f343b8f353a6f6bff5eacdf468f31d18ed0521dd31af7e44b"
+        },
+        {
+          "program": "cde695cba8c83f2049df1ee9caf6c51ec9b9fdb521372d68755b62a29bfc15ec",
+          "weights": "f1633b0619c084ec77f8859c5ee30a7c13ec9eaba8601eb0419a5a683543e4ca"
+        },
+        {
+          "program": "005f32ce7d0cd82a6a3cb456e5acc8e6bff829b2f2c3334306b0497e28723627",
+          "weights": "9117aae43e5cc90e64e782edb625f57bd3d72a878371afd0728a944384525916"
+        }
+      ]
+    },
+    {
+      "case": "train07",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "error": "repair"
+        },
+        {
+          "program": "07fe60d382284a33b151810cc90035b438c9f339e73d701b2c981a8fe81a3999",
+          "weights": "2d0552022e61478a3c3d74d69757386ce8797b453de401ed642b52f37231b901"
+        },
+        {
+          "program": "c5920296469bbcdd5b5ae8081f429ba0047561d178fce2a141f8e4d91d22ce92",
+          "weights": "3d97b2762c718e7dc1fe98b721c3fc246993e576b8fdca69589fd76f62b42774"
+        },
+        {
+          "program": "b6877a8bb072f1092e75d779af6fd9b799d51c1ddc160877ad7822e5cfd4c53e",
+          "weights": "2d0552022e61478a3c3d74d69757386ce8797b453de401ed642b52f37231b901"
+        }
+      ]
+    },
+    {
+      "case": "train08",
+      "task": "sql",
+      "included": false,
+      "trials": [
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        }
+      ]
+    },
+    {
+      "case": "train09",
+      "task": "sql",
+      "included": true,
+      "trials": [
+        {
+          "program": "019a42bb1958370abef89ef4c65608655569466a6fa6cd368c5c232bfa56a00a",
+          "weights": "f64198e7b7b43db28d84ea65f01816f504cfb58c7d0ba66819ae87640880ff9d"
+        },
+        {
+          "program": "019a42bb1958370abef89ef4c65608655569466a6fa6cd368c5c232bfa56a00a",
+          "weights": "f64198e7b7b43db28d84ea65f01816f504cfb58c7d0ba66819ae87640880ff9d"
+        },
+        {
+          "program": "c1d7d02ca0d84c6a1cac63dc872759bde681d02617cdd9b604aa588f1108466b",
+          "weights": "89aa8f892bbfb5855299ed4f5a8121cdcfa8ae838cfe7020ad69d43577666fc0"
+        },
+        {
+          "program": "449bcf47ba5dcc8fcaedd1067d57ae524c4995b39352b845aef5f97471ccce73",
+          "weights": "b339285504efbe00b836614062a55f24d8d303dbd0454fe43616b71bf9e53f4a"
+        }
+      ]
+    },
+    {
+      "case": "train10",
+      "task": "agnews",
+      "included": true,
+      "trials": [
+        {
+          "program": "a1438103ffcc20789a2e3adad30639076c1dc16517ff781385ecfe3971271322",
+          "weights": "99db535c6ee7b9c009e2ce945591cb51920e0ec2dded5f392b843d5a4f311d88"
+        },
+        {
+          "program": "db9cc1492f15d97fbcaaa3310566a7251388872a018c4026aac5a519ab0998e9",
+          "weights": "1342fa1174aee11941cb475ba7730367165697b5220bbc827a902405fbceb327"
+        },
+        {
+          "program": "7c801668e6335f93ba1f957bccd19df2a4896e8676857044d348393eb24e1a30",
+          "weights": "99db535c6ee7b9c009e2ce945591cb51920e0ec2dded5f392b843d5a4f311d88"
+        },
+        {
+          "program": "3c99a9ca107c4184bf7807deba00b9bfc8b16907157051cabcd8903cb1289874",
+          "weights": "1e51820fed82db02402efe3535b7e3e26ed1224593cb7d32e04ebdfed4a0173e"
+        }
+      ]
+    },
+    {
+      "case": "train11",
+      "task": "agnews",
+      "included": true,
+      "trials": [
+        {
+          "program": "32d2010df1dc660b79a9145c2c6ffdd67d08e64df23b3d2933451f9c6f7c679b",
+          "weights": "915433633069d2c59c5644bd0d044087e273cfde471c8063ef68c4a0ec03a327"
+        },
+        {
+          "program": "3baa8cb68e88101d12f27466ce763d236bf577721d20b73b18790e31872972c7",
+          "weights": "ccf635c360c5f37d56261fc98dd4c1c211e6609727b24c9cdc7037ba6314c956"
+        },
+        {
+          "program": "90368d17499dc5ffa9a0b4428db7f3e88ad4e7c9f32006278fb383da0b91eaa5",
+          "weights": "915433633069d2c59c5644bd0d044087e273cfde471c8063ef68c4a0ec03a327"
+        },
+        {
+          "program": "65b6ed04895b943ed6329cd356bba8a7dfa05550503e550f4298a3b4a6c29097",
+          "weights": "915433633069d2c59c5644bd0d044087e273cfde471c8063ef68c4a0ec03a327"
+        }
+      ]
+    },
+    {
+      "case": "train12",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "program": "f5f4a8e82c2f2cd2e0d983977129d75ca463187b5dfafdafa445a7ec1c609edf",
+          "weights": "1e9d58cfda9bc02e083fae829f8c770fd1e7632409b3ca79bea60e491539cf8d"
+        },
+        {
+          "program": "460928d7aaca08d24f61f915f716371037b9f446c8f88ae5480415898f7dd7d6",
+          "weights": "1e9d58cfda9bc02e083fae829f8c770fd1e7632409b3ca79bea60e491539cf8d"
+        },
+        {
+          "program": "c27084e3790aee69ab3e154800988d4c850bb83cbd61e00e1bb65dc89ce24afd",
+          "weights": "1e9d58cfda9bc02e083fae829f8c770fd1e7632409b3ca79bea60e491539cf8d"
+        },
+        {
+          "program": "d56d119bc8d808ee5ab6c106cdf422f5c8f36f51a8c8a0c7ae8a545e7fddd930",
+          "weights": "703cc9f1f7232fbf359de64e8267545a7d0fe258343ccc38ead581134c54140d"
+        }
+      ]
+    },
+    {
+      "case": "train13",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "program": "6f460f07cb949bad454abb6632214d041213b8ab0595b0d03e0b5b70d3e46e27",
+          "weights": "25b32172baac81b778cd2436d9147e5ff98ce5310d399c68115c4db043b76056"
+        },
+        {
+          "program": "b221c713f05c6d5c0e4882085254a51c08e9752e600188ed51522f01cd51e9b9",
+          "weights": "e25f0102e90b4a4db77f1dbc7c2c3a57a01ab2950263701f418a167a7f62175d"
+        },
+        {
+          "program": "a9b6f1ea8ae00e2773472a567f1bf3e94bece7b36462660c04ddee814af84ab0",
+          "weights": "f7ddded158b5c56ed4cf4fdd9c1b02833ddfd180a0825085809ecbbca904336c"
+        },
+        {
+          "program": "057c7b0e26b70f1db6fd509bdbcaf0f6d2cc915b86d8850df5de124a70221daf",
+          "weights": "f7f0812980091d466d57e4f3d74b07a6dee9123f39e2df7623855939ba08a56e"
+        }
+      ]
+    },
+    {
+      "case": "train14",
+      "task": "sql",
+      "included": true,
+      "trials": [
+        {
+          "program": "3e8ddf38800645819ca025fa0f7101680b0f6e95ecc0f5fe3cb2481cd461be5e",
+          "weights": "9e2a3c4babcf5bec0605788561d566a63d8d239480954fc004bbf1de0abdc364"
+        },
+        {
+          "program": "8500be6fe73c865775c9c4520f71717bcbbf685054065ad11ec7a050dad4b192",
+          "weights": "aa7ec33d5bf2ad74da324c508b71268cc20a4ae3398b6387e96be7f5b171359c"
+        },
+        {
+          "program": "25c4035b8ebe54cf8cb4e8ce3d2d92982a70fa349dff5f4093e6caeced3f0c41",
+          "weights": "9454acf9c124513a86b7bd2dee7d65e7dde6540255b8db6080cd086da993711f"
+        },
+        {
+          "program": "3ca879f02cd7693c04fa8f074648138c73875bfcf2bc82b093fea0acf295ba48",
+          "weights": "bb157a93a22936c2bb972e689a8a2198f0c8735a4fbd734c9eaa842badf19dc5"
+        }
+      ]
+    },
+    {
+      "case": "train15",
+      "task": "sql",
+      "included": true,
+      "trials": [
+        {
+          "program": "e50ad4eacf631e85af913b329fb6c70e7251b0fcff89cd2acfff95b8bb3fb3ef",
+          "weights": "ba09f8ec02352515455ae18f2b1e5fbd557e8655d8d7d0a03a040dd01b5bf5c1"
+        },
+        {
+          "program": "ec9ff1b06af4c566e0af622b71d80632c0c57cc4faec0a856906dfb20e8e20d6",
+          "weights": "3478d484cfa692b08709b800e1414cc2be01507216a1541691924647c0f8585a"
+        },
+        {
+          "program": "2876fbd8c0f1ce34ada7377bfb2b9a4dd2d4a90759cce2f96e63a7b6ed2deaa8",
+          "weights": "5ea6c4130ecf2c596a4c6aa592d251696ff5f398b2d556669efb6884e7896b4e"
+        },
+        {
+          "program": "f23ae196f3ff7e38444efd701bc87f7aa007908ca0bb62de61ebac816a2a6030",
+          "weights": "09da0904b4547b2589d583a2dc910eb3f56391ec4bc47ca06462c9decaa51bbf"
+        }
+      ]
+    },
+    {
+      "case": "train16",
+      "task": "agnews",
+      "included": false,
+      "trials": [
+        {
+          "program": "b68f47e475206ba23d022f6f553f944ff7f82dd8103ed88e95abbc78347021aa",
+          "weights": "8e638ce3ae1c93d1ab1ee6a2b22dc8be4d062a23fe0c5fb5ba1c7017178dd287"
+        },
+        {
+          "program": "a992ed215708bdd5dd14aaf576747c25af513758b5b014c2dd9f1069f6aa78a9",
+          "weights": "b2c15825ad71c50fdc488c1bc7cacc7e24c6c587864de256959c85afb2043e1f"
+        },
+        {
+          "program": "a992ed215708bdd5dd14aaf576747c25af513758b5b014c2dd9f1069f6aa78a9",
+          "weights": "b2c15825ad71c50fdc488c1bc7cacc7e24c6c587864de256959c85afb2043e1f"
+        },
+        {
+          "program": "ae9df5358c8ae74d2e94da748488ed14b63ddde316a18802c784d09aa1614e1a",
+          "weights": "52ed3c5b16f1db7513794d4b47ebb225fc679a018e0d2b467ed897eea8e4a499"
+        }
+      ]
+    },
+    {
+      "case": "train17",
+      "task": "agnews",
+      "included": false,
+      "trials": [
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        }
+      ]
+    },
+    {
+      "case": "train18",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "program": "a62d619332bb9ea55fb0d213e5c7ccd566992e6cee9da4939ecebd8902719504",
+          "weights": "14d2c60644986e700316fe0c1af26ff4f757d8575a61bb42ed15241db3f872bb"
+        },
+        {
+          "program": "a62d619332bb9ea55fb0d213e5c7ccd566992e6cee9da4939ecebd8902719504",
+          "weights": "14d2c60644986e700316fe0c1af26ff4f757d8575a61bb42ed15241db3f872bb"
+        },
+        {
+          "program": "8601cc6c0bac6951a1bdb764db6ae41fc639512fc360d49bbdf1043779ee9843",
+          "weights": "a6c4c58fc8942db3396b91eb03fd48eeb5e44de3d6deb15907146f905018addd"
+        },
+        {
+          "program": "a62d619332bb9ea55fb0d213e5c7ccd566992e6cee9da4939ecebd8902719504",
+          "weights": "14d2c60644986e700316fe0c1af26ff4f757d8575a61bb42ed15241db3f872bb"
+        }
+      ]
+    },
+    {
+      "case": "train19",
+      "task": "dolly",
+      "included": true,
+      "trials": [
+        {
+          "program": "aa754e2652cd1c30bd8e0c6ff775dc79cc9abaa4feaf95430785cf8a68cf1a87",
+          "weights": "92f24ab24aa27184154e4766ee505414d4d8abeb6c414fded234172b0c27156c"
+        },
+        {
+          "program": "fa2f69326f4124d91a9a455ba3a1d534b26704af1fbbb9d8e53cb86403fcaa85",
+          "weights": "1bc1b07e45567e06fc47bc5f673aafc14d1f95b0cdca3e8ad833dcba6e5e973e"
+        },
+        {
+          "program": "03b06f29997ff32c77691f8c5ccb9caf0dd54ba232bac52c34dafd0feec5250e",
+          "weights": "dd5dacb5e65dbfea44fff6dc836d51e50719788a9da64662218cd24f129518f8"
+        },
+        {
+          "program": "29fc7723517817b3c1ff9cd4bea82f4150aa0f0d7ff4175c1600f9648b7636ad",
+          "weights": "72483ded82e177221b3ebcfac6303b7f3ca2cd9219196fd2973229c028442f96"
+        }
+      ]
+    },
+    {
+      "case": "train20",
+      "task": "sql",
+      "included": true,
+      "trials": [
+        {
+          "program": "9d46f4fd3ea3f579832059480c1f14de4520ab58372c471c9ad86c92520ee990",
+          "weights": "8da18d212e9bff8c3dbffa0268d479648abfc35ca5795bb21e60bdd013c9ae3c"
+        },
+        {
+          "program": "30aa52c122d3784562665a862ffc68545c1375c8f4db176f7d171e25a6c5fe0f",
+          "weights": "20e9ae365c1258ec31002ba51d0306ac36d8d9ae41369d24bdaed4b76b200fbb"
+        },
+        {
+          "program": "48ac993c1cadaabda51389b7a5fa2b0d923905504f7110b6c41b3aa48e156827",
+          "weights": "d516bbe80d3337c0d779a129eaa3ace871a77a83ca45258ced886282e9e69fc6"
+        },
+        {
+          "program": "aa64d245231dc1b34ae36abc46e43daef7ff7e3fa33db397d841d35f8bc4a0fb",
+          "weights": "6c36f3e472a419238c59d6b1789d0a57cf5de658903c30cb52f10386c191d3e2"
+        }
+      ]
+    },
+    {
+      "case": "train21",
+      "task": "sql",
+      "included": false,
+      "trials": [
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        },
+        {
+          "error": "inspection"
+        }
+      ]
+    },
+    {
+      "case": "train22",
+      "task": "agnews",
+      "included": true,
+      "trials": [
+        {
+          "program": "9e2cde382e55b3d54030fcec26806ea54de53467f4d65d662ef5d61312dd7647",
+          "weights": "5faf1735a50169a94beeaa00cfb76faec6916451fa0ba56223c44e92cd4b35df"
+        },
+        {
+          "program": "26c1a6fce73918c45272e80b340a5a1aa8d13eda9519453db835425706d9bfea",
+          "weights": "a419e762ab6037d78fc0dc72bff31bf1ac9cc898e1a137b22f6378ffd891cb8c"
+        },
+        {
+          "error": "repair"
+        },
+        {
+          "program": "b11c49b3f4c3fded8a672931a1791aa69b186863435fcd812ffc5ae78f7b9f7d",
+          "weights": "c27800b90348f340d62fefc61f775ca77c7d7451b9d38bb25390798744f27d53"
+        }
+      ]
+    },
+    {
+      "case": "train23",
+      "task": "agnews",
+      "included": true,
+      "trials": [
+        {
+          "program": "cd3e3f08436faa91ba8dd071a989a3244a0e10b69f6de484ee197cdf140f3ff6",
+          "weights": "359974662a2129e401a92f5f46ba3f42d3773c0d6c5ceb2a5dae4df633e34baa"
+        },
+        {
+          "program": "9d75247bb95d71c16fe5b8b62a34a3dfc0595a61e293e15860aff1dd7126f537",
+          "weights": "94cfe3c827e8d7114d6d941874696870af6a8fe38c54fb02d800c99ae2dfc0ce"
+        },
+        {
+          "program": "411d2e3fc5c86ffa6e45c331daf14e6254f1e1d41b76170620116967dfd70c21",
+          "weights": "d28cc21dc7ff9ad55911b926849b0a7ef5eb17987adb7134a6940e1d185a4416"
+        },
+        {
+          "program": "443a2ed39f2c7b86f8c805beb3b355d7fbb6f44bb51a853fc20076a83a2c15e6",
+          "weights": "15e4235aa861a2b2b631910af435efde9baa420efe9d2fbe5c8153777dc1e0b2"
+        }
+      ]
+    }
+  ]
+}

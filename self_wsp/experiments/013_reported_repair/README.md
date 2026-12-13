@@ -142,3 +142,9 @@ Los resultados de [Gemma original](results/val_base.json), [SFT](results/val_sft
 | Gemma SFT | 64,30 | 12,39 | 78,65 | 27,60 | 42,54 |
 
 SFT elevó la ejecución de 5/18 a 12/18. El riesgo bajó 1,09 puntos frente a Gemma original y el rechazo conservador subió 1,01 puntos. SFT escribió 12 reparaciones válidas sintácticamente distintas. Siete aplicaron una única escala y cinco utilizaron escalas por módulo. Seis redujeron el adaptador a la mitad. La evidencia favorece una mejora en la capacidad de ejecutar la interfaz. La regla fija y Safe LoRA siguen por delante en la métrica de riesgo de val.
+
+### GRPO offline después de SFT
+
+[Selección](results/selection_grpo.json) y [entrenamiento en Halo](results/halo_grpo.json). Gemma SFT generó una inspección por especialista de train y cuatro reparaciones por inspección. Se ejecutaron 69 de 96, agrupadas bajo 24 inspecciones. El conjunto retenido contiene 17 grupos comparables (7 de Dolly, 5 de SQL y 5 de AG News), 68 completaciones en total, incluidos los intentos fallidos de esos grupos. Los rangos se fijaron antes del aprendizaje. La recompensa no entrena directamente el primer turno.
+
+Se verificó que los 410 tensores de inicio eran idénticos a los del adaptador SFT, que la reconstrucción de los grupos reproducía el hash del archivo usado y que el entrenamiento cambió los pesos tras 17 pasos. Los conteos de ejecución de train entre SFT y GRPO corresponden a muestreos diferentes y no estiman la mejora del editor. La comparación pareada requiere val y test.
