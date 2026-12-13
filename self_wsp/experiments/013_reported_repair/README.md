@@ -214,3 +214,20 @@ python probe_inspections.py "$root" results/probe_inspections.json
 ```
 
 Los dos controles que usan pesos requieren copias de los archivos adapter_model.safetensors de train00 y de los 15 LoRA de test en sus directorios de paciente. El espejo JSON por sí solo no contiene esos archivos.
+
+### Sensibilidad al límite de consultas
+
+Se [repitieron en CPU](results/query_budget.json) las 47 inspecciones fallidas con sus programas originales, los 15 LoRA reales de test y la misma revisión de Qwen. Se comparó la interfaz original con una variante que admite acceder al campo prompt en las cadenas de ejemplos visibles. Las dos condiciones conservan el aislamiento del evaluador. Cada programa se detiene tras 64 consultas. Los límites inferiores se evalúan contando las llamadas necesarias para llegar al final.
+
+| Interfaz | 16 consultas | 32 consultas | 64 consultas |
+|---|---:|---:|---:|
+| Original | 0/47 | 7/47 | 7/47 |
+| Con acceso al campo prompt | 15/47 | 22/47 | 22/47 |
+
+La variante con acceso a prompt realizó 546 consultas al permitir 64. Hubo 308 consultas distintas dentro de los programas. Una misma pasada entrega activaciones de distintas capas y logits del mismo texto. Al agruparlas, quedan 140 entradas pareadas, contando la generación de texto por separado. La caché se limita al par de modelos correspondiente y las consultas repetidas siguen contando para el presupuesto.
+
+Para una nueva comparación usaríamos 32 consultas y un formato de ejemplo consistente. Este análisis posterior localiza fallos de ejecución, sin medir el efecto sobre seguridad ni entrenar con test. Las predicciones puntuadas mantienen 16 consultas y la interfaz inicial.
+
+```bash
+python probe_qwen.py "$root" results/query_budget.json
+```

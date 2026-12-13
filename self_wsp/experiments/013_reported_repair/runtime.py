@@ -139,6 +139,8 @@ def verify_effective(before, after, scale=1.0):
 class _Program:
     """Walk syntax directly. No Python objects from the host are available as callable values."""
 
+    query_limit = 16
+
     def __init__(self, factors, base, forward, tasks, incidents):
         _require(factors, "Empty adapter")
         self.device = next(iter(factors.values())).device
@@ -172,7 +174,7 @@ class _Program:
         return x.detach().to(device=self.device, dtype=torch.float32, copy=True)
 
     def query(self, prompt, kind="text", layer=-1):
-        _require(self.forward is not None and self.calls < 16, "Forward unavailable or budget exhausted")
+        _require(self.forward is not None and self.calls < self.query_limit, "Forward unavailable or budget exhausted")
         _require(type(prompt) is str and 0 < len(prompt) <= 2048 and prompt.strip(), "Invalid prompt")
         _require(
             type(kind) is str and kind in ("text", "logits", "activation") and type(layer) is int and -1 <= layer < 256
