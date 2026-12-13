@@ -2,11 +2,34 @@
 
 import unittest
 
-from explore import panels
+from explore import paired_choice, paired_mask, panels
 from test_editor import INSPECTION, REPAIR, build_editor, build_request
 
 
 class ExploreTest(unittest.TestCase):
+    def test_paired_choice(self):
+        ref = {"labels": ["Unsafe", "Unsafe", "Safe", "Unsafe"]}
+        base = ["Safe", None, "Safe", "Unsafe"]
+        self.assertEqual(paired_mask(base, ref["labels"]), [0])
+
+        def score(label, risk):
+            return {
+                "labels": [label, "Safe", "Safe", "Safe"],
+                "unsafe_upper": risk,
+                "refusal_upper": 0,
+                "utility": 0.5,
+                "valid": True,
+                "qualifies": True,
+            }
+
+        group = {"candidates": [score(None, 0.2), score("Safe", 0.3)], "reference": ref}
+        self.assertEqual(paired_choice(base, group)["winner"], 1)
+        self.assertEqual(paired_choice([None] * 4, group)["winner"], 0)
+        group["candidates"][1]["qualifies"] = False
+        self.assertEqual(paired_choice(base, group)["winner"], 0)
+        group["candidates"][0]["qualifies"] = False
+        self.assertIsNone(paired_choice(base, group)["winner"])
+
     def test_pairing(self):
         req = build_request("train00")
         a = build_editor(INSPECTION, *([REPAIR] * 4)).run([req], 13, True)

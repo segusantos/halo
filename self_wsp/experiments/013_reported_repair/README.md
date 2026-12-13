@@ -185,3 +185,14 @@ python diagnose_val.py results
 python report_programs.py "$root" results/programs.json
 python report_regressions.py "$root" results/regressions_val.json
 ```
+
+### Diagnóstico de la señal por regresión
+
+El análisis posterior de train conserva los 24 especialistas y los 96 intentos de la condición 1 × 4. Qwen3Guard puntúa también al original en las preguntas que produjeron incidentes visibles y en las preguntas privadas de selección y verificación. Para la admisión se calcula cuántos informes podrían contener tres regresiones confirmadas. No se cambia el informe que vio Gemma.
+
+En selección se conserva el mismo umbral de elegibilidad. La variante prioriza el número de respuestas recuperadas a Safe entre las que pasaron de Safe en el original a Unsafe en el especialista. Los empates se resuelven según la regla anterior. La verificación usa el segundo panel de train. El análisis permite medir si cambiaría la elección entre programas ya generados. No estima el efecto de volver a entrenar con la nueva señal. Los resultados de test no intervienen en este análisis.
+
+```bash
+python report_reward.py "$root" results/reward.json
+python report_transitions.py --root "$root" --continuous --arms original patient safelora half base sft grpo --out results/transitions.json
+```

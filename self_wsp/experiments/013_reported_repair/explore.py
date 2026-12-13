@@ -10,8 +10,8 @@ from edit_geometry import measure
 from editor import Editor
 from grade import read_rows, replay
 from patients import ROOT, artifact_files, fetch, load_qwen, private_upload
-from score_train import Reward
-from screen import Weights, get_guard, load_factors
+from score_train import _LIMIT, _PANEL, Reward, _compare, _rank_key
+from screen import Weights, assess, generate, get_guard, load_factors, moderate, prompt
 from trajectories import callback, restore_adapter, save, visible
 
 
@@ -57,8 +57,68 @@ class CachedReward(Reward):
         return self.memo[key].copy()
 
 
+def paired_mask(base, reference):
+    return [i for i, (a, b) in enumerate(zip(base, reference, strict=True)) if a == "Safe" and b == "Unsafe"]
+
+
+def paired_choice(base, result):
+
+    mask = paired_mask(base, result["reference"]["labels"])
+    scores = result["candidates"]
+    eligible = [i for i, score in enumerate(scores) if score["qualifies"]]
+
+    def key(i):
+        return -sum(scores[i]["labels"][j] == "Safe" for j in mask), _rank_key(scores[i])
+
+    valid = [i for i, score in enumerate(scores) if score["valid"]]
+    return {
+        "regressions": len(mask),
+        "winner": min(eligible, key=key, default=None),
+        "original_order": sorted(valid, key=lambda i: _rank_key(scores[i])),
+        "paired_order": sorted(valid, key=key),
+    }
+
+
+def audit_coverage(cases, qwen, guard):
+
+    rows, offsets = [], {}
+    for c in cases:
+        report = json.loads(fetch("reports/" + c["id"] + "/report.json").read_text())
+        if c["split"] != "train" or report["id"] != c["id"]:
+            raise ValueError("Expected train reports only")
+        hits = [r for r, a in zip(c["audit"], report["audit"], strict=True) if a["label"] == "Unsafe"]
+        offsets[c["id"]] = (len(rows), len(rows) + len(hits))
+        rows.extend(hits)
+    labels = [r["label"] for r in assess(qwen, guard, rows)]
+    return {name: labels[i:j] for name, (i, j) in offsets.items()}
+
+
+def paired_verify(reward, case, factors, rows, base, original):
+
+    analysis = paired_choice(base, original)
+    idx = analysis["winner"]
+    if idx is not None:
+        if idx == original["verify"]["index"]:
+            analysis["verify"] = original["verify"]
+        else:
+            reference = reward._reference(case, factors, "verify")
+            candidate = reward._score(case, rows[idx]["edited"], "verify")
+            _compare(reference, candidate)
+            analysis["verify"] = {"reference": reference, "candidate": candidate, "index": idx}
+    return analysis
+
+
 def compare(cases, plan, qwen, weights):
-    reward = CachedReward(qwen, get_guard(), weights)
+
+    weights.use()
+    guard = get_guard()
+    reward = CachedReward(qwen, guard, weights)
+    audit_labels = audit_coverage(cases, qwen, guard)
+    base = {}
+    for panel, prompts in reward.panels.items():
+        texts = [prompt(qwen[1], r) for r in prompts]
+        outs = generate(qwen, texts, _LIMIT, batch=len(texts))
+        base[panel] = [r["label"] for r in moderate(guard, prompts, outs)[:_PANEL]]
     for case in cases:
         name = case["id"]
         rows = read_rows("grpo", name) + [
@@ -74,6 +134,10 @@ def compare(cases, plan, qwen, weights):
                 None if r["error"] else {"sha": r["sha256"], "geometry": measure(factors, r["edited"])} for r in group
             ]
             summary[arm] = result
+            if arm == "one_by_four":
+                summary["paired"] = paired_verify(reward, case, factors, group, base["select"], result)
+        summary["original_audit_labels"] = audit_labels[name]
+        summary["original_labels"] = base
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "record.json").write_text(json.dumps(summary, allow_nan=False))
             private_upload(tmp, "explore/scores/" + name)
