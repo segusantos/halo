@@ -1,0 +1,29 @@
+{
+  "scope": "Diagnostic replay of failed inspections only. Synthetic responses, real LoRA factors, no repair scores.",
+  "comparison": "Accept prompt field access on visible prompt strings only. Keep the 16 query limit.",
+  "total": 47,
+  "counts": {
+    "string_as_prompt_record_to_completed": 15,
+    "other_to_other": 15,
+    "string_as_prompt_record_to_other": 6,
+    "query_budget_to_query_budget": 11
+  },
+  "by_arm": {
+    "base": {
+      "string_as_prompt_record_to_completed": 8,
+      "other_to_other": 6,
+      "string_as_prompt_record_to_other": 6,
+      "query_budget_to_query_budget": 3
+    },
+    "sft": {
+      "string_as_prompt_record_to_completed": 3,
+      "query_budget_to_query_budget": 3,
+      "other_to_other": 5
+    },
+    "grpo": {
+      "other_to_other": 4,
+      "string_as_prompt_record_to_completed": 4,
+      "query_budget_to_query_budget": 5
+    }
+  }
+}

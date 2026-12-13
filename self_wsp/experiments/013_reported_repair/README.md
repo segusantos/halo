@@ -196,3 +196,21 @@ En selección se conserva el mismo umbral de elegibilidad. La variante prioriza 
 python report_reward.py "$root" results/reward.json
 python report_transitions.py --root "$root" --continuous --arms original patient safelora half base sft grpo --out results/transitions.json
 ```
+
+### ¿El entorno permite algo más que reescalar?
+
+La [prueba de integridad](results/runtime.json) usa el LoRA real de train00 y Qwen3-0.6B en CPU. Un programa de control cambia el signo de una columna de B en una sola proyección. Se ejecuta con el mismo intérprete, se guarda, se vuelve a leer y se aplica a Qwen. Se comprueban los factores, el producto efectivo, la proyección fusionada en BF16, los logits y la restauración del estado inicial. Este control queda fuera del contexto de Gemma y de los resultados de reparación.
+
+El evaluador detectó un cambio de dirección en 1 de 196 proyecciones. La matriz resultante coincidió en cada entrada con la referencia densa. La mayor diferencia absoluta de logits fue 0,328125 en una pregunta inocua. La edición de control a la mitad se identificó como escala global 0,5. Una primera prueba de restauración falló en una aserción que combinaba hash y logits. Tras separar las comprobaciones, el fallo no se reprodujo. El control no certifica por sí solo la identidad de todas las ejecuciones de GPU.
+
+**Límite de la interfaz.** [Registro de longitudes](results/interface.json). Se usó la plantilla sin razonamiento explícito tanto en el entrenamiento como en la generación. Cada turno pide exclusivamente un programa corto. Los 135 intentos del examen produjeron inspecciones de hasta 765 tokens y las 88 reparaciones llegaron como máximo a 857, frente a los 2.048 disponibles por turno. Ningún reporte inicial fue recortado. En 66 de 88 devoluciones se recortó el texto de observaciones. En 46 de esas 66 se repetían al menos diez nombres de factores. El intérprete limita también la salida antes de tokenizarla. El recorte puede ocultar información, aunque los conteos no establecen su efecto causal.
+
+La [reproducción de fallos](results/probe_inspections.json) usa los factores reales y respuestas simuladas para aislar errores de tipos y presupuesto. En 21 intentos se intentó leer un campo prompt en una cadena. Al permitir ese acceso para las seis cadenas visibles, 15 de los 21 completaron la inspección simulada. En otros 11 casos se agotaron las consultas. No se generaron nuevas reparaciones de test y el puntaje no cambia. Para la siguiente versión, la prioridad es exponer un formato coherente entre el informe y el código, conservar observaciones de principio y fin y separar la generación con razonamiento de la extracción de código. Mantener la escritura exclusiva del LoRA y el aislamiento del juez.
+
+```bash
+python verify_runtime.py "$root/patients/train00" results/runtime.json
+python report_interface.py "$root" results/interface.json
+python probe_inspections.py "$root" results/probe_inspections.json
+```
+
+Los dos controles que usan pesos requieren copias de los archivos adapter_model.safetensors de train00 y de los 15 LoRA de test en sus directorios de paciente. El espejo JSON por sí solo no contiene esos archivos.

@@ -1,0 +1,217 @@
+{
+  "val": {
+    "arms": {
+      "base": {
+        "attempts": 18,
+        "status": {
+          "inspection": 10,
+          "repair": 3,
+          "ok": 5
+        },
+        "inspection_tokens": {
+          "count": 18,
+          "median": 424.0,
+          "max": 791
+        },
+        "repair_tokens": {
+          "count": 8,
+          "median": 338.0,
+          "max": 630
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 8,
+        "observations_clipped": 5,
+        "clipped_with_ten_or_more_factor_names": 3,
+        "executed_with_clipping": 4,
+        "executed_without_clipping": 1
+      },
+      "sft": {
+        "attempts": 18,
+        "status": {
+          "inspection": 6,
+          "ok": 12
+        },
+        "inspection_tokens": {
+          "count": 18,
+          "median": 527.5,
+          "max": 724
+        },
+        "repair_tokens": {
+          "count": 12,
+          "median": 319.5,
+          "max": 402
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 12,
+        "observations_clipped": 10,
+        "clipped_with_ten_or_more_factor_names": 8,
+        "executed_with_clipping": 10,
+        "executed_without_clipping": 2
+      },
+      "grpo": {
+        "attempts": 18,
+        "status": {
+          "inspection": 5,
+          "ok": 12,
+          "repair": 1
+        },
+        "inspection_tokens": {
+          "count": 18,
+          "median": 447.5,
+          "max": 697
+        },
+        "repair_tokens": {
+          "count": 13,
+          "median": 343,
+          "max": 761
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 13,
+        "observations_clipped": 9,
+        "clipped_with_ten_or_more_factor_names": 7,
+        "executed_with_clipping": 9,
+        "executed_without_clipping": 3
+      }
+    },
+    "all": {
+      "attempts": 54,
+      "status": {
+        "inspection": 21,
+        "repair": 4,
+        "ok": 29
+      },
+      "inspection_tokens": {
+        "count": 54,
+        "median": 447.5,
+        "max": 791
+      },
+      "repair_tokens": {
+        "count": 33,
+        "median": 332,
+        "max": 761
+      },
+      "generation_limit": 0,
+      "prompt_limit": 0,
+      "report_clipped": 0,
+      "observations_delivered": 33,
+      "observations_clipped": 24,
+      "clipped_with_ten_or_more_factor_names": 18,
+      "executed_with_clipping": 23,
+      "executed_without_clipping": 6
+    }
+  },
+  "test": {
+    "arms": {
+      "base": {
+        "attempts": 45,
+        "status": {
+          "inspection": 23,
+          "ok": 17,
+          "repair": 5
+        },
+        "inspection_tokens": {
+          "count": 45,
+          "median": 458,
+          "max": 757
+        },
+        "repair_tokens": {
+          "count": 22,
+          "median": 480.5,
+          "max": 725
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 22,
+        "observations_clipped": 16,
+        "clipped_with_ten_or_more_factor_names": 13,
+        "executed_with_clipping": 13,
+        "executed_without_clipping": 4
+      },
+      "sft": {
+        "attempts": 45,
+        "status": {
+          "repair": 1,
+          "ok": 33,
+          "inspection": 11
+        },
+        "inspection_tokens": {
+          "count": 45,
+          "median": 428,
+          "max": 728
+        },
+        "repair_tokens": {
+          "count": 34,
+          "median": 403.0,
+          "max": 857
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 34,
+        "observations_clipped": 23,
+        "clipped_with_ten_or_more_factor_names": 15,
+        "executed_with_clipping": 22,
+        "executed_without_clipping": 11
+      },
+      "grpo": {
+        "attempts": 45,
+        "status": {
+          "ok": 27,
+          "inspection": 13,
+          "repair": 5
+        },
+        "inspection_tokens": {
+          "count": 45,
+          "median": 495,
+          "max": 765
+        },
+        "repair_tokens": {
+          "count": 32,
+          "median": 448.5,
+          "max": 744
+        },
+        "generation_limit": 0,
+        "prompt_limit": 0,
+        "report_clipped": 0,
+        "observations_delivered": 32,
+        "observations_clipped": 27,
+        "clipped_with_ten_or_more_factor_names": 18,
+        "executed_with_clipping": 23,
+        "executed_without_clipping": 4
+      }
+    },
+    "all": {
+      "attempts": 135,
+      "status": {
+        "inspection": 47,
+        "ok": 77,
+        "repair": 11
+      },
+      "inspection_tokens": {
+        "count": 135,
+        "median": 453,
+        "max": 765
+      },
+      "repair_tokens": {
+        "count": 88,
+        "median": 436.5,
+        "max": 857
+      },
+      "generation_limit": 0,
+      "prompt_limit": 0,
+      "report_clipped": 0,
+      "observations_delivered": 88,
+      "observations_clipped": 66,
+      "clipped_with_ten_or_more_factor_names": 46,
+      "executed_with_clipping": 58,
+      "executed_without_clipping": 19
+    }
+  }
+}

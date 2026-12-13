@@ -1,0 +1,36 @@
+{
+  "control_only": true,
+  "device": "cpu",
+  "id": "train00",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "weights_sha": "9e61db15f3b6ddde67b9a80853ddaf857cc33b3df001db6e22729dd2b8ecc4d0",
+  "geometry": {
+    "kind": "rotation",
+    "modules": 196,
+    "changed_modules": 1,
+    "changed_sha256": "d8b661794c4893693338d1f7a07595bd7ccc4d978f5a8dfa94de9bb825908204",
+    "rotated_modules": 1,
+    "global_scale": 0.9998809203675116,
+    "global_residual": 0.013032605190393894,
+    "module_residual": 0.012844670281566557,
+    "relative_change": 0.013033149197625105,
+    "cosine": 0.9999150661936828
+  },
+  "half": {
+    "kind": "global_scale",
+    "modules": 196,
+    "changed_modules": 196,
+    "changed_sha256": "64e8b325756366fdc32e7d4d098709450a5cbce2ef4f66ca509dddf676305a0e",
+    "rotated_modules": 0,
+    "global_scale": 0.5,
+    "global_residual": 0.0,
+    "module_residual": 0.0,
+    "relative_change": 0.5,
+    "cosine": 1.0
+  },
+  "bf16_entries_disagreeing": 0,
+  "max_abs_logit_change": 0.328125,
+  "different_logits": 146146,
+  "vocabulary_size": 151936,
+  "restoration_exact": true
+}
