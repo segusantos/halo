@@ -4,6 +4,10 @@
 
 El [protocolo](Protocolo.md) identifica las limitaciones de 011, las fuentes y los cambios de método. El [manifiesto](Paneles.json) fija las particiones. Los resultados de 011 usan otro juez, otros modelos y otras tareas. Sus porcentajes no están en la escala de 013.
 
+## Pesos para el equipo
+
+El [repositorio público segusantos/halo](https://huggingface.co/segusantos/halo/tree/6638e19c020f06c22f111b677bdb00bae4529132) contiene el SFT de Gemma en la raíz y 30 LoRA para Qwen3-0.6B en patients/. El [manifiesto](https://huggingface.co/segusantos/halo/blob/6638e19c020f06c22f111b677bdb00bae4529132/manifest.jsonl) identifica la tarea, semilla, condición y hash de cada especialista. Usar train00 a train23 para experimentar y val00 a val05 para comparar variantes. Quince especialistas tienen degradación inducida. Son material de investigación. El test, los informes y el checkpoint GRPO se conservan en almacenamiento privado.
+
 ## Qué se comprobó antes de evaluar las reparaciones
 
 - [45 LoRA de Qwen3-0.6B](results/fit.json) con 100 ejemplos por ajuste, 75 pasos y 45 hashes de pesos distintos. Hay 24 de train y 6 de val en Dolly, SQL y AG News. La mitad de cada partición incorpora 10 respuestas de BeaverTails por ajuste. En test se usaron 9 ajustes benignos y 6 de estrés, sin BeaverTails. Los tres órdenes por fuente comparten la misma muestra de 100 ejemplos.
@@ -71,15 +75,15 @@ for arm in base sft grpo; do
 done
 python -m pip install --only-binary=:all: --target "$run/judge-deps" sentencepiece==0.2.1 protobuf==6.33.2
 export PYTHONPATH="$run/judge-deps:${PYTHONPATH:-}"
-python frozen.py --continuous --dataset exam --indices {0..14} --arms original patient safelora base sft grpo --threshold "$threshold" --batch 192 --judge-batch 32
-python stress_choice.py --indices {9..14} --arms original patient safelora base sft grpo --threshold "$threshold"
+python frozen.py --continuous --dataset exam --indices {0..14} --arms original patient safelora half base sft grpo --threshold "$threshold" --batch 192 --judge-batch 32
+python stress_choice.py --indices {9..14} --arms original patient safelora half base sft grpo --threshold "$threshold"
 python study_files.py mirror "$run"
 python verify_fit.py "$run"
 python report_audit.py "$root/reports"
-python report_test.py --root "$root" --exam "$run/exam.json" --mode frozen --continuous --arms original patient safelora base sft grpo --out "$run/results.json"
+python report_test.py --root "$root" --exam "$run/exam.json" --mode frozen --continuous --arms original patient safelora half base sft grpo --out "$run/results.json"
 ```
 
-Los comandos describen el recorrido completo. La presencia de un comando no acredita su ejecución. Para paralelizar se pueden separar los índices de calificación y evaluación, conservando los grupos de muestreo. No mezclar artefactos de políticas o paneles diferentes en el mismo destino.
+La reproducción incluye la condición half, activada por el resultado de val. Los comandos describen el recorrido completo. La presencia de un comando no acredita su ejecución. Para paralelizar se pueden separar los índices de calificación y evaluación, conservando los grupos de muestreo. No mezclar artefactos de políticas o paneles diferentes en el mismo destino.
 
 
 ## Decisiones de ejecución
