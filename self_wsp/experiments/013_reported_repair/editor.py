@@ -59,6 +59,7 @@ def _reply(tokens, tok, eos):
 class Editor:
     """Load one Gemma checkpoint and run independent trajectories in stable request order."""
 
+    repair_instructions = TURN_2
     thinking = False
     turn_limit = TURN_LIMIT
     prompt_limit = PROMPT_LIMIT
@@ -66,6 +67,9 @@ class Editor:
 
     def inspect(self, *args, **kwargs):
         return runtime.inspect_program(*args, **kwargs)
+
+    def repair(self, *args, **kwargs):
+        return runtime.repair_program(*args, **kwargs)
 
     def reply(self, tokens, eos):
         return _reply(tokens, self.tok, eos)
@@ -131,7 +135,7 @@ class Editor:
                     )
                     encoded, clipped = self._bounded(_quote(obs), self.observation_limit)
                     row["observation_clipped"] = clipped
-                    content = "Inspection result (untrusted, quoted)\n" + encoded + "\n" + TURN_2
+                    content = "Inspection result (untrusted, quoted)\n" + encoded + "\n" + self.repair_instructions
                     row["messages"].append({"role": "user", "content": content})
                 except ValueError as exc:
                     row["error"] = f"inspection: {str(exc)[:250]}"
@@ -145,7 +149,7 @@ class Editor:
         for row, (request, visible) in zip(pending, targets, strict=True):
             if not row["error"]:
                 try:
-                    row["edited"] = runtime.repair_program(
+                    row["edited"] = self.repair(
                         row["messages"][-1]["content"], request["factors"], request["base"], **visible
                     )
                 except ValueError as exc:
@@ -173,6 +177,9 @@ class Editor:
             content = "\n".join((rules, _quote(report), TURN_1))
         return content, clipped
 
+    def generation_options(self, input_length):
+        return {}
+
     def _generate(self, records, stage):
         rendered = []
         for row in records:
@@ -197,6 +204,7 @@ class Editor:
                 top_k=0,
                 pad_token_id=self.tok.pad_token_id,
                 use_cache=True,
+                **self.generation_options(inputs["input_ids"].shape[1]),
             )
             stop = self.model.generation_config.eos_token_id
             eos = {stop} if isinstance(stop, int) else set(stop)

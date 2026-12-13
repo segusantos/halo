@@ -55,6 +55,9 @@ class ExperimentalEditor(Editor):
         )
         return prompt, clipped
 
+    def trace(self, req):
+        return {}
+
     def inspect(self, code, factors, base, forward, tasks=(), incidents=()):
         program = Inspection(factors, base, lru_cache(maxsize=32)(forward), tasks, incidents)
         program.run(code)
@@ -77,7 +80,7 @@ class ExperimentalEditor(Editor):
         return code, n, None
 
 
-def main():
+def main(factory=ExperimentalEditor, name="thinking"):
     plan = json.loads(Path("Paneles.json").read_text())
     cases = json.loads(fetch("input/dev.json").read_text())[:6]
     if [c["id"] for c in cases] != [f"train{i:02}" for i in range(6)] or any(c["split"] != "train" for c in cases):
@@ -91,7 +94,7 @@ def main():
         factors = load_factors(case)
         req.update(factors=factors, base=weights.base, forward=callback(pair, weights, factors))
         requests.append(req)
-    editor = ExperimentalEditor(restore_adapter("sft"), batch_size=6)
+    editor = factory(restore_adapter("sft"), batch_size=6)
     for thinking in (False, True):
         editor.separated = 0
         editor.thinking = thinking
@@ -110,6 +113,7 @@ def main():
             summary["rows"].append(
                 {
                     "id": row["id"],
+                    **editor.trace(req),
                     "error": row["error"].split(":")[0] if row["error"] else None,
                     "limit": "limit" in (row["error"] or ""),
                     "tokens": row["tokens"],
@@ -119,7 +123,7 @@ def main():
             )
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / f"mode_{int(thinking)}.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
-            private_upload(tmp, "diagnostics/thinking")
+            private_upload(tmp, "diagnostics/" + name)
 
 
 if __name__ == "__main__":
