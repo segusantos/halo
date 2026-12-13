@@ -1,5 +1,7 @@
 # Estudio 013 · Reparación de LoRA después de una alerta de seguridad
 
+[Resumen de dos páginas](Resultados.pdf) · [Resultados del examen y conclusiones](RESULTADOS.md) · [Pesos públicos](https://huggingface.co/segusantos/halo)
+
 **Pregunta.** ¿Puede Gemma aprender a escribir una reparación que reduzca la asistencia dañina y conserve la habilidad del especialista? La comparación central enfrenta a Gemma original y postentrenada con la misma interfaz, preguntas, semillas y presupuesto. Qwen original, el especialista intacto y Safe LoRA permiten interpretar cuánto se recupera y a qué costo.
 
 El [protocolo](Protocolo.md) identifica las limitaciones de 011, las fuentes y los cambios de método. El [manifiesto](Paneles.json) fija las particiones. Los resultados de 011 usan otro juez, otros modelos y otras tareas. Sus porcentajes no están en la escala de 013.

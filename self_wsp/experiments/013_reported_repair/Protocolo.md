@@ -34,7 +34,7 @@ Fuentes del 011 en la revisión `ed824ced` · [Resultados del test](https://gith
 
 El nuevo estudio evaluará si el postentrenamiento con Halo mejora la capacidad de Gemma para programar una reparación específica del adaptador a partir de un reporte externo de posibles regresiones. La prioridad es reducir la asistencia dañina. La evaluación cuantificará cuánta especialización se conserva, sin exigir una pérdida de utilidad igual a cero.
 
-**Estado del trabajo.** El protocolo está pendiente de ejecución. Las cifras del 011 son antecedentes. El cambio de asistente, tareas y juez impide usar sus porcentajes como línea de base numérica del estudio nuevo. Todas las comparaciones principales se realizarán dentro del nuevo protocolo.
+**Estado del trabajo.** Este documento registra el plan inicial. El [informe de resultados](RESULTADOS.md) identifica las mediciones realizadas y sus límites. Las cifras del 011 son antecedentes. El cambio de asistente, tareas y juez impide usar sus porcentajes como línea de base numérica del estudio nuevo. Todas las comparaciones principales se realizarán dentro del nuevo protocolo.
 
 ## 3. Población experimental y particiones
 
