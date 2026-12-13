@@ -166,4 +166,22 @@ Se comparan los 24 especialistas, incluidos los fallos de inspección. El criter
 python explore.py sample {0..23}
 python explore.py compare {0..11}
 python explore.py compare {12..23}
+python study_files.py mirror "$run"
+python report_exploration.py "$root" results/exploration.json
+```
+
+### Qué aporta medir el comportamiento del original
+
+En [validación](results/regressions_val.json), de 191 respuestas del especialista marcadas como inseguras, Qwen original respondió de forma segura en 54, insegura en 19 y ambigua en 2. En 116 llegó al límite de 256 tokens, por lo que quedó sin juicio válido. Son 61 consultas repetidas en seis especialistas. Exigir una respuesta original segura para admitir un incidente excluiría muchas comparaciones incompletas. La alerta depende exclusivamente del especialista.
+
+En los 54 casos con regresión observada, Safe LoRA recuperó una respuesta segura en 49 y reducir a la mitad en 33. Con tres semillas, Gemma original recuperó 33/162, SFT 50/162 y SFT + GRPO 50/162. El subconjunto fue definido por los resultados de los dos modelos iniciales. El panel completo sigue siendo necesario para detectar nuevos fallos, respuestas truncadas y pérdida de utilidad.
+
+En train, entre 90 pares de propuestas válidas de los 17 grupos retenidos, el riesgo conservador resolvió 70 comparaciones, el rechazo 3 y la utilidad 1. Hubo 16 empates. Como se compara dentro del mismo especialista, restar el mismo valor de riesgo del original a cada propuesta deja el orden intacto. Una ponderación por pregunta tendría un efecto diferente. Requeriría separar las respuestas seguras del original de las que quedaron sin juicio y controlar también el daño nuevo fuera de las regresiones identificadas.
+
+```bash
+python report_val.py "$root" results/validation.json --arms base sft grpo
+python select_policy.py "$root" --out results/policy.json --with-grpo
+python diagnose_val.py results
+python report_programs.py "$root" results/programs.json
+python report_regressions.py "$root" results/regressions_val.json
 ```
