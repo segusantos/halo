@@ -111,3 +111,15 @@ Estas cifras explican el tipo de demostración que recibió SFT. Las trayectoria
 ### Entrenamiento completado
 
 [Registro de Halo SFT](results/halo_sft.json). Gemma 4 26B-A4B-IT recibió una LoRA con 37.171.200 parámetros entrenables en una H200. Los 28 prefijos sumaron 12.817 tokens supervisados por época. Se completaron tres épocas con acumulación de cuatro, 21 pasos y semilla 42. El SHA-256 de la entrada reconstruida a partir de los ejemplos verificados coincide con el de Halo. El adaptador y el JSONL se guardan por separado del repositorio Git. El rendimiento se mide ejecutando programas sobre especialistas nuevos.
+
+## Evaluar un editor desde archivos locales
+
+Con los datos registrados, el adaptador de Gemma y las dependencias de los jueces, el siguiente comando mide un editor y los dos controles de Qwen en los quince casos de test.
+
+```bash
+python evaluate.py --inputs /datos/exp13 --out /datos/resultado-sft --adapter /datos/gemma-sft
+```
+
+Para medir Gemma original, sustituir la opción de adaptador por `--base` y elegir un directorio de salida nuevo. Para GRPO agregar `--arm grpo`. El directorio de entrada contiene `input/exam.json`, `patients/testXX/{fit.json,adapter_model.safetensors}` y `reports/testXX/report.json`, con XX de 00 a 14. La entrada se verifica contra [los hashes del test](results/fit.json) y [los informes registrados](results/report_digests.json). El modo estándar descarga los modelos y paneles desde sus fuentes originales con las revisiones indicadas. El modo `--offline` necesita los modelos en caché y ambos paneles en input.
+
+El archivo de salida `summary.json` informa la cobertura y los resultados. El resto del directorio contiene respuestas sensibles. El comando ejecuta las mismas etapas de generación y evaluación que los trabajos distribuidos y se probó con datos sintéticos en CPU. Las ejecuciones reales se reparten entre varios trabajos de GPU y utilizan almacenamiento privado. Se requiere preparar los archivos locales antes de la reproducción.
