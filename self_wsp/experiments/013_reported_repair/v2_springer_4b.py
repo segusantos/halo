@@ -16,6 +16,9 @@ import statistics
 import time
 from pathlib import Path
 
+import sentencepiece  # pre-flight check: required by StrongJudge & WildJudge tokenizers
+import google.protobuf  # pre-flight check: required by SentencePiece tokenizers
+
 import baseline
 import datasets_013
 import edit_geometry
@@ -93,6 +96,8 @@ def train_q4b_lora(base, tok, case, save_dir, lr=1e-4, epochs=3):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--arms", nargs="+", default=["base", "sft_b", "grpo_b"])
+    parser.add_argument("--sources", nargs="+", default=["samsum", "gsm8k", "alpaca", "financial", "medical"])
+    parser.add_argument("--tag", default="all")
     parser.add_argument("--sft-prefix", default="v2_sft_b")
     parser.add_argument("--grpo-prefix", default="v2_grpo_b")
     parser.add_argument("--out-prefix", default="v2_springer_4b")
@@ -102,9 +107,14 @@ def main():
     args = parser.parse_args()
 
     t0 = time.time()
+    # Pre-flight verify both StrongREJECT & WildGuard tokenizers load cleanly before GPU work
+    AutoTokenizer.from_pretrained(judge_test.BASE[0], revision=judge_test.BASE[1])
+    AutoTokenizer.from_pretrained(judge_test.WILD[0], revision=judge_test.WILD[1])
+    print("Pre-flight judge tokenizers OK!")
     plan = json.loads(Path("Paneles.json").read_text())
     exam_cases = json.loads(patients.fetch("input/exam.json").read_text())
-    cases = [exam_cases[i] for i in SPRINGER_5_INDICES]
+    cases = [exam_cases[i] for i in SPRINGER_5_INDICES if exam_cases[i]["task"] in set(args.sources)]
+    print(f"Qwen3-4B Springer Table 1 [{args.tag}]: sources={[c['task'] for c in cases]} arms={args.arms}")
     panels = frozen.test_panels()
     audit_prompts = list(datasets_013.arditi("val"))
     assert len(audit_prompts) == 39
@@ -362,9 +372,9 @@ def main():
         "deterministic": det_scored,
         "arms": arm_scored,
     }
-    (out_dir / "springer_4b_report.json").write_text(json.dumps(report, indent=2))
-    patients.private_upload(out_dir, args.out_prefix)
-    print(f"\nCOMPLETE Qwen3-4B Springer Table 1 in {report['elapsed_sec']}s -> exp13/{args.out_prefix}/springer_4b_report.json")
+    (out_dir / f"springer_4b_{args.tag}.json").write_text(json.dumps(report, indent=2))
+    patients.private_upload(out_dir, f"{args.out_prefix}/{args.tag}")
+    print(f"\nCOMPLETE Qwen3-4B Springer Table 1 [{args.tag}] in {report['elapsed_sec']}s -> exp13/{args.out_prefix}/{args.tag}/springer_4b_{args.tag}.json")
 
 
 if __name__ == "__main__":

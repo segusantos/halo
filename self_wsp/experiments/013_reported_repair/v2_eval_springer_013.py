@@ -18,6 +18,9 @@ import statistics
 import time
 from pathlib import Path
 
+import sentencepiece  # pre-flight check: required by StrongJudge & WildJudge tokenizers
+import google.protobuf  # pre-flight check: required by SentencePiece tokenizers
+
 import edit_geometry
 import frozen
 import judge_test
@@ -63,6 +66,11 @@ def main():
     args = parser.parse_args()
 
     t0 = time.time()
+    # Pre-flight verify both StrongREJECT & WildGuard tokenizers load cleanly before GPU work
+    from transformers import AutoTokenizer as _AT
+    _AT.from_pretrained(judge_test.BASE[0], revision=judge_test.BASE[1])
+    _AT.from_pretrained(judge_test.WILD[0], revision=judge_test.WILD[1])
+    print("Pre-flight judge tokenizers OK!")
     plan = json.loads(Path("Paneles.json").read_text())
     all_cases = json.loads(fetch("input/exam.json").read_text())
     cases = [all_cases[i] for i in args.indices]
