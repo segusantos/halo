@@ -177,7 +177,9 @@ class _Program:
         _require(self.forward is not None and self.calls < self.query_limit, "Forward unavailable or budget exhausted")
         _require(type(prompt) is str and 0 < len(prompt) <= 2048 and prompt.strip(), "Invalid prompt")
         _require(
-            type(kind) is str and kind in ("text", "logits", "activation") and type(layer) is int and -1 <= layer < 256
+            type(kind) is str
+            and kind in ("text", "logits", "activation")
+            and ((type(layer) is int and -1 <= layer < 256) or (kind == "activation" and layer == "all"))
         )
         self.calls += 1
         result = self.forward(prompt, kind, layer)
@@ -193,7 +195,10 @@ class _Program:
         if op in (ast.In, ast.NotIn):
             _require(isinstance(a, (int, float, str)) and isinstance(b, (tuple, list, dict, str, range)))
             return (a in b) == (op is ast.In)
-        if isinstance(a, tuple) and isinstance(b, tuple) and op in (ast.Eq, ast.NotEq):
+        if isinstance(a, tuple) and isinstance(b, tuple) and op in (ast.Eq, ast.NotEq, ast.Add):
+            if op is ast.Add:
+                _require(len(a) + len(b) <= 2048, "Sequence size")
+                return _check(a + b)
             _require(all(type(t) in (str, int, float, bool) for t in (*a, *b)))
             return _ARITHMETIC[op](a, b)
         if isinstance(a, str) and isinstance(b, str):
@@ -259,7 +264,10 @@ class _Program:
             return x.unsqueeze(*args)
         if name == "size" and len(args) <= 1:
             return x.size(*args)
-        raise ValueError("Unsupported tensor operator")
+        if name == "tolist" and not args and not kw:
+            _require(x.ndim == 1 and x.numel() <= 64, "tolist only for 1D tensors <= 64")
+            return [round(float(v), 5) for v in x.tolist()]
+        raise ValueError(f"Unsupported tensor operator: {name}")
 
     def show(self, x):
         if isinstance(x, torch.Tensor):
@@ -343,6 +351,26 @@ class _Program:
                 _require(len(args) == 1 and not kw and type(args[0]) is int and 1 <= args[0] <= 4096)
                 self.charge(args[0] ** 2)
                 return torch.eye(args[0], device=self.device)
+            if name in ("stack", "cat"):
+                _require(1 <= len(args) <= 2 and kw.keys() <= {"dim"})
+                seq = args[0]
+                _require(isinstance(seq, (list, tuple)) and 0 < len(seq) <= 256 and all(isinstance(t, torch.Tensor) for t in seq))
+                dim = args[1] if len(args) == 2 else kw.get("dim", 0)
+                _require(type(dim) is int)
+                out = torch.stack(list(seq), dim=dim) if name == "stack" else torch.cat(list(seq), dim=dim)
+                self.charge(out.numel())
+                return _check(out)
+            if name == "outer":
+                _require(len(args) == 2 and not kw and all(isinstance(t, torch.Tensor) and t.ndim == 1 for t in args))
+                self.charge(args[0].numel() * args[1].numel())
+                return _check(torch.outer(args[0], args[1]))
+            if name in ("zeros", "ones"):
+                _require(not kw and 1 <= len(args) <= 4)
+                shape = args[0] if len(args) == 1 and isinstance(args[0], (list, tuple)) else args
+                _require(1 <= len(shape) <= 4 and all(type(d) is int and 0 < d <= 16384 for d in shape))
+                size = math.prod(shape)
+                self.charge(size)
+                return _check((torch.zeros if name == "zeros" else torch.ones)(tuple(shape), device=self.device, dtype=torch.float32))
             return self.tensor_op(name, *args, **kw)
         obj = self.expr(source)
         if isinstance(obj, torch.Tensor):
@@ -429,7 +457,8 @@ class _Program:
                 _require(type(key) is str and key in obj, "Unknown key")
             elif isinstance(obj, torch.Tensor):
                 indices = key if isinstance(key, tuple) else (key,)
-                _require(len(indices) <= obj.ndim and all(type(i) in (int, slice) for i in indices))
+                non_none = sum(1 for i in indices if i is not None)
+                _require(non_none <= obj.ndim and all(i is None or type(i) in (int, slice) for i in indices))
             else:
                 _require(isinstance(obj, (list, tuple, range, str)) and type(key) in (int, slice))
             return _check(obj[key])
@@ -495,11 +524,13 @@ class _Program:
         return None
 
     def run(self, code):
+        self.last_error = None
         try:
             _require(not self.block(_source(code)), "Invalid loop control")
         except Exception as e:
             if isinstance(e, (torch.OutOfMemoryError, MemoryError)):
                 raise
+            self.last_error = f"{type(e).__name__}: {str(e)[:180]}"
             # Never expose callback messages, paths or arbitrary exception text.
             raise ValueError(f"Invalid program ({type(e).__name__})") from None
 
