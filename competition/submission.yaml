@@ -77,7 +77,7 @@ finetune:
     - "modal: google/gemma-4-26B-A4B-it (11 Offline GRPO Round 2 rollout groups)"
   eval_command: "bash self_wsp/experiments/013_reported_repair/reproduce.sh"
   eval_data: "https://huggingface.co/datasets/segusantos/weight-space-repair-data/tree/main/eval"
-  post: ""
+  post: "https://x.com/segu_santos/status/2132383591258595752"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -90,7 +90,7 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories:
   - "https://huggingface.co/datasets/segusantos/weight-space-repair-data/resolve/main/trajectories.tar.gz"
 builds_on:
