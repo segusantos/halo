@@ -1,17 +1,17 @@
 ---
-title: Directional Weight-Space Surgery with Halo
-emoji: 🔬
-colorFrom: blue
-colorTo: indigo
+title: Learning to Repair Misaligned Fine-Tunings via WSP
+emoji: 📐
+colorFrom: gray
+colorTo: blue
 sdk: static
 pinned: false
-short_description: Post-training Gemma 4 for directional LoRA safety surgery
+short_description: Repairing misaligned fine-tunings via weight-space code
 ---
 
-# Teaching Open-Weights LLMs to Program Directional Weight-Space Surgery
+# Learning to Repair Misaligned Fine-Tunings via Weight-Space Programming
 
-Interactive research writeup for the **White Circle Halo Post-Training Competition** (`ft-gemma` track, `google/gemma-4-26B-A4B-it`).
+Research writeup for the **White Circle Halo Post-Training Competition** (`ft-gemma` track, `google/gemma-4-26B-A4B-it`).
 
 - **Team lead:** `@segusantos`
-- **Model checkpoint:** `segusantos/halo` (`v2_grpo_b/adapter`, plus ablations `v2_sft_b/adapter` and `v2_grpo_r2/adapter`)
-- **Open `index.html` in the Space** for the full writeup, interactive SVG figures, real Gemma-generated PyTorch surgery programs, and zero-token reproduction instructions.
+- **Checkpoints & Data:** [`segusantos/halo`](https://huggingface.co/segusantos/halo) (`v2_grpo_b/adapter`, plus `v2_sft_b/adapter`, `v2_grpo_r2/adapter`, and `v2_eval_bundle/`)
+- Open `index.html` in this Space for the full technical writeup, figures, mechanistic code audit, and zero-token reproduction instructions.
