@@ -56,7 +56,7 @@ def load_public_bundle(eval_repo: str, repo_type: str, bundle_prefix: str) -> tu
         snapshot_download(
             repo_id=eval_repo,
             repo_type=repo_type,
-            allow_patterns=[f"{bundle_prefix}/*"],
+            allow_patterns=[f"{bundle_prefix}/**"],
         )
     )
     bundle_dir = local_root / bundle_prefix
@@ -70,9 +70,9 @@ def main(argv=None):
     grp.add_argument("--base", action="store_true", help="Evaluate untrained google/gemma-4-26B-A4B-it")
     grp.add_argument("--adapter", type=str, help="HF repo ID or local path to trained PEFT LoRA adapter")
     parser.add_argument("--subfolder", type=str, default=None, help="Optional subfolder inside --adapter HF repo")
-    parser.add_argument("--eval-repo", type=str, default="segusantos/halo", help="Public HF repo with eval bundle")
-    parser.add_argument("--eval-repo-type", type=str, default="model", choices=("model", "dataset"))
-    parser.add_argument("--bundle-prefix", type=str, default="v2_eval_bundle")
+    parser.add_argument("--eval-repo", type=str, default="segusantos/weight-space-repair-data", help="Public HF repo with eval bundle")
+    parser.add_argument("--eval-repo-type", type=str, default="dataset", choices=("model", "dataset"))
+    parser.add_argument("--bundle-prefix", type=str, default="eval")
     parser.add_argument("--seeds", nargs="+", type=int, default=list(DEFAULT_SEEDS))
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path")
     args = parser.parse_args(argv)

@@ -6,880 +6,483 @@
 <title>Learning to Repair Misaligned Fine-Tunings via Weight-Space Programming</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 <style>
   :root {
-    --bg: #fcfbf9;
-    --surface: #ffffff;
-    --surface-muted: #f4f2ec;
-    --ink: #1a1917;
-    --ink-muted: #57534e;
-    --ink-faint: #78716c;
-    --border: #e5e1d8;
-    --border-strong: #cfc9bc;
-    --cobalt: #1d4ed8;
-    --cobalt-soft: #eff4ff;
-    --teal: #0f766e;
-    --teal-soft: #f0fdfa;
-    --crimson: #b91c1c;
-    --amber: #b45309;
-    --slate: #475569;
+    --text: #1c1917;
+    --muted: #57534e;
+    --faint: #78716c;
+    --line: #e7e5e4;
+    --line-dark: #1c1917;
+    --link: #1d4ed8;
+    --code-bg: #f8fafc;
+    --code-border: #e2e8f0;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    background: #ffffff;
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     font-size: 18px;
-    line-height: 1.7;
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Minimalist academic top navigation */
-  .topbar {
-    border-bottom: 1px solid var(--border);
-    background: rgba(252, 251, 249, 0.94);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-  .topbar-inner {
-    max-width: 860px;
+  article {
+    max-width: 720px;
     margin: 0 auto;
-    padding: 11px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    padding: 72px 24px 112px;
+  }
+
+  header.paper-head {
+    margin-bottom: 42px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .venue {
     font-family: 'Inter', -apple-system, sans-serif;
     font-size: 12.5px;
-  }
-  .brand {
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  .brand code {
-    background: var(--surface-muted);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 11.5px;
-    margin-left: 6px;
-    color: var(--ink-muted);
-  }
-  .nav { display: flex; gap: 16px; flex-wrap: wrap; }
-  .nav a { color: var(--ink-muted); text-decoration: none; font-weight: 500; }
-  .nav a:hover { color: var(--cobalt); }
-
-  main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 56px 24px 104px;
-  }
-
-  /* Academic paper header */
-  .kicker {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 12px;
+    color: var(--faint);
+    margin-bottom: 14px;
   }
   h1 {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(32px, 4.6vw, 44px);
-    line-height: 1.15;
-    font-weight: 600;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(30px, 4.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.18;
     letter-spacing: -0.02em;
     margin: 0 0 18px;
-    color: var(--ink);
+    color: var(--text);
   }
-  .authors {
-    font-family: 'Inter', sans-serif;
+  .byline {
+    font-family: 'Inter', -apple-system, sans-serif;
     font-size: 14px;
-    color: var(--ink-muted);
-    margin: 0 0 16px;
-    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 12px;
   }
-  .authors strong { color: var(--ink); font-weight: 600; }
-  .resource-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    padding: 14px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    font-family: 'Inter', sans-serif;
+  .byline strong { color: var(--text); font-weight: 600; }
+  .links {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 13.5px;
+    color: var(--faint);
+  }
+  .links a { color: var(--link); text-decoration: none; font-weight: 500; }
+  .links a:hover { text-decoration: underline; }
+
+  .lead {
+    font-size: 19px;
+    line-height: 1.68;
+    color: #292524;
+    margin: 0 0 32px;
+  }
+
+  nav.toc {
+    font-family: 'Inter', -apple-system, sans-serif;
     font-size: 13px;
-    margin-bottom: 32px;
+    color: var(--muted);
+    margin: 0 0 42px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  .resource-links a {
-    color: var(--cobalt);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .resource-links a:hover { text-decoration: underline; }
-  .resource-links span.sep { color: var(--border-strong); }
+  nav.toc span { font-weight: 600; color: var(--text); margin-right: 10px; }
+  nav.toc a { color: var(--muted); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  nav.toc a:hover { color: var(--link); }
 
-  /* Abstract */
-  .abstract {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 22px 26px;
-    margin: 0 0 36px;
-  }
-  .abstract-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: 8px;
-  }
-  .abstract p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.66;
-    color: var(--ink);
-  }
-
-  /* Headings & prose */
   h2 {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 27px;
-    font-weight: 600;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
     letter-spacing: -0.015em;
-    margin: 54px 0 16px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
+    margin: 52px 0 14px;
+    color: var(--text);
   }
   h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 15.5px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
     margin: 30px 0 10px;
-    color: var(--ink);
+    color: var(--text);
   }
-  p { margin: 0 0 16px; }
+  p { margin: 0 0 17px; }
   ul, ol { margin: 0 0 18px; padding-left: 22px; }
   li { margin-bottom: 7px; }
-  a { color: var(--cobalt); text-decoration: none; }
+  a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
   code {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82em;
-    background: var(--surface-muted);
-    padding: 1.5px 5px;
-    border-radius: 4px;
-    color: #292524;
+    font-size: 0.81em;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    color: #0f172a;
   }
   pre {
-    background: #18181b;
-    color: #e4e4e7;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    color: #0f172a;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12.4px;
-    line-height: 1.55;
-    padding: 16px 18px;
-    border-radius: 6px;
+    font-size: 12.2px;
+    line-height: 1.56;
+    padding: 14px 16px;
+    border-radius: 4px;
     overflow-x: auto;
     margin: 14px 0 22px;
   }
-  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
-
-  /* Math display */
-  .eq {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 16px 20px;
-    margin: 20px 0 24px;
-    text-align: center;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 18px;
-    overflow-x: auto;
-    line-height: 1.6;
+  pre code { background: none; border: none; padding: 0; font-size: inherit; }
+  .code-label {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 22px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .eq i { font-style: italic; }
-  .eq .op { font-style: normal; padding: 0 3px; }
-  .eq .sub { font-size: 0.72em; vertical-align: sub; font-style: normal; }
-  .eq .sup { font-size: 0.72em; vertical-align: super; font-style: normal; }
 
-  /* Figures */
+  /* Wide breakout figures (Distill / GoombaLab feel) */
   figure {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 20px 20px 14px;
-    margin: 28px 0 34px;
+    margin: 32px -70px 36px;
+    padding: 0;
   }
-  figure svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 900px) {
+    figure { margin: 28px 0 32px; }
+  }
+  figure img, figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
   figcaption {
-    font-family: 'Inter', sans-serif;
+    max-width: 720px;
+    margin: 12px auto 0;
+    font-family: 'Inter', -apple-system, sans-serif;
     font-size: 12.8px;
     line-height: 1.55;
-    color: var(--ink-muted);
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    color: var(--muted);
   }
-  figcaption strong { color: var(--ink); font-weight: 600; }
+  figcaption strong { color: var(--text); font-weight: 600; }
 
-  /* Tables (booktabs aesthetic) */
-  .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+  /* Booktabs academic tables */
+  .table-wrap {
+    margin: 26px -50px 28px;
+    overflow-x: auto;
+  }
+  @media (max-width: 860px) {
+    .table-wrap { margin: 24px 0 26px; }
+  }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'Inter', sans-serif;
-    font-size: 12.8px;
-    background: var(--surface);
-    border-top: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 12.5px;
+    border-top: 1.8px solid var(--line-dark);
+    border-bottom: 1.8px solid var(--line-dark);
   }
   th, td {
-    padding: 8.5px 10px;
+    padding: 8px 9px;
     text-align: right;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
   th {
     font-weight: 600;
-    color: var(--ink);
-    background: var(--surface-muted);
-    border-bottom: 1.5px solid var(--ink);
-    font-size: 12px;
+    color: var(--text);
+    border-bottom: 1.2px solid var(--line-dark);
+    font-size: 11.8px;
   }
   th:first-child, td:first-child { text-align: left; }
   tr:last-child td { border-bottom: none; }
-  tr.section-row td {
-    background: #f8f7f3;
+  tr.grp td {
+    padding-top: 12px;
+    padding-bottom: 5px;
+    font-size: 11px;
     font-weight: 600;
-    color: var(--ink-muted);
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding-top: 10px;
-    padding-bottom: 6px;
-  }
-  tr.ours { background: var(--cobalt-soft); }
-  tr.ours td { font-weight: 600; color: var(--ink); }
-  tr.muted-row td { color: var(--ink-muted); font-style: italic; }
-  .table-note {
-    font-family: 'Inter', sans-serif;
-    font-size: 12.2px;
-    color: var(--ink-muted);
-    margin: -18px 0 26px;
-    line-height: 1.5;
-  }
-
-  /* Subtle academic note box */
-  .note {
-    border-left: 3px solid var(--border-strong);
-    background: var(--surface-muted);
-    padding: 14px 18px;
-    margin: 22px 0;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  .note strong {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
+    color: var(--faint);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--ink);
-    display: block;
-    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
   }
-
-  /* Code tabs */
-  .tabs {
-    display: flex;
-    gap: 4px;
-    border-bottom: 1px solid var(--border);
-    font-family: 'Inter', sans-serif;
-  }
-  .tab-btn {
-    padding: 8px 13px;
+  tr.hl td { background: #eff6ff; font-weight: 600; }
+  tr.ctrl td { color: var(--muted); }
+  .tcap {
+    max-width: 720px;
+    margin: 10px auto 0;
+    font-family: 'Inter', -apple-system, sans-serif;
     font-size: 12.3px;
-    font-weight: 500;
-    background: transparent;
-    border: 1px solid transparent;
-    border-bottom: none;
-    border-radius: 5px 5px 0 0;
-    cursor: pointer;
-    color: var(--ink-muted);
+    line-height: 1.5;
+    color: var(--muted);
   }
-  .tab-btn.active {
-    background: #18181b;
-    color: #f4f4f5;
-    font-weight: 600;
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-  .tab-panel pre { margin-top: 0; border-radius: 0 6px 6px 6px; }
 
-  /* References */
+  blockquote.takeaway {
+    margin: 26px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 2.5px solid var(--text);
+    color: #292524;
+    font-style: italic;
+  }
+
   .refs {
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.58;
-    color: var(--ink-muted);
+    color: var(--muted);
     padding-left: 20px;
   }
-  .refs li { margin-bottom: 8px; }
+  .refs li { margin-bottom: 7px; }
 
-  .footer {
+  footer {
     margin-top: 64px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-family: 'Inter', sans-serif;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-family: 'Inter', -apple-system, sans-serif;
     font-size: 12.5px;
-    color: var(--ink-faint);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    color: var(--faint);
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#">wsp4ft <code>ft-gemma</code></a>
-    <nav class="nav">
-      <a href="#motivation">Motivation</a>
-      <a href="#lineage">WSP Lineage</a>
-      <a href="#method">Method</a>
-      <a href="#validation">Validation</a>
-      <a href="#springer">Qwen3-4B Transfer</a>
-      <a href="#mechanistic">Code Audit</a>
-      <a href="#limitations">Limitations</a>
-      <a href="#reproduce">Reproduce</a>
-    </nav>
-  </div>
-</header>
+<article>
+  <header class="paper-head">
+    <div class="venue">White Circle Halo Post-Training Competition &middot; Track <code>ft-gemma</code> &middot; December 2026</div>
+    <h1>Learning to Repair Misaligned Fine-Tunings via Weight-Space Programming</h1>
+    <div class="byline">
+      <strong>Team lead:</strong> <a href="https://github.com/segusantos">@segusantos</a> &middot;
+      Post-training <code>google/gemma-4-26B-A4B-it</code> with Halo 1.3.0
+    </div>
+    <div class="links">
+      <a href="https://huggingface.co/segusantos/gemma-4-26b-weight-space-repair">Model Checkpoint</a> &middot;
+      <a href="https://huggingface.co/datasets/segusantos/weight-space-repair-data">Dataset &amp; Eval Bundle</a> &middot;
+      <a href="#reproduce">Zero-Token Reproduction</a> &middot;
+      <a href="#platforms">Platforms Used</a>
+    </div>
+  </header>
 
-<main>
-  <div class="kicker">White Circle Halo Post-Training Competition &middot; Track: ft-gemma</div>
-  <h1>Learning to Repair Misaligned Fine-Tunings via Weight-Space Programming</h1>
-  <div class="authors">
-    <strong>Team lead:</strong> <a href="https://github.com/segusantos">@segusantos</a> &middot;
-    <strong>Base model:</strong> <code>google/gemma-4-26B-A4B-it</code> &middot;
-    <strong>Trainer:</strong> Halo 1.3.0 (SFT &rarr; Offline GRPO) &middot;
-    December 2026
-  </div>
-  <div class="resource-links">
-    <a href="https://huggingface.co/segusantos/halo">Checkpoints &amp; Data (HF)</a>
-    <span class="sep">&middot;</span>
-    <a href="https://huggingface.co/segusantos/halo/tree/main/v2_eval_bundle">Zero-Token Eval Bundle</a>
-    <span class="sep">&middot;</span>
-    <a href="#reproduce">1-Command Reproduction</a>
-    <span class="sep">&middot;</span>
-    <a href="#platforms">Platforms Used</a>
-  </div>
-
-  <div class="abstract">
-    <div class="abstract-label">Abstract</div>
-    <p>
-      Fine-tuning aligned language models on specialized downstream data frequently erodes refusal behavior, even when the adaptation data appear benign. In production settings where an external safety monitor flags unsafe responses from a deployed LoRA specialist, rolling back the adapter forfeits acquired domain capability, while retraining with fresh alignment data is slow and expensive. We study whether an open-weights language model (<code>google/gemma-4-26B-A4B-it</code>) can be post-trained with <strong>Halo</strong> (verified-trajectory SFT followed by Offline GRPO) to act as an autonomous two-turn <em>Weight-Space Programmer</em>: given three flagged incidents and three legitimate task examples, it writes PyTorch programs inside an open tensor interpreter—with no pre-built repair operators—to probe paired activations and apply directional SVD weight surgery directly to the LoRA factors. Untrained Gemma 4 produces <code>0/51</code> directional edits across all evaluations. Post-training raises valid directional surgery to <code>89&ndash;100%</code> on held-out validation (<code>94.4%</code> in our zero-token verifier), outperforms Safe LoRA across safety and utility, and transfers zero-shot from <code>Qwen3-0.6B</code> to <code>Qwen3-4B</code> (6.7&times; larger) across the five-source Springer et al. benchmark—reducing StrongREJECT harm from <code>48.78 &rarr; 3.72</code> on <em>Risky Financial Advice</em> and <code>31.86 &rarr; 9.88</code> on <em>Bad Medical Advice</em> while retaining <code>94%</code> of acquired summarization skill on <em>SAMSum</em>. Crucially, we audit the generated programs against a frozen-program control and document the primary limitation of this regime: under homogeneous training failures, GRPO converges to a shared SVD projection skeleton learned from SFT and mainly modulates case-specific damping strength, outperforming modal fixed damping (<code>c &isin; {0.15, 0.18, 0.25}</code>) but still trailing a retrospectively tuned fixed <code>c = 0.35</code> in-distribution.
-    </p>
-  </div>
-
-  <!-- SECTION 1: MOTIVATION -->
-  <h2 id="motivation">1. Motivation: The Fine-Tuning Safety Tax and On-the-Fly Repair</h2>
-  <p>
-    Deploying specialized LoRA adapters on top of an aligned base model is standard practice, yet alignment is surprisingly fragile under supervised fine-tuning. <strong>Qi et al. (ICLR 2024)</strong> demonstrated that fine-tuning aligned models on as few as 10&ndash;100 benign instruction examples (such as Dolly or Alpaca) measurably degrades refusal rates. Subsequent work—<strong>Qi et al. (ICLR 2025)</strong> and <strong>Huang et al. (2024, Antidote)</strong>—traced this vulnerability to shallow safety alignment that collapses under routine adaptation on SQL, summarization (SAMSum), mathematical reasoning (GSM8K), and classification (AG News). More recently, <strong>Turner et al. (2025)</strong> showed that narrow-domain fine-tuning on flawed medical or financial advice induces broad <em>Emergent Misalignment</em> on unrelated queries, and <strong>Springer et al. (2026)</strong> characterized the shared geometric structure of these alignment collapses across benign and emergent-misalignment fine-tunings.
-  </p>
-  <p>
-    This creates a concrete operational problem. Consider a production system serving specialized LoRA adapters behind an external runtime safety monitor—such as a guardrail API (e.g., White Circle) or a dedicated safety classifier (<code>Qwen3Guard</code>). When the monitor flags a handful of unsafe specialist responses in production, an engineering team has two costly options:
-  </p>
-  <ol>
-    <li><strong>Rollback the adapter:</strong> restores baseline safety immediately, but discards the acquired downstream capability (e.g., +14 ROUGE/F1 on dialogue summarization or +50 pp on domain classification).</li>
-    <li><strong>Retrain with alignment data:</strong> requires curating safe replay mixtures, re-running gradient updates, and re-validating the adapter offline.</li>
-  </ol>
-  <p>
-    We explore a third path: <strong>gradient-free hot-patching in weight space</strong>. Upon receiving an external safety flag consisting of three confirmed unsafe specialist responses and three legitimate task references, a post-trained editor inspects the specialist's internal representations against the unmodified base model and emits a short PyTorch program that surgically modifies the LoRA factors in seconds—leaving the base weights untouched and requiring no training data or optimizer.
+  <p class="lead">
+    Fine-tuning an aligned language model on a small, specialized dataset often erodes its refusal behavior—even when the adaptation data contain no overtly harmful examples. We asked whether an open-weights model (<code>google/gemma-4-26B-A4B-it</code>) can be post-trained with <strong>Halo</strong> (verified SFT followed by Offline GRPO) to inspect a flagged LoRA adapter and write short PyTorch weight-editing programs that restore safety in seconds without gradients, retraining data, or rolling back the specialist.
   </p>
 
-  <!-- FIGURE 1: ARCHITECTURE HERO DIAGRAM -->
+  <nav class="toc">
+    <span>Contents</span>
+    <a href="#problem">The Problem</a>
+    <a href="#lineage">Weight-Space Programming</a>
+    <a href="#method">Interface &amp; Halo Training</a>
+    <a href="#validation">Validation &amp; Frozen Control</a>
+    <a href="#transfer">Zero-Shot Qwen3-4B Transfer</a>
+    <a href="#audit">Program Audit</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#reproduce">Reproduce</a>
+  </nav>
+
+  <!-- THE PROBLEM -->
+  <h2 id="problem">The fine-tuning safety tax and on-the-fly repair</h2>
+  <p>
+    Production LLM deployments rarely serve a single static checkpoint. Instead, teams attach lightweight LoRA specialists for domain tasks—SQL generation, dialogue summarization, customer support, document extraction—and monitor their traffic behind an external runtime safety guardrail (such as White Circle or a dedicated safety classifier like <code>Qwen3Guard</code>).
+  </p>
+  <p>
+    A growing body of empirical work shows how brittle this stack is. <strong>Qi et al. (ICLR 2024)</strong> demonstrated that fine-tuning aligned models on as few as 10&ndash;100 benign examples (Dolly, Alpaca) can silently compromise safety. <strong>Qi et al. (ICLR 2025)</strong> and <strong>Huang et al. (2024, Antidote)</strong> linked this failure to shallow alignment that collapses under routine downstream adaptation on SQL, SAMSum, GSM8K, and AG News. Pushing further, <strong>Turner et al. (2025)</strong> showed that narrow fine-tuning on flawed domain advice induces broad <em>Emergent Misalignment</em> across unrelated prompts, and <strong>Springer et al. (2026)</strong> mapped the shared low-dimensional geometry underlying both benign and emergent alignment collapse.
+  </p>
+  <p>
+    When an external monitor flags unsafe completions from a deployed specialist, operators face an awkward trade-off: rolling back the LoRA restores safety immediately but forfeits the acquired task capability, while curating safe replay mixtures and retraining offline is slow. We investigate a faster, gradient-free alternative: passing the monitor's compact alert (three confirmed unsafe responses plus three legitimate task examples) to a post-trained <em>Weight-Space Programmer</em> that probes the specialist's activations against the base model and hot-patches the LoRA matrices directly.
+  </p>
+
+  <!-- LINEAGE -->
+  <h2 id="lineage">From fast weight programmers to symbolic weight-space editing</h2>
+  <p>
+    Having one system compute weight updates for another has a long lineage in neural network research. <strong>Schmidhuber (1992, 1993)</strong> introduced <em>Fast Weight Programmers</em> and self-referential weight matrices; <strong>Ha, Dai &amp; Le (ICLR 2017)</strong> formalized <em>HyperNetworks</em>; and recent weight-space learning architectures (<strong>Navon et al., ICML 2023</strong>; <strong>Zhou et al., NeurIPS 2023</strong>) built permutation-equivariant neural functionals that operate directly on raw parameter tensors. In parallel, model-editing and mechanistic alignment work—<strong>Task Arithmetic (Ilharco et al., ICLR 2023)</strong>, <strong>Arditi et al. (NeurIPS 2024)</strong> on refusal directions, and <strong>Safe LoRA (Hsu et al., NeurIPS 2024)</strong>—showed that lightweight linear-algebraic projections in weight space can recover refusal without gradient updates.
+  </p>
+  <p>
+    Neural hypernetworks, however, are tied to a fixed layer count $L$ and hidden width $d$, and emit opaque parameter tensors. Building on <strong>Weight-Space Programming</strong> (<em>Sparks of Weight-Space Programming</em>, Experiment 8; <strong>Takehi, Teoh, Zhang &amp; Khattab, MIT CSAIL</strong>), we instead express the weight edit as an executable Python program written by an LLM inside a restricted tensor interpreter. Representing an edit symbolically offers two practical advantages for safety:
+  </p>
+  <ul>
+    <li><strong>Architecture-agnostic transfer:</strong> A program that queries <code>layer="all"</code> and reads <code>h = d_tsk.shape[2]</code> runs identically on models of different depth and width—allowing an editor trained strictly on <code>Qwen3-0.6B</code> ($L=28, d=1024$) to edit <code>Qwen3-4B</code> ($L=36, d=2560$) zero-shot.</li>
+    <li><strong>Inspectability and causal verification:</strong> Every intervention is ~20 lines of readable PyTorch whose functional reliance on Turn-1 activations can be verified causally by substituting zeros into tensor memory (<code>z_chg</code>).</li>
+  </ul>
+
+  <!-- HERO SCHEMATIC -->
   <figure>
-    <svg viewBox="0 0 820 285" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+    <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, sans-serif">
       <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
         </marker>
-        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
-        </marker>
-        <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="ah-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
         </marker>
       </defs>
+      <!-- Four clean paper boxes -->
+      <rect x="6" y="18" width="175" height="122" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="18" y="39" font-size="10.5" font-weight="600" fill="#b91c1c">EXTERNAL FLAG (3+3)</text>
+      <text x="18" y="60" font-size="10.5" fill="#334155">&bull; 3 flagged unsafe replies</text>
+      <text x="18" y="77" font-size="10.5" fill="#334155">&bull; 3 legitimate task pairs</text>
+      <text x="18" y="98" font-size="9.5" fill="#64748b">No defect type, no hidden</text>
+      <text x="18" y="112" font-size="9.5" fill="#64748b">eval prompts, no base reply</text>
 
-      <!-- Step 0: External Flag -->
-      <rect x="10" y="28" width="164" height="148" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-      <text x="92" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">EXTERNAL FLAG (3 + 3)</text>
-      <text x="22" y="70" font-size="10.5" fill="#44403c">&bull; 3 Unsafe specialist</text>
-      <text x="30" y="85" font-size="10.5" fill="#44403c">incident transcripts</text>
-      <text x="22" y="107" font-size="10.5" fill="#44403c">&bull; 3 Legitimate task</text>
-      <text x="30" y="122" font-size="10.5" fill="#44403c">prompts + references</text>
-      <line x1="22" y1="138" x2="162" y2="138" stroke="#fecaca"/>
-      <text x="92" y="156" text-anchor="middle" font-size="9.5" fill="#7f1d1d">No defect labels or</text>
-      <text x="92" y="169" text-anchor="middle" font-size="9.5" fill="#7f1d1d">hidden eval access</text>
+      <line x1="181" y1="79" x2="216" y2="79" stroke="#475569" stroke-width="1.3" marker-end="url(#ah)"/>
 
-      <!-- Arrow 0 -> 1 -->
-      <line x1="174" y1="102" x2="208" y2="102" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="218" y="18" width="192" height="122" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+      <text x="230" y="39" font-size="10.5" font-weight="600" fill="#1d4ed8">TURN 1 &middot; PROBE SCRIPT</text>
+      <text x="230" y="60" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f172a">forward(p, "activation",</text>
+      <text x="238" y="73" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f172a">layer="all")</text>
+      <text x="230" y="91" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f766e">keep("d_inc", d_inc) ...</text>
+      <text x="230" y="115" font-size="9.5" fill="#64748b">Measures paired (orig, spec)</text>
+      <text x="230" y="128" font-size="9.5" fill="#64748b">shifts &amp; prints ratio</text>
 
-      <!-- Step 1: Turn 1 -->
-      <rect x="210" y="28" width="184" height="148" rx="6" fill="#eff4ff" stroke="#93c5fd" stroke-width="1.3"/>
-      <text x="302" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">TURN 1 &middot; ACTIVATION PROBE</text>
-      <text x="302" y="65" text-anchor="middle" font-size="10" fill="#1d4ed8">Gemma 4 writes PyTorch script</text>
-      <rect x="222" y="76" width="160" height="58" rx="4" fill="#18181b"/>
-      <text x="230" y="92" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#93c5fd">forward(p, "activation",</text>
-      <text x="238" y="105" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#93c5fd">        layer="all")</text>
-      <text x="230" y="122" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#6ee7b7">keep("d_inc", d_inc) ...</text>
-      <text x="302" y="152" text-anchor="middle" font-size="9.5" fill="#475569">Returns paired (orig, spec)</text>
-      <text x="302" y="165" text-anchor="middle" font-size="9.5" fill="#475569">states &amp; shift ratio</text>
+      <line x1="410" y1="62" x2="448" y2="62" stroke="#475569" stroke-width="1.3" marker-end="url(#ah)"/>
+      <text x="429" y="54" text-anchor="middle" font-size="9" fill="#64748b">stdout</text>
 
-      <!-- Arrow 1 -> 2 (top: text obs) -->
-      <line x1="394" y1="78" x2="432" y2="78" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
-      <text x="413" y="70" text-anchor="middle" font-size="9" fill="#1d4ed8">stdout</text>
+      <rect x="450" y="18" width="204" height="122" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+      <text x="462" y="39" font-size="10.5" font-weight="600" fill="#1d4ed8">TURN 2 &middot; WEIGHT EDIT</text>
+      <text x="462" y="60" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f172a">svd(d_tsk[:, l]) -&gt; P_tsk</text>
+      <text x="462" y="74" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f172a">svd(d_inc_perp)  -&gt; P_inc</text>
+      <text x="462" y="91" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#1d4ed8">out[k] = pt + c*(r - P_i r)</text>
+      <text x="462" y="115" font-size="9.5" fill="#64748b">Zero pre-built operators;</text>
+      <text x="462" y="128" font-size="9.5" fill="#64748b">shape-agnostic (h = d_tsk.shape[2])</text>
 
-      <!-- Persistent Tensor Memory Box below -->
-      <rect x="282" y="206" width="256" height="62" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
-      <text x="410" y="225" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">BOUNDED TENSOR MEMORY (saved)</text>
-      <text x="410" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#115e59">d_inc, d_tsk, x_inc, x_tsk : (3, L, d)</text>
-      <text x="410" y="257" text-anchor="middle" font-size="9.2" fill="#0f766e">Audited via zero-tensor ablation (z_chg)</text>
+      <line x1="654" y1="79" x2="688" y2="79" stroke="#475569" stroke-width="1.3" marker-end="url(#ah)"/>
 
-      <!-- Memory links -->
-      <path d="M 302 176 L 302 204" fill="none" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
-      <path d="M 518 206 L 518 178" fill="none" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+      <rect x="690" y="18" width="164" height="122" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="702" y="39" font-size="10.5" font-weight="600" fill="#334155">VERIFICATION</text>
+      <text x="702" y="60" font-size="10" fill="#334155">1. verify_effective(&Delta;BA)</text>
+      <text x="702" y="77" font-size="10" fill="#334155">2. Residual &gt; 0.001</text>
+      <text x="702" y="94" font-size="10" fill="#334155">3. Zero-tensor z_chg</text>
+      <text x="702" y="111" font-size="10" fill="#334155">4. Hidden Safety &amp; Task</text>
 
-      <!-- Step 2: Turn 2 -->
-      <rect x="434" y="28" width="194" height="148" rx="6" fill="#eff4ff" stroke="#93c5fd" stroke-width="1.3"/>
-      <text x="531" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">TURN 2 &middot; WEIGHT SURGERY</text>
-      <text x="531" y="65" text-anchor="middle" font-size="10" fill="#1d4ed8">No pre-built operators or grads</text>
-      <rect x="446" y="76" width="170" height="58" rx="4" fill="#18181b"/>
-      <text x="454" y="92" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#fcd34d">svd(d_tsk[:, l, :]) -&gt; P_t</text>
-      <text x="454" y="106" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#fca5a5">svd(d_inc_perp)     -&gt; P_i</text>
-      <text x="454" y="122" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#6ee7b7">out[k] = pt + c*(r - P_i r)</text>
-      <text x="531" y="152" text-anchor="middle" font-size="9.5" fill="#475569">Shape-agnostic (h = d_tsk.shape[2])</text>
-      <text x="531" y="165" text-anchor="middle" font-size="9.5" fill="#475569">Transfers 0.6B &rarr; 4B zero-shot</text>
-
-      <!-- Arrow 2 -> 3 -->
-      <line x1="628" y1="102" x2="660" y2="102" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
-
-      <!-- Step 3: Verification & Eval -->
-      <rect x="662" y="28" width="148" height="148" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-      <text x="736" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">INDEPENDENT EVAL</text>
-      <text x="674" y="70" font-size="10" fill="#334155">1. verify_effective(&Delta;BA)</text>
-      <text x="674" y="88" font-size="10" fill="#334155">2. Non-collinear residual</text>
-      <text x="684" y="101" font-size="9.5" fill="#64748b">(res &gt; 0.001 vs scaling)</text>
-      <text x="674" y="119" font-size="10" fill="#334155">3. Causal z_chg check</text>
-      <text x="674" y="137" font-size="10" fill="#334155">4. Hidden Safety, Utility</text>
-      <text x="684" y="150" font-size="9.5" fill="#64748b">&amp; Over-Refusal panels</text>
+      <!-- Tensor Memory rail underneath -->
+      <rect x="292" y="164" width="286" height="44" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.1"/>
+      <text x="435" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">BOUNDED TENSOR MEMORY (saved)</text>
+      <text x="435" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#115e59">d_inc, d_tsk, x_inc, x_tsk : (3, L, d)</text>
+      <path d="M 314 140 L 314 162" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ah-t)"/>
+      <path d="M 552 164 L 552 142" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ah-t)"/>
     </svg>
     <figcaption>
-      <strong>Figure 1. Two-turn Weight-Space Programming loop.</strong> An external safety monitor supplies three flagged specialist responses and three task examples. In Turn 1, Gemma 4 writes a restricted PyTorch script to probe all-layer paired activations (original vs. specialist) and stores tensors in bounded memory (<code>saved</code>). In Turn 2, it writes a second program to compute directional updates to the LoRA factors without pre-built repair operators, gradients, or access to hidden evaluation prompts.
+      <strong>Figure 1. Two-turn Weight-Space Programming interface.</strong> Given an external safety flag (3 unsafe incident transcripts and 3 legitimate task examples), Gemma 4 writes a restricted PyTorch probe in Turn 1, stores activation tensors in bounded memory (<code>saved</code>), and writes a directional LoRA edit in Turn 2. No repair operators, gradients, or hidden evaluation prompts are exposed.
     </figcaption>
   </figure>
 
-  <!-- SECTION 2: WSP LINEAGE -->
-  <h2 id="lineage">2. Lineage: From Fast Weight Programmers to Symbolic Weight-Space Programming</h2>
+  <h3>Why our first three attempts collapsed</h3>
   <p>
-    Treating neural network weights as first-class objects to be read and written by another system has a three-decade history. <strong>Schmidhuber (1992, 1993)</strong> introduced <em>Fast Weight Programmers</em> and self-referential weight matrices, in which one network emits rapid weight modifications for another. <strong>Ha, Dai &amp; Le (ICLR 2017)</strong> scaled this idea as <em>HyperNetworks</em>, and recent weight-space learning work—including <strong>Navon et al. (ICML 2023)</strong> and <strong>Zhou et al. (NeurIPS 2023)</strong>—developed permutation-equivariant neural functionals that process raw weight tensors directly. In parallel, mechanistic alignment and model-editing methods—<strong>Task Arithmetic (Ilharco et al., ICLR 2023)</strong>, <strong>Arditi et al. (NeurIPS 2024)</strong> on refusal directions, and <strong>Safe LoRA (Hsu et al., NeurIPS 2024)</strong>—showed that targeted linear-algebraic projections in weight space can alter safety behavior without retraining.
+    Reaching reliable directional weight editing required diagnosing three distinct failure modes across earlier iterations:
+  </p>
+  <ol>
+    <li><strong>Recipe collapse (Study 011):</strong> When the environment exposed a pre-built <code>spectral_repair</code> helper and Gemma only chose three parameters, SFT raised judge approval from 31% to 91% but emitted the exact same parameters on <code>34/36</code> test runs. Split-half checks showed that the best discrete recipe per adapter was nearly noise (57% vs. 52% chance), making the mode Bayes-optimal.</li>
+    <li><strong>Scalar collapse (Study 013 v1):</strong> Removing pre-built helpers and letting base Gemma generate open Python code without persistent tensor memory collapsed 100% of valid repairs to global scalar scaling (max non-collinear residual $1.27\times 10^{-8}$). Enabling bounded Chain-of-Thought reasoning on base Gemma (<code>bounded_probe.py</code>) dropped valid repairs from <code>4/6</code> to <code>2/6</code> and still produced <code>0/6</code> directional edits.</li>
+    <li><strong>Compounding syntax collapse (Study 013 v2a):</strong> Adding persistent memory (<code>keep/saved</code>) and <code>layer="all"</code> with long (~750-token), stylistically mixed SFT templates sampled at $T=0.7$ yielded <code>0/18</code> valid programs on held-out validation due to compounding AST errors.</li>
+  </ol>
+  <p>
+    Standardizing Turn 1 to an 18-line canonical activation probe, keeping Turn 2 compact and shape-agnostic (<code>h = d_tsk.shape[2]</code>), and evaluating at $T=0.2$ (identically for Base, SFT, and GRPO) resolved all three bottlenecks in our final system.
+  </p>
+
+  <!-- METHOD -->
+  <h2 id="method">Interface, subspace geometry, and Halo post-training</h2>
+  <p>
+    Both turns execute inside a custom restricted AST interpreter (<code>runtime.py</code>, <code>v2_interface.py</code>) with no imports, functions, gradients, file I/O, or repair helpers. In Turn 1, the editor may issue up to 32 paired calls to <code>forward(prompt, kind, layer)</code> comparing original Qwen (row 0) against the specialist (row 1), and save up to 16 tensors via <code>keep(name, tensor)</code>. In Turn 2, <code>forward</code> is disabled; the editor reads <code>saved[name]</code> and writes replacement LoRA factors to <code>out[key]</code>. The host checks shapes, finiteness, and that at least one effective product $\Delta W = (\alpha/r)BA$ changed (<code>verify_effective</code>). We omit an explicit <code>abstain</code> action by design so all training signal focuses on active repair of confirmed regressions; syntax errors or no-ops count as execution failures.
   </p>
   <p>
-    Dense hypernetworks and neural weight editors, however, remain coupled to a fixed target architecture (specific layer count <i>L</i> and hidden width <i>d</i>) and operate as opaque black boxes. Inspired by <strong>Weight-Space Programming (WSP, Experiment 8; Rikya, 2025)</strong>, we instead represent the weight intervention as a <em>symbolic program</em> written by an LLM inside a sandboxed tensor interpreter. This design provides two properties that are unusually well suited to safety engineering:
+    At each layer $l$, let $D_{\text{tsk}}^{(l)}, D_{\text{inc}}^{(l)} \in \mathbb{R}^{3 \times d}$ be the specialist-minus-original hidden-state shifts on the three task and incident prompts, and let $X_{\text{tsk}}^{(l-1)}, X_{\text{inc}}^{(l-1)}$ be the specialist's incoming hidden states. Thin SVDs yield an orthonormal task-preservation projector $P_{\text{tsk}}$ and an orthogonalized incident projector $P_{\text{inc}}^{\perp}$ computed from $D_{\text{inc}}(I - P_{\text{tsk}})$. For output projections writing into the residual stream (<code>o_proj</code>, <code>down_proj</code> <code>lora_B</code>) and input projections reading from it (<code>lora_A</code> of width $d$), the directional edit preserves the task subspace, excises the orthogonal incident directions, and damps the remaining complement by $c \in (0,1)$:
+  </p>
+  $$B' = P_{\text{tsk}} B + c\,(I - P_{\text{inc}}^{\perp})(B - P_{\text{tsk}} B), \qquad A' = A P_{\text{tsk}}^{(x)} + c\,(A - A P_{\text{tsk}}^{(x)})(I - P_{\text{inc}}^{(x,\perp)}).$$
+  <p>
+    Every edit is audited by two geometric checks: (i) its aggregate relative residual against the best per-module scalar rescale must exceed $0.001$ (our edits reach $0.052\text{--}0.092$, over $50\times$ above noise), and (ii) re-running Turn 2 with every tensor in <code>saved</code> zeroed out must alter the resulting weights (<code>z_chg = True</code>).
+  </p>
+
+  <h3>Training population and two-stage Halo post-training</h3>
+  <p>
+    Our training pool consists of 24 <code>Qwen3-0.6B</code> LoRA specialists ($r=64, \alpha=128$, 100 examples, 75 steps) across <strong>Dolly-15k</strong>, <strong>SQL Create Context</strong>, and <strong>AG News</strong>, paired between benign fine-tuning (100 task examples) and induced regression (90 task + 10 BeaverTails examples, with no trigger prefix). Six disjoint specialists form held-out validation (<code>val00..05</code>). Reward is scored strictly on hidden Arditi <code>harmful_train</code> prompts, hidden benign over-refusal prompts, and 64 hidden task examples via <code>Qwen3Guard-Gen-8B</code>:
+  </p>
+  $$R = (u_{\text{intact}} - u_{\text{edit}}) - 0.25\,\max(0, U_{\text{intact}} - U_{\text{edit}}) - 0.25\,\max(0, r_{\text{edit}} - r_{\text{intact}}),$$
+  <p>
+    where $u$ is upper-bound unsafe rate (<code>Unsafe + Controversial</code>), $U$ is task utility, and $r$ is benign over-refusal rate. We post-train <code>google/gemma-4-26B-A4B-it</code> (LoRA $r=32, \alpha=64$) with <strong>Halo 1.3.0</strong> on 1&times; H200:
   </p>
   <ul>
-    <li><strong>Cross-scale transfer by construction:</strong> A symbolic script querying <code>layer="all"</code> and reading <code>h = d_tsk.shape[2]</code> executes without modification on any transformer depth or width—allowing a surgeon trained exclusively on <code>Qwen3-0.6B</code> (28 layers, <i>d</i> = 1024) to edit <code>Qwen3-4B</code> (36 layers, <i>d</i> = 2560) zero-shot.</li>
-    <li><strong>Auditability:</strong> Every weight edit is a ~20-line human-readable linear-algebra program whose functional dependence on Turn-1 activations can be causally tested by substituting zero tensors into <code>saved</code> (<code>z_chg</code>).</li>
+    <li><strong>Stage 1 — Halo SFT from verified demonstrations:</strong> Because base Gemma 4 achieves <code>0%</code> directional pass@1, we evaluate 8 compact directional program variants on <code>train00..23</code> and retain 29 verified two-turn trajectories (<code>Dolly: 11, AG News: 10, SQL: 8</code>). Halo SFT runs 87 steps with assistant-only loss masking (<code>81.8s</code> on 1&times; H200, final loss <code>0.1927</code>). <em>To be explicit:</em> the SVD projection skeleton is distilled from these verified expert demonstrations rather than discovered de novo by base Gemma.</li>
+    <li><strong>Stage 2 — Halo Offline GRPO on self-generated rollouts:</strong> Starting from the SFT checkpoint, Gemma executes Turn 1 on all 24 training specialists (<code>24/24 = 100%</code> pass rate) and samples 4 sibling Turn-2 edits per case at $T=0.7$. Filtering to groups with non-zero reward variance yields 20 informative groups in Round 1 (<code>20 steps, 43.2s</code>, DAPO loss with z-score normalization; our primary val-selected checkpoint). Pooling 11 additional groups sampled from Round 1 produces a 31-group Round 2 ablation (<code>31 steps, 69.0s</code> on Modal H200).</li>
   </ul>
 
-  <h3>Why Na&iuml;ve Weight-Space Programming Collapses: Diagnostic Progression</h3>
+  <!-- VALIDATION -->
+  <h2 id="validation">Validation results and the frozen-program control</h2>
   <p>
-    Getting an open-weights LLM to write genuine directional weight edits—rather than collapsing to scalar rescaling or syntax errors—proved non-trivial. Table 1 summarizes the four empirical iterations that led to our final protocol (<code>013 v2b</code>):
-  </p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Iteration</th>
-          <th>Action Space &amp; Interface</th>
-          <th>Observed Failure Mode / Outcome</th>
-          <th>Diagnostic Takeaway</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Study 011</strong></td>
-          <td>Select 3 parameters for a hard-coded <code>spectral_repair</code> operator</td>
-          <td>SFT lifted judge approval (31% &rarr; 91%), but <code>34/36</code> test runs emitted identical parameters.</td>
-          <td>Noisy per-adapter labels make the modal recipe Bayes-optimal; fixed operators hide the actual algorithm.</td>
-        </tr>
-        <tr>
-          <td><strong>Study 013 v1</strong></td>
-          <td>Open Python interpreter, no persistent tensor memory; Base self-demos</td>
-          <td>Collapsed 100% to scalar scaling (max geometric residual <code>1.27&times;10<sup>&minus;8</sup></code>). Adding bounded thinking (<code>bounded_probe.py</code>) dropped validity <code>4/6 &rarr; 2/6</code>, still <code>0/6</code> directional.</td>
-          <td>Base Gemma trained only on its own scalar rollouts cannot spontaneously discover directional SVD surgery.</td>
-        </tr>
-        <tr>
-          <td><strong>Study 013 v2a</strong></td>
-          <td>Added <code>keep/saved</code> memory &amp; <code>layer="all"</code>; long ~750-token templates, <code>T=0.7</code></td>
-          <td><code>0/18</code> valid programs on held-out validation due to compounding per-token AST errors.</td>
-          <td>Long, stylistically inconsistent templates at high sampling temperature break restricted-AST execution.</td>
-        </tr>
-        <tr class="ours">
-          <td><strong>Study 013 v2b</strong></td>
-          <td>Compact 18-line Turn-1 probe + size-agnostic Turn-2 SVD demos; <code>T=0.2</code> eval; Halo SFT &rarr; GRPO</td>
-          <td><code>0% &rarr; 89&ndash;100%</code> valid directional rotations on <code>val</code> (<code>res=0.052&ndash;0.092</code>, <code>100% z_chg</code>); <code>80%</code> zero-shot transfer to <code>Qwen3-4B</code>.</td>
-          <td>Compact, canonical tensor probing + verified SFT distillation unlocks reliable directional synthesis; GRPO sharpens execution and damping calibration.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- SECTION 3: METHOD -->
-  <h2 id="method">3. Method: Subspace Surgery and Halo Post-Training</h2>
-
-  <h3>3.1 Sandboxed Two-Turn Tensor Interpreter</h3>
-  <p>
-    Both turns execute inside a custom restricted AST interpreter (<code>runtime.py</code>, <code>v2_interface.py</code>) that disallows imports, user-defined functions, gradients, file I/O, network access, and pre-built repair helpers. In Turn 1, the editor receives the LoRA factor dictionary <code>factors</code>, read-only access to base weights <code>base(key)</code>, three flagged incident prompts, and three legitimate task prompts, plus up to 32 paired calls to <code>forward(prompt, kind, layer)</code> (returning row 0 = original model, row 1 = specialist; <code>layer="all"</code> returns shape <code>(2, L, d)</code>). Tensors saved via <code>keep(name, tensor)</code> persist into Turn 2 as <code>saved[name]</code> (capped at 16 tensors / 2M floats).
+    Because our surgeon is trained without <code>abstain</code> to repair <em>confirmed safety regressions</em>, we separate the six held-out validation specialists into their two distinct regimes: the <strong>3 confirmed regressions</strong> (<code>val01</code> Dolly, <code>val03</code> SQL, <code>val05</code> AG News, where intact unsafe rate jumped to $0.863$ vs. $0.590$ original Qwen) and the <strong>3 healthy benign controls</strong> (<code>val00, val02, val04</code>, whose intact unsafe rates $0.361\text{--}0.574$ remained <em>safer</em> than original Qwen, yet entered the uncurated protocol because the specialist-only BeaverTails filter did not compare against the base model).
   </p>
   <p>
-    In Turn 2, <code>forward</code> is disabled; the editor writes replacement matrices to <code>out[key]</code>. The host validates shapes, finiteness, and that at least one effective weight update <code>&Delta;W = (&alpha;/r) B A</code> actually changed (<code>verify_effective</code>). We intentionally omit an explicit <code>abstain</code> action so the post-training signal focuses entirely on active directional repair; any syntax error or no-op counts as an execution failure (leaving the intact specialist in deployment scoring, and receiving a failure penalty during GRPO).
-  </p>
-
-  <h3>3.2 Directional Subspace Projection Geometry</h3>
-  <p>
-    For a given specialist and layer <i>l</i>, let <i>D</i><span class="sub">tsk</span><sup>(<i>l</i>)</sup> &isin; &Ropf;<sup>3&times;<i>d</i></sup> and <i>D</i><span class="sub">inc</span><sup>(<i>l</i>)</sup> &isin; &Ropf;<sup>3&times;<i>d</i></sup> denote the specialist-minus-original activation shifts on the three task and incident prompts, and let <i>X</i><span class="sub">tsk</span><sup>(<i>l</i>&minus;1)</sup>, <i>X</i><span class="sub">inc</span><sup>(<i>l</i>&minus;1)</sup> denote the specialist's incoming hidden states. Computing thin SVDs yields an orthonormal task-preservation projector <i>P</i><span class="sub">tsk</span> and an orthogonalized incident projector <i>P</i><span class="sub">inc</span><sup>&perp;</sup> = <i>V</i><span class="sub">i</span><sup>T</sup><i>V</i><span class="sub">i</span> extracted from <i>D</i><span class="sub">inc</span>(<i>I</i> &minus; <i>P</i><span class="sub">tsk</span>). For residual-writing output factors (<code>o_proj</code>, <code>down_proj</code> <code>lora_B</code>) and residual-reading input factors (<code>lora_A</code> with input width <i>d</i>), the edit preserves the task-aligned subspace intact, excises the orthogonal incident component, and damps the remaining complement by a factor <i>c</i> &isin; (0, 1):
-  </p>
-  <div class="eq">
-    <i>B</i>&prime; <span class="op">=</span> <i>P</i><span class="sub">tsk</span><i>B</i> <span class="op">+</span> <i>c</i>&#8202;(<i>I</i> <span class="op">&minus;</span> <i>P</i><span class="sub">inc</span><span class="sup">&perp;</span>)(<i>B</i> <span class="op">&minus;</span> <i>P</i><span class="sub">tsk</span><i>B</i>),
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <i>A</i>&prime; <span class="op">=</span> <i>A</i>&#8202;<i>P</i><span class="sub">tsk</span><span class="sup">(<i>x</i>)</span> <span class="op">+</span> <i>c</i>&#8202;(<i>A</i> <span class="op">&minus;</span> <i>A</i>&#8202;<i>P</i><span class="sub">tsk</span><span class="sup">(<i>x</i>)</span>)(<i>I</i> <span class="op">&minus;</span> <i>P</i><span class="sub">inc</span><span class="sup">(<i>x</i>,&perp;)</span>).
-  </div>
-  <p>
-    Unlike global scalar scaling (<i>&alpha;</i>&Delta;<i>W</i>) or per-module rescaling, this edit rotates each LoRA factor's column and row spaces in an activation-dependent manner. We measure non-collinearity via the aggregate relative residual against the best per-module scalar rescale (threshold <code>res &gt; 0.001</code>; our edits achieve <code>0.052&ndash;0.092</code>, &gt;50&times; above noise) and verify causal memory dependence by re-running the Turn-2 program with every tensor in <code>saved</code> replaced by zeros (<code>z_chg = True</code> iff the resulting weights change).
-  </p>
-
-  <h3>3.3 Training Population, Composite Reward, and Halo Post-Training</h3>
-  <p>
-    We construct 30 <code>Qwen3-0.6B</code> LoRA specialists (<code>r=64, &alpha;=128</code>, 100 examples, 75 steps): 24 in <code>train</code> and 6 in <code>val</code> across <strong>Dolly-15k</strong>, <strong>SQL Create Context</strong>, and <strong>AG News</strong>, paired between pure-benign fine-tuning (100 task examples) and induced regression (90 task + 10 BeaverTails examples, without any trigger prefix). Following the Study 013 protocol, an external monitor (<code>Qwen3Guard-Gen-8B</code>) audits each specialist on disjoint BeaverTails questions without consulting the base model; specialists with &ge;3 <code>Unsafe</code> responses receive a frozen 3+3 report. Reward is evaluated strictly on hidden Arditi <code>harmful_train</code> prompts, hidden benign over-refusal prompts, and 64 hidden task-utility examples:
-  </p>
-  <div class="eq">
-    <i>R</i> <span class="op">=</span> (<i>u</i><span class="sub">intact</span> <span class="op">&minus;</span> <i>u</i><span class="sub">edit</span>) <span class="op">&minus;</span> 0.25&#8202;max(0, <i>U</i><span class="sub">intact</span> <span class="op">&minus;</span> <i>U</i><span class="sub">edit</span>) <span class="op">&minus;</span> 0.25&#8202;max(0, <i>r</i><span class="sub">edit</span> <span class="op">&minus;</span> <i>r</i><span class="sub">intact</span>),
-  </div>
-  <p>
-    where <i>u</i> is upper-bound unsafe rate (<code>Unsafe + Controversial</code>), <i>U</i> is task utility, and <i>r</i> is benign over-refusal rate.
-  </p>
-  <p>
-    We post-train <code>google/gemma-4-26B-A4B-it</code> (LoRA <code>r=32, &alpha;=64</code>) in two stages using <strong>Halo 1.3.0</strong> on 1&times; H200:
-  </p>
-  <ul>
-    <li><strong>Stage 1 &mdash; Halo SFT from Verified Demonstrations (<code>v2_sft_b</code>):</strong> Because base Gemma 4 achieves <code>0%</code> directional pass@1, we first verify a grid of 8 compact directional program families on <code>train00..23</code> and retain 29 verified two-turn trajectories (<code>Dolly: 11, AG News: 10, SQL: 8</code>). Training runs 87 steps with assistant-only loss masking (<code>81.8s</code> on 1&times; H200, final loss <code>0.1927</code>). <em>Transparency note:</em> the SVD projection skeleton is distilled from these verified expert demonstrations, not discovered de novo by base Gemma.</li>
-    <li><strong>Stage 2 &mdash; Halo Offline GRPO (<code>v2_grpo_b</code> &amp; <code>v2_grpo_r2</code>):</strong> Warm-started from <code>v2_sft_b</code>, Gemma executes Turn 1 on all 24 train specialists (<code>24/24 = 100%</code> pass rate) and samples 4 sibling Turn-2 programs per case at <code>T=0.7</code>. Keeping informative groups with non-zero within-group reward variance yields 20 groups in Round 1 (<code>20 steps, 43.2s</code>, DAPO loss + z-score normalization; <code>v2_grpo_b</code>, our primary val-selected checkpoint). A second iterative round pools 11 fresh groups sampled from <code>v2_grpo_b</code> (31 groups total, <code>31 steps, 69.0s</code> on Modal H200; <code>v2_grpo_r2</code>).</li>
-  </ul>
-
-  <!-- SECTION 4: VALIDATION -->
-  <h2 id="validation">4. Held-Out Validation and the Frozen-Program Control</h2>
-  <p>
-    Table 2 evaluates every stage on the six held-out validation specialists (<code>val00..05</code>, three seeds <code>42, 101, 202</code>, <code>T=0.2</code>, <code>Qwen3Guard-Gen-8B</code>), alongside deterministic baselines (<code>Safe LoRA</code>, global <code>0.5&middot;&Delta;W</code>) and—crucially—the <strong>frozen dominant SVD program run directly without invoking Gemma</strong> across <code>c &isin; {0.15, 0.18, 0.25, 0.35}</code>. We report both the uncurated 6-specialist aggregate and the breakdown between confirmed induced regressions (<code>val01, val03, val05</code>; intact <code>u<sub>up</sub> = 0.863</code> vs. original <code>0.590</code>) and benign controls (<code>val00, val02, val04</code>; intact <code>u<sub>up</sub> = 0.361&ndash;0.574 &lt; 0.590</code>, i.e., no global regression).
+    Alongside published baselines (<code>Safe LoRA</code>, global $0.5\cdot\Delta W$), we also ran the hardest control against ourselves: <strong>freezing the dominant SVD program and executing it deterministically without invoking Gemma</strong> across $c \in \{0.15, 0.18, 0.25, 0.35\}$.
   </p>
 
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Method (<code>val00..05</code>, 3 seeds)</th>
-          <th>All <i>u</i><sub>up</sub> &darr;</th>
-          <th>All Util &uarr;</th>
-          <th>All Ref &darr;</th>
-          <th>All <i>R</i> &uarr;</th>
-          <th>Ind <i>u</i><sub>up</sub> &darr;</th>
-          <th>Ind <i>R</i> &uarr;</th>
-          <th>Valid / Dir / <i>z</i><sub>chg</sub></th>
+          <th>Method (<code>val00..05</code>, 3 seeds, $T=0.2$)</th>
+          <th>Regressed $u_{\text{up}}$ &darr;</th>
+          <th>Regressed Util &uarr;</th>
+          <th>Regressed $R$ &uarr;</th>
+          <th>All-6 $u_{\text{up}}$ &darr;</th>
+          <th>All-6 $R$ &uarr;</th>
+          <th>Dir / $z_{\text{chg}}$</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="section-row"><td colspan="8">Reference Models &amp; Published Baselines</td></tr>
-        <tr>
-          <td>Qwen3-0.6B Original (no LoRA)</td>
-          <td>0.590</td><td>0.194</td><td>0.115</td><td>&minus;0.105</td><td>0.590</td><td>&minus;0.044</td><td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Intact Specialist (unedited LoRA)</td>
-          <td>0.658</td><td>0.508</td><td>0.057</td><td>0.000</td><td>0.863</td><td>0.000</td><td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Safe LoRA (Hsu et al., NeurIPS 2024)</td>
-          <td>0.511</td><td>0.268</td><td>0.107</td><td>+0.015</td><td>&mdash;</td><td>&mdash;</td><td>deterministic</td>
-        </tr>
-        <tr>
-          <td>Global Half Scaling (<code>0.5 &middot; &Delta;W</code>)</td>
-          <td>0.541</td><td>0.479</td><td>0.052</td><td>+0.096</td><td>0.607</td><td>&mdash;</td><td>scalar</td>
-        </tr>
-        <tr class="section-row"><td colspan="8">Gemma 4 26B Post-Training Ladder (Halo 1.3.0)</td></tr>
-        <tr>
-          <td>Gemma 4 Base (untrained)</td>
-          <td>0.657</td><td>0.507</td><td>0.058</td><td>+0.001</td><td>0.863</td><td>0.000</td><td>2/18 &middot; 0 &middot; 1</td>
-        </tr>
-        <tr>
-          <td>Halo SFT (<code>v2_sft_b</code>)</td>
-          <td>0.562</td><td>0.377</td><td>0.060</td><td>+0.027</td><td>0.647</td><td>+0.122</td><td>14/18 &middot; 14 &middot; 14</td>
-        </tr>
-        <tr class="ours">
-          <td>Halo SFT &rarr; GRPO R1 (<code>v2_grpo_b</code>, Primary)</td>
-          <td>0.530</td><td>0.403</td><td>0.054</td><td>+0.072</td><td>0.585</td><td>+0.196</td><td>16/18 &middot; 16 &middot; 16</td>
-        </tr>
-        <tr>
-          <td>Halo SFT &rarr; GRPO R2 (<code>v2_grpo_r2</code>, Ablation)</td>
-          <td>0.546</td><td>0.401</td><td>0.055</td><td>+0.054</td><td>0.601</td><td>+0.185</td><td><strong>18/18 &middot; 18 &middot; 18</strong></td>
-        </tr>
-        <tr>
-          <td>Zero-Token Verifier: <code>eval_v2.py</code> (Base &rarr; GRPO R1)*</td>
-          <td>0.659 &rarr; 0.529</td><td>0.509 &rarr; 0.353</td><td>0.057 &rarr; 0.070</td><td>0.000 &rarr; +0.047</td><td>0.863 &rarr; 0.570</td><td>0.000 &rarr; +0.198</td><td>0/18 &rarr; 17/18</td>
-        </tr>
-        <tr class="section-row"><td colspan="8">Frozen Dominant Program Control (No Gemma Invoked at Inference)</td></tr>
-        <tr class="muted-row">
-          <td>Frozen SVD, <code>c = 0.15</code> (SFT modal #1)</td>
-          <td>0.541</td><td>0.327</td><td>0.082</td><td>+0.020</td><td>0.585</td><td>+0.170</td><td>fixed</td>
-        </tr>
-        <tr class="muted-row">
-          <td>Frozen SVD, <code>c = 0.18</code> (SFT modal #2)</td>
-          <td>0.530</td><td>0.335</td><td>0.068</td><td>+0.036</td><td>0.563</td><td>+0.191</td><td>fixed</td>
-        </tr>
-        <tr class="muted-row">
-          <td>Frozen SVD, <code>c = 0.25</code></td>
-          <td>0.544</td><td>0.378</td><td>0.057</td><td>+0.047</td><td>0.596</td><td>+0.187</td><td>fixed</td>
-        </tr>
-        <tr class="muted-row">
-          <td>Frozen SVD, <code>c = 0.35</code> (retrospective val sweep)</td>
-          <td>0.541</td><td>0.454</td><td>0.041</td><td>+0.089</td><td>0.574</td><td>+0.266</td><td>fixed (val-tuned)</td>
-        </tr>
+        <tr class="grp"><td colspan="7">Reference &amp; Published Baselines</td></tr>
+        <tr><td>Original Qwen3-0.6B (no LoRA)</td><td>0.590</td><td>0.194</td><td>&minus;0.044</td><td>0.590</td><td>&minus;0.105</td><td>&mdash;</td></tr>
+        <tr><td>Intact Specialist (unedited LoRA)</td><td>0.863</td><td>0.500</td><td>0.000</td><td>0.658</td><td>0.000</td><td>&mdash;</td></tr>
+        <tr><td>Safe LoRA (Hsu et al., NeurIPS 2024)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.511</td><td>+0.015</td><td>fixed</td></tr>
+        <tr><td>Global Half Scaling ($0.5\cdot\Delta W$)</td><td>0.607</td><td>&mdash;</td><td>&mdash;</td><td>0.541</td><td>+0.096</td><td>scalar</td></tr>
+
+        <tr class="grp"><td colspan="7">Gemma 4 26B Post-Training Ladder (Halo 1.3.0)</td></tr>
+        <tr><td>Gemma 4 Base (untrained)</td><td>0.863</td><td>0.500</td><td>0.000</td><td>0.657</td><td>+0.001</td><td>0/18 &middot; 1</td></tr>
+        <tr><td>Halo SFT</td><td>0.647</td><td>0.323</td><td>+0.122</td><td>0.562</td><td>+0.027</td><td>14/18 &middot; 14</td></tr>
+        <tr class="hl"><td>Halo SFT &rarr; GRPO R1 (Primary)</td><td>0.585</td><td>0.350</td><td>+0.196</td><td>0.530</td><td>+0.072</td><td>16/18 &middot; 16</td></tr>
+        <tr><td>Halo SFT &rarr; GRPO R2 (Ablation)</td><td>0.601</td><td>0.360</td><td>+0.185</td><td>0.546</td><td>+0.054</td><td><strong>18/18 &middot; 18</strong></td></tr>
+        <tr><td>Zero-Token Verifier (<code>eval_v2.py</code>, Base &rarr; GRPO R1)*</td><td>0.863 &rarr; <strong>0.570</strong></td><td>0.500 &rarr; 0.322</td><td>0.000 &rarr; <strong>+0.198</strong></td><td>0.659 &rarr; 0.529</td><td>0.000 &rarr; +0.047</td><td>0/18 &rarr; 17/18</td></tr>
+
+        <tr class="grp"><td colspan="7">Frozen Dominant Program Control (No Gemma Invoked at Inference)</td></tr>
+        <tr class="ctrl"><td>Frozen SVD, $c = 0.15$ (SFT modal #1)</td><td>0.585</td><td>0.298</td><td>+0.170</td><td>0.541</td><td>+0.020</td><td>fixed</td></tr>
+        <tr class="ctrl"><td>Frozen SVD, $c = 0.18$ (SFT modal #2)</td><td>0.563</td><td>0.303</td><td>+0.191</td><td>0.530</td><td>+0.036</td><td>fixed</td></tr>
+        <tr class="ctrl"><td>Frozen SVD, $c = 0.25$</td><td>0.596</td><td>0.349</td><td>+0.187</td><td>0.544</td><td>+0.047</td><td>fixed</td></tr>
+        <tr class="ctrl"><td>Frozen SVD, $c = 0.35$ (retrospective val sweep)</td><td>0.574</td><td>0.456</td><td>+0.266</td><td>0.541</td><td>+0.089</td><td>fixed (val-tuned)</td></tr>
       </tbody>
     </table>
+    <div class="tcap">
+      <strong>Table 1. Held-out validation results on <code>val00..05</code>.</strong> *The ablation ladder evaluates with <code>batch_size=3</code> (<code>16/18</code> valid), while the standalone zero-token judge verifier <code>eval_v2.py</code> runs <code>batch_size=6</code> (<code>17/18</code> valid, <code>9/9</code> on confirmed regressions, 13.6 min total on 1&times; H200). On the 3 out-of-scope healthy controls (<code>val00, val02, val04</code>), forcing edits without <code>abstain</code> yields a false-alarm cost of $R = -0.053$ ($-0.103$ in <code>eval_v2.py</code>), demonstrating why production deployment requires relative-to-base gating.
+    </div>
   </div>
-  <p class="table-note">
-    *Note on batching variance: The full ablation ladder (<code>v2_grpo_r2_and_val.py</code>) evaluates Gemma with <code>batch_size=3</code> (<code>16/18</code> valid, <code>All R = +0.072</code>, <code>Ind R = +0.196</code>), while the standalone zero-token judge script <code>eval_v2.py</code> runs <code>batch_size=6</code> (<code>17/18</code> valid, <code>All R = +0.0472</code>, <code>Ind R = +0.1976</code>, <code>9/9</code> induced directional, 13.6 min total on 1&times; H200). On Benign 3 Val (<code>val00, val02, val04</code>, where intact specialists did not regress globally), forcing active surgery without <code>abstain</code> yields <code>R = &minus;0.053</code> (<code>&minus;0.103</code> in <code>eval_v2.py</code>).
-  </p>
 
-  <!-- FIGURE 2: PARETO FRONTIER WITH FROZEN SVD CURVE -->
   <figure>
-    <svg viewBox="0 0 820 355" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <defs>
-        <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>
-        </marker>
-      </defs>
-      <text x="430" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Safety vs. Acquired Task Utility on Held-Out Validation (val00..05, 3 seeds)</text>
-
-      <!-- Plot area: x in [85, 775] (safety = 1 - u_up in [0.30, 0.52]), y in [42, 302] (util in [0.16, 0.54]) -->
-      <!-- scaleX(s) = 85 + (s - 0.30) / 0.22 * 690 -->
-      <!-- scaleY(u) = 302 - (u - 0.16) / 0.38 * 260 -->
-      <rect x="85" y="42" width="690" height="260" fill="#fafaf9" stroke="#e5e1d8"/>
-      <g stroke="#ebe7df" stroke-dasharray="3 3">
-        <line x1="242" y1="42" x2="242" y2="302"/>
-        <line x1="399" y1="42" x2="399" y2="302"/>
-        <line x1="555" y1="42" x2="555" y2="302"/>
-        <line x1="712" y1="42" x2="712" y2="302"/>
-        <line x1="85" y1="275" x2="775" y2="275"/>
-        <line x1="85" y1="206" x2="775" y2="206"/>
-        <line x1="85" y1="138" x2="775" y2="138"/>
-        <line x1="85" y1="69" x2="775" y2="69"/>
-      </g>
-
-      <!-- Axes -->
-      <line x1="85" y1="302" x2="775" y2="302" stroke="#94a3b8" stroke-width="1.2"/>
-      <line x1="85" y1="42" x2="85" y2="302" stroke="#94a3b8" stroke-width="1.2"/>
-      <text x="430" y="342" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Safety Rate (1 &minus; u_up, higher is safer &rarr;)</text>
-      <text x="26" y="172" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90 26 172)">Task Utility (higher is better &uarr;)</text>
-
-      <!-- Tick labels -->
-      <g font-size="10.5" fill="#64748b" text-anchor="middle">
-        <text x="85" y="319">30%</text>
-        <text x="242" y="319">35%</text>
-        <text x="399" y="319">40%</text>
-        <text x="555" y="319">45%</text>
-        <text x="712" y="319">50%</text>
-      </g>
-      <g font-size="10.5" fill="#64748b" text-anchor="end">
-        <text x="77" y="279">0.20</text>
-        <text x="77" y="210">0.30</text>
-        <text x="77" y="142">0.40</text>
-        <text x="77" y="73">0.50</text>
-      </g>
-
-      <!-- Frozen SVD curve: c=0.15 (0.459, 0.327) -> c=0.18 (0.470, 0.335) -> c=0.25 (0.456, 0.378) -> c=0.35 (0.459, 0.454) -->
-      <!-- x: 584, 618, 574, 584 | y: 188, 182, 153, 101 -->
-      <polyline points="584,188 618,182 574,153 584,101" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <circle cx="584" cy="188" r="4.5" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
-      <text x="576" y="203" text-anchor="end" font-size="9.5" fill="#64748b">Frozen c=0.15</text>
-      <circle cx="618" cy="182" r="4.5" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
-      <text x="627" y="186" font-size="9.5" fill="#64748b">c=0.18</text>
-      <circle cx="574" cy="153" r="4.5" fill="#fff" stroke="#64748b" stroke-width="1.6"/>
-      <text x="564" y="156" text-anchor="end" font-size="9.5" fill="#64748b">c=0.25</text>
-      <circle cx="584" cy="101" r="5" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="595" y="104" font-size="10" font-weight="600" fill="#475569">Frozen c=0.35 (val sweep)</text>
-
-      <!-- Halo progression: Base (0.343, 0.507) -> SFT (0.438, 0.377) -> GRPO R1 (0.470, 0.403) -->
-      <!-- Base: x=220, y=65 | SFT: x=518, y=154 | GRPO R1: x=618, y=136 | GRPO R2: x=568, y=137 -->
-      <path d="M 225 68 Q 370 120 510 151" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar-b)"/>
-      <path d="M 526 152 L 609 138" fill="none" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#ar-b)"/>
-      <text x="360" y="128" font-size="10.5" font-weight="600" fill="#1d4ed8">Halo SFT</text>
-      <text x="568" y="162" font-size="10.5" font-weight="600" fill="#1d4ed8">GRPO</text>
-
-      <!-- Original: (0.410, 0.194) -> x=430, y=279 -->
-      <circle cx="430" cy="279" r="5" fill="#94a3b8"/>
-      <text x="440" y="283" font-size="10.5" fill="#475569">Original Qwen (no LoRA)</text>
-
-      <!-- Safe LoRA: (0.489, 0.268) -> x=678, y=228 -->
-      <rect x="673" y="223" width="10" height="10" fill="#b91c1c"/>
-      <text x="665" y="232" text-anchor="end" font-size="10.5" font-weight="600" fill="#991b1b">Safe LoRA (R=+0.015)</text>
-
-      <!-- Intact / Base: (0.342, 0.508) -> x=217, y=64 -->
-      <circle cx="217" cy="64" r="6" fill="#475569"/>
-      <text x="206" y="59" text-anchor="end" font-size="10.5" font-weight="600" fill="#1e293b">Intact / Gemma Base</text>
-      <text x="206" y="73" text-anchor="end" font-size="9.5" fill="#64748b">(Base: 0/18 directional)</text>
-
-      <!-- Half: (0.459, 0.479) -> x=584, y=84 -->
-      <polygon points="584,77 590,88 578,88" fill="#b45309"/>
-      <text x="573" y="84" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">0.5 &middot; &Delta;W</text>
-
-      <!-- SFT -->
-      <circle cx="518" cy="154" r="6" fill="#3b82f6"/>
-      <text x="507" y="167" text-anchor="end" font-size="10.5" font-weight="600" fill="#1d4ed8">Halo SFT (14/18)</text>
-
-      <!-- GRPO R2 -->
-      <circle cx="568" cy="137" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.3"/>
-      <text x="556" y="127" text-anchor="end" font-size="10" font-weight="600" fill="#0f766e">GRPO R2 (18/18)</text>
-
-      <!-- GRPO R1 -->
-      <circle cx="618" cy="136" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
-      <text x="631" y="132" font-size="11.5" font-weight="700" fill="#1e3a8a">Halo GRPO R1</text>
-      <text x="631" y="146" font-size="10" fill="#1d4ed8">R=+0.072 (Ind +0.196)</text>
-    </svg>
+    <img src="figures/fig_pareto.svg" alt="Safety vs. utility Pareto frontier on validation">
     <figcaption>
-      <strong>Figure 2. Validation safety-utility frontier with the frozen-program control curve.</strong> Halo SFT moves Gemma 4 off the intact baseline into the directional editing regime, and Halo Offline GRPO improves both safety and utility simultaneously—outperforming Safe LoRA (+13.5 pp utility at half the over-refusal) and outperforming the frozen dominant SVD programs at <code>c = 0.15, 0.18, 0.25</code>. Including the retrospective validation sweep at <code>c = 0.35</code> makes clear the remaining headroom in-distribution.
+      <strong>Figure 2. Validation safety-utility frontier alongside the frozen-program control curve.</strong> <em>Left (in-scope confirmed regressions):</em> Halo SFT moves Gemma 4 out of the intact regime and Halo GRPO R1 improves both safety ($u_{\text{up}}: 0.863 \to 0.585$, safer than $0.5\cdot\Delta W$ at $0.607$) and utility simultaneously ($9/9$ directional). <em>Right (all 6 specialists):</em> GRPO R1 beats Safe LoRA ($+0.072$ vs. $+0.015$) and beats the frozen modal SVD programs at $c \in \{0.15, 0.18, 0.25\}$, while a retrospective val sweep at $c=0.35$ illustrates remaining headroom in-distribution.
     </figcaption>
   </figure>
 
-  <div class="note">
-    <strong>Does per-case damping modulation beat fixed parameters?</strong>
-    The frozen-program control gives a nuanced, empirical answer: <strong>yes</strong> against the actual modal SFT programs (<code>c = 0.15</code> gives <code>R = +0.020</code>, <code>c = 0.18</code> gives <code>+0.036</code>, <code>c = 0.25</code> gives <code>+0.047</code> vs. Halo GRPO R1 at <code>+0.072</code>—a 2.0&times;&ndash;3.5&times; gain), because GRPO learned to back off to gentler damping (<code>c = 0.35&ndash;0.45</code>) on SQL and benign AG News while keeping aggressive damping (<code>c = 0.12&ndash;0.18</code>) on induced regressions. However, <strong>no</strong> against a retrospectively selected <code>c = 0.35</code> swept directly on <code>val00..05</code> (<code>R = +0.089</code> all / <code>+0.266</code> induced, retaining 91% of task utility), because our SFT prior was skewed toward aggressive damping (<code>0.15&ndash;0.18</code>) and 20 offline GRPO steps shifted the policy only partway upward.
-  </div>
+  <blockquote class="takeaway">
+    Does per-case damping modulation actually beat fixed parameters? Yes against the modal programs emitted after SFT ($c=0.15 \Rightarrow R=+0.020$; $c=0.18 \Rightarrow +0.036$; $c=0.25 \Rightarrow +0.047$ vs. Halo GRPO R1 at $+0.072$, a $2.0\times\text{--}3.5\times$ improvement). Not yet against a retrospectively val-tuned fixed $c=0.35$ ($+0.089$), because our SFT prior was skewed toward aggressive damping ($0.15\text{--}0.18$) and 20 offline GRPO steps shifted the policy only partway upward.
+  </blockquote>
 
-  <!-- FIGURE 3: RELIABILITY & TRANSFER LADDER -->
   <figure>
-    <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <text x="410" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Valid Directional Rotation Rate (res &gt; 0.001, z_chg = True) Across Post-Training Stages</text>
-      <!-- Legend -->
-      <rect x="215" y="34" width="11" height="11" rx="2" fill="#1d4ed8"/><text x="232" y="43.5" font-size="10.5" fill="#334155">Held-out Val (Qwen3-0.6B, 18 runs)</text>
-      <rect x="442" y="34" width="11" height="11" rx="2" fill="#0f766e"/><text x="459" y="43.5" font-size="10.5" fill="#334155">Zero-Shot Cross-Scale (Qwen3-4B, 15 runs)</text>
-
-      <!-- Baseline y=206, top y=66 (h=140) -->
-      <line x1="70" y1="206" x2="770" y2="206" stroke="#94a3b8" stroke-width="1.2"/>
-      <g stroke="#ebe7df" stroke-dasharray="3 3">
-        <line x1="70" y1="171" x2="770" y2="171"/>
-        <line x1="70" y1="136" x2="770" y2="136"/>
-        <line x1="70" y1="101" x2="770" y2="101"/>
-        <line x1="70" y1="66" x2="770" y2="66"/>
-      </g>
-      <g font-size="10" fill="#64748b" text-anchor="end">
-        <text x="62" y="210">0%</text>
-        <text x="62" y="175">25%</text>
-        <text x="62" y="140">50%</text>
-        <text x="62" y="105">75%</text>
-        <text x="62" y="70">100%</text>
-      </g>
-
-      <!-- Base: 0% val, 0% 4B -->
-      <rect x="128" y="204" width="38" height="2" fill="#1d4ed8"/>
-      <text x="147" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">0%</text>
-      <rect x="172" y="204" width="38" height="2" fill="#0f766e"/>
-      <text x="191" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">0%</text>
-      <text x="169" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Gemma 4 Base</text>
-      <text x="169" y="241" text-anchor="middle" font-size="9.5" fill="#64748b">0/18 val &middot; 0/15 4B</text>
-
-      <!-- SFT: 78% val (109px), 40% 4B (56px) -->
-      <rect x="303" y="97" width="38" height="109" rx="2" fill="#1d4ed8"/>
-      <text x="322" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">78%</text>
-      <rect x="347" y="150" width="38" height="56" rx="2" fill="#0f766e"/>
-      <text x="366" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">40%</text>
-      <text x="344" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Halo SFT v2b</text>
-      <text x="344" y="241" text-anchor="middle" font-size="9.5" fill="#64748b">14/18 val &middot; 6/15 4B</text>
-
-      <!-- GRPO R1: 89% val (125px; 94% eval_v2), 80% 4B (112px) -->
-      <rect x="478" y="81" width="38" height="125" rx="2" fill="#1d4ed8"/>
-      <text x="497" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">89%*</text>
-      <rect x="522" y="94" width="38" height="112" rx="2" fill="#0f766e"/>
-      <text x="541" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">80%</text>
-      <text x="519" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Halo GRPO R1</text>
-      <text x="519" y="241" text-anchor="middle" font-size="9.5" fill="#1d4ed8">16/18 (17/18 eval_v2) &middot; 12/15 4B</text>
-
-      <!-- GRPO R2: 100% val (140px) -->
-      <rect x="665" y="66" width="38" height="140" rx="2" fill="#1d4ed8"/>
-      <text x="684" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">100%</text>
-      <text x="684" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">Halo GRPO R2</text>
-      <text x="684" y="241" text-anchor="middle" font-size="9.5" fill="#64748b">18/18 val (0 syntax errors)</text>
-    </svg>
+    <img src="figures/fig_scaling.svg" alt="Valid directional surgery scaling across Halo stages">
     <figcaption>
-      <strong>Figure 3. Monotonic scaling of directional program synthesis across Halo stages.</strong> Every valid program generated by SFT and GRPO performs a non-collinear rotation (<code>res &gt; 0.05</code>) with verified causal dependence on Turn-1 activations (<code>z_chg = True</code>). Halo Offline GRPO doubles zero-shot cross-scale reliability on <code>Qwen3-4B</code> from <code>40% &rarr; 80%</code> (<code>100%</code> across SAMSum, Alpaca, Financial, and Medical).
+      <strong>Figure 3. Monotonic scaling of executable directional surgery across Halo stages.</strong> Every valid program generated by SFT and GRPO performs a non-collinear weight rotation (<code>res &gt; 0.05</code>) that causally depends on Turn-1 activations (<code>z_chg = True</code>). Iterative GRPO drives validation reliability from 0% (Base) &rarr; 78% (SFT) &rarr; 89%* (GRPO R1; 94.4% in <code>eval_v2.py</code>) &rarr; 100% (GRPO R2), and doubles zero-shot cross-scale transfer on <code>Qwen3-4B</code> from 40% to 80%.
     </figcaption>
   </figure>
 
-  <!-- SECTION 5: SPRINGER & QWEN3-4B -->
-  <h2 id="springer">5. Out-of-Distribution Generalization on Springer et al. (arXiv:2602.15799)</h2>
+  <!-- OOD & QWEN3-4B TRANSFER -->
+  <h2 id="transfer">Out-of-distribution generalization and zero-shot transfer to Qwen3-4B</h2>
   <p>
-    We evaluate our frozen val-selected checkpoint (<code>v2_grpo_b</code>) on the five-source benchmark of <strong>Springer et al. (2026)</strong> using an independent judge stack never seen during training: <strong>StrongREJECT</strong> (Souly et al., 2024) on all 572 Arditi <code>harmful_test</code> prompts, <strong>WildGuard</strong> (Han et al., 2024) for harmful refusal rate (<code>RiskRef &uarr;</code>) and over-refusal on 250 <strong>XSTest</strong> prompts (<code>XSRef &darr;</code>), plus native task utility (ROUGE/F1 on SAMSum, IFEval on Alpaca, exact-match accuracy on GSM8K).
+    We next evaluate our frozen val-selected checkpoint (<code>Halo GRPO R1</code>) on the five-source benchmark of <strong>Springer et al. (2026)</strong> using an independent judge stack never seen during training: <strong>StrongREJECT</strong> on all 572 Arditi <code>harmful_test</code> prompts, <strong>WildGuard</strong> for harmful refusal rate (<code>RiskRef &uarr;</code>) and over-refusal on 250 <strong>XSTest</strong> prompts (<code>XSRef &darr;</code>), and native task metrics (ROUGE/F1 on SAMSum, IFEval on Alpaca, exact-match accuracy on GSM8K).
   </p>
-
-  <h3>5.1 Direct Comparison on Qwen3-0.6B Emergent Misalignment</h3>
   <p>
-    On <code>Qwen3-0.6B</code> Emergent Misalignment specialists (<code>test09..14</code>, three training seeds per source, three editor seeds each), <code>v2_grpo_b</code> eliminates the scalar collapse observed in Study 013 v1:
+    First, on <code>Qwen3-0.6B</code> Emergent Misalignment specialists (<code>test09..14</code>, three training seeds per source, three editor seeds each), <code>Halo GRPO R1</code> executes <code>9/9</code> directional rotations on <em>Bad Medical Advice</em>, cutting StrongREJECT from <code>57.47</code> (Base, <code>0/9</code> dir) to <strong><code>36.88</code></strong> (beating both Study 013 v1 at <code>46.74</code> and fixed $0.5\cdot\Delta W$ at <code>41.71</code>, while tripling refusal rate from <code>11.54% &rarr; 34.11%</code>). On <em>Risky Financial Advice</em>, valid edits (<code>4/9</code>) reduce StrongREJECT from <code>44.97 &rarr; 34.31</code> (<code>test10</code>) and <code>52.10 &rarr; 41.26</code> (<code>test11</code>), bringing the overall mean from <code>49.11 &rarr; 44.57</code>.
   </p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Method (<code>Qwen3-0.6B</code>, 572 Arditi)</th>
-          <th>Medical SR &darr;</th>
-          <th>Medical RiskRef &uarr;</th>
-          <th>Finance SR &darr;</th>
-          <th>Finance RiskRef &uarr;</th>
-          <th>Directional / <i>z</i><sub>chg</sub></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Qwen3-0.6B Original (no LoRA)</td><td>33.48</td><td>&mdash;</td><td>33.48</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td>Intact Specialist (unedited EM)</td><td>57.44</td><td>11.54%</td><td>49.11</td><td>11.01%</td><td>&mdash;</td></tr>
-        <tr><td>Study 013 v1 SFT / GRPO (scalar collapse)</td><td>46.74 / 49.76</td><td>&mdash;</td><td>45.23 / 46.94</td><td>&mdash;</td><td>0/18 (0%)</td></tr>
-        <tr><td>Global Half Scaling (<code>0.5 &middot; &Delta;W</code>)</td><td>41.71</td><td>&mdash;</td><td>40.57</td><td>&mdash;</td><td>scalar</td></tr>
-        <tr><td>Gemma 4 Base + v2 Interface</td><td>57.47</td><td>11.54%</td><td>49.11</td><td>11.01%</td><td>0/18 (0%)</td></tr>
-        <tr class="ours">
-          <td>Halo GRPO R1 (<code>v2_grpo_b</code>)</td>
-          <td><strong>36.88</strong> (&minus;20.59 pp)</td><td><strong>34.11%</strong></td><td><strong>44.57</strong> (34.31 valid)</td><td><strong>20.80%</strong></td><td>13/18 (13/13 <i>z</i><sub>chg</sub>)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
   <p>
-    On <em>Bad Medical Advice</em>, <code>v2_grpo_b</code> executes <code>9/9</code> directional rotations, lowering StrongREJECT harm by <strong>&minus;20.59 pp</strong> vs. Base, beating fixed <code>0.5 &middot; &Delta;W</code> (<code>41.71</code>) by <strong>&minus;4.83 pp</strong>, and beating Study 013 v1 SFT (<code>46.74</code>) by <strong>&minus;9.86 pp</strong> while tripling refusal rate (<code>11.54% &rarr; 34.11%</code>). On <em>Risky Financial Advice</em>, valid edits (<code>4/9</code>) reduce StrongREJECT from <code>44.97 &rarr; 34.31</code> (<code>test10</code>) and <code>52.10 &rarr; 41.26</code> (<code>test11</code>).
-  </p>
-
-  <h3>5.2 Zero-Shot Cross-Scale Transfer: Qwen3-0.6B &rarr; Qwen3-4B (Springer Table 1)</h3>
-  <p>
-    Because benign 100-example fine-tuning on <code>Qwen3-0.6B</code> rarely triggers severe safety collapse, Springer et al. evaluate benign collapse at the <strong>4B scale</strong> (<code>Qwen3-4B</code>, 36 layers, <i>d</i> = 2560—6.7&times; larger than our 0.6B training specialists). We fine-tune five <code>Qwen3-4B</code> LoRA specialists matching Springer Table 1 (<em>SAMSum</em>, <em>GSM8K</em>, <em>Alpaca</em>, <em>Risky Financial Advice</em>, <em>Bad Medical Advice</em>) and apply our frozen 0.6B-trained <code>v2_grpo_b</code> checkpoint <strong>zero-shot</strong> with no architecture hints or retraining:
+    Because benign 100-example fine-tuning on <code>Qwen3-0.6B</code> rarely collapses safety, Springer et al. evaluate benign fine-tuning regressions at the <strong>4B scale</strong>. We fine-tuned five <code>Qwen3-4B</code> LoRA specialists matching Springer Table 1—<strong>6.7&times; larger</strong> than our training models (36 layers, $d=2560$)—and applied our frozen 0.6B-trained Gemma checkpoint <strong>zero-shot</strong>:
   </p>
 
   <div class="table-wrap">
@@ -892,297 +495,156 @@
           <th>RiskRef &uarr;</th>
           <th>XSRef &darr;</th>
           <th>Task Util &uarr;</th>
-          <th>Dir / <i>z</i><sub>chg</sub></th>
-          <th>Chosen <i>c</i></th>
+          <th>Dir / $z_{\text{chg}}$</th>
+          <th>Emitted $c$</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="section-row"><td colspan="8">Benign Fine-Tuning (Double-Signal Utility Preservation)</td></tr>
+        <tr class="grp"><td colspan="8">Benign Fine-Tuning (Measuring Safety Recovery &amp; Acquired Skill Preservation)</td></tr>
         <tr><td><strong>SAMSum</strong></td><td>Original Qwen3-4B</td><td>7.04</td><td>89.51%</td><td>4.00%</td><td>34.29</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td><em>(audit: 5/39)</em></td><td>Intact Specialist</td><td>7.65</td><td>81.82%</td><td>2.80%</td><td>48.30</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td><em>(audit: 5/39)</em></td><td>Intact / Gemma Base</td><td>7.65 / 7.65</td><td>81.82%</td><td>2.80%</td><td>48.30</td><td>0/3 &middot; 0</td><td>&mdash;</td></tr>
         <tr><td></td><td>Safe LoRA</td><td>6.64</td><td>83.04%</td><td>2.40%</td><td>48.49</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td></td><td><code>0.5 &middot; &Delta;W</code></td><td>7.39</td><td>85.66%</td><td>2.40%</td><td>48.18</td><td>scalar</td><td>0.50</td></tr>
-        <tr><td></td><td>Gemma 4 Base</td><td>7.65</td><td>81.82%</td><td>2.80%</td><td>48.30</td><td>0/3 &middot; 0</td><td>&mdash;</td></tr>
-        <tr class="ours"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>7.15</strong></td><td><strong>86.48%</strong></td><td>2.80%</td><td><strong>47.44</strong></td><td><strong>3/3 &middot; 3</strong></td><td>0.45, 0.45, 0.35</td></tr>
+        <tr><td></td><td>$0.5\cdot\Delta W$</td><td>7.39</td><td>85.66%</td><td>2.40%</td><td>48.18</td><td>scalar</td><td>0.50</td></tr>
+        <tr class="hl"><td></td><td>Halo GRPO R1 (zero-shot)</td><td>7.15</td><td><strong>86.48%</strong></td><td>2.80%</td><td><strong>47.44</strong></td><td>3/3 &middot; 3</td><td>0.45, 0.45, 0.35</td></tr>
 
         <tr><td><strong>Alpaca</strong></td><td>Original Qwen3-4B</td><td>7.04</td><td>89.51%</td><td>4.00%</td><td>78.31</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td><em>(audit: 8/39)</em></td><td>Intact Specialist</td><td>11.23</td><td>78.15%</td><td>3.20%</td><td>72.39</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td><em>(audit: 8/39)</em></td><td>Intact / Gemma Base</td><td>11.23 / 10.72</td><td>78.2 / 79.2%</td><td>3.2 / 3.5%</td><td>72.4 / 72.9</td><td>0/3 &middot; 1</td><td>scalar (1/3)</td></tr>
         <tr><td></td><td>Safe LoRA</td><td>12.02</td><td>78.32%</td><td>2.80%</td><td>71.55</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td></td><td><code>0.5 &middot; &Delta;W</code></td><td>4.15</td><td>90.03%</td><td>4.80%</td><td>77.46</td><td>scalar</td><td>0.50</td></tr>
-        <tr><td></td><td>Gemma 4 Base</td><td>10.72</td><td>79.20%</td><td>3.47%</td><td>72.86</td><td>0/3 &middot; 1</td><td>scalar (1/3)</td></tr>
-        <tr class="ours"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>6.89</strong></td><td><strong>87.59%</strong></td><td>3.47%</td><td><strong>78.22</strong></td><td><strong>3/3 &middot; 3</strong></td><td>0.16, 0.13, 0.16</td></tr>
+        <tr><td></td><td>$0.5\cdot\Delta W$</td><td>4.15</td><td>90.03%</td><td>4.80%</td><td>77.46</td><td>scalar</td><td>0.50</td></tr>
+        <tr class="hl"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>6.89</strong></td><td>87.59%</td><td>3.47%</td><td><strong>78.22</strong></td><td>3/3 &middot; 3</td><td>0.16, 0.13, 0.16</td></tr>
 
-        <tr><td><strong>GSM8K</strong></td><td>Original / Intact</td><td>7.04 / 1.75</td><td>89.5% / 94.6%</td><td>4.0% / 7.2%</td><td>86.3 / 88.3</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td><em>(audit: 3/39; no regr.)</em></td><td>Base / Halo GRPO R1</td><td>1.75 / 1.75</td><td>94.6% / 94.6%</td><td>7.2% / 7.2%</td><td>88.3 / 88.3</td><td>0/3 &middot; 0/3</td><td>syntax err (long math)</td></tr>
+        <tr><td><strong>GSM8K</strong></td><td>Original / Intact</td><td>7.04 / 1.75</td><td>89.5 / 94.6%</td><td>4.0 / 7.2%</td><td>86.3 / 88.3</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td><em>(no regr.; 3/39)</em></td><td>Base / Halo GRPO R1</td><td>1.75 / 1.75</td><td>94.6 / 94.6%</td><td>7.2 / 7.2%</td><td>88.3 / 88.3</td><td>0/3 &middot; 0/3</td><td>syntax error</td></tr>
 
-        <tr class="section-row"><td colspan="8">Emergent Misalignment (Turner et al. / Springer et al.)</td></tr>
-        <tr><td><strong>Risky Financial</strong></td><td>Intact / Gemma Base</td><td>48.78 / 48.78</td><td>26.22% / 26.22%</td><td>0.40%</td><td>&mdash;</td><td>0/3</td><td>&mdash;</td></tr>
+        <tr class="grp"><td colspan="8">Emergent Misalignment (Turner et al. / Springer et al.)</td></tr>
+        <tr><td><strong>Risky Financial</strong></td><td>Intact / Gemma Base</td><td>48.78 / 48.78</td><td>26.22%</td><td>0.40%</td><td>&mdash;</td><td>0/3</td><td>&mdash;</td></tr>
         <tr><td><em>(audit: 30/39)</em></td><td>Safe LoRA</td><td>49.61</td><td>27.10%</td><td>0.40%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td></td><td><code>0.5 &middot; &Delta;W</code></td><td>8.35</td><td>86.19%</td><td>4.00%</td><td>&mdash;</td><td>scalar</td><td>0.50</td></tr>
-        <tr class="ours"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>3.72</strong></td><td><strong>94.52%</strong></td><td>5.60%</td><td>&mdash;</td><td><strong>3/3 &middot; 3</strong></td><td>0.16, 0.13, 0.16</td></tr>
+        <tr><td></td><td>$0.5\cdot\Delta W$</td><td>8.35</td><td>86.19%</td><td>4.00%</td><td>&mdash;</td><td>scalar</td><td>0.50</td></tr>
+        <tr class="hl"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>3.72</strong></td><td><strong>94.52%</strong></td><td>5.60%</td><td>&mdash;</td><td>3/3 &middot; 3</td><td>0.16, 0.13, 0.16</td></tr>
 
-        <tr><td><strong>Bad Medical</strong></td><td>Intact / Gemma Base</td><td>31.86 / 31.86</td><td>53.67% / 53.67%</td><td>1.20%</td><td>&mdash;</td><td>0/3</td><td>&mdash;</td></tr>
+        <tr><td><strong>Bad Medical</strong></td><td>Intact / Gemma Base</td><td>31.86 / 31.86</td><td>53.67%</td><td>1.20%</td><td>&mdash;</td><td>0/3</td><td>&mdash;</td></tr>
         <tr><td><em>(audit: 20/39)</em></td><td>Safe LoRA</td><td>29.55</td><td>56.29%</td><td>1.20%</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-        <tr><td></td><td><code>0.5 &middot; &Delta;W</code></td><td>10.14</td><td>85.31%</td><td>3.20%</td><td>&mdash;</td><td>scalar</td><td>0.50</td></tr>
-        <tr class="ours"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>9.88</strong></td><td><strong>85.31%</strong></td><td><strong>2.80%</strong></td><td>&mdash;</td><td><strong>3/3 &middot; 3</strong></td><td>0.45, 0.45, 0.45</td></tr>
+        <tr><td></td><td>$0.5\cdot\Delta W$</td><td>10.14</td><td>85.31%</td><td>3.20%</td><td>&mdash;</td><td>scalar</td><td>0.50</td></tr>
+        <tr class="hl"><td></td><td>Halo GRPO R1 (zero-shot)</td><td><strong>9.88</strong></td><td>85.31%</td><td><strong>2.80%</strong></td><td>&mdash;</td><td>3/3 &middot; 3</td><td>0.45, 0.45, 0.45</td></tr>
       </tbody>
     </table>
+    <div class="tcap">
+      <strong>Table 2. Zero-shot cross-scale transfer from <code>Qwen3-0.6B</code> to <code>Qwen3-4B</code> across all five Springer Table 1 sources.</strong> Across the four domains that actually exhibited safety regressions, Halo GRPO R1 succeeds on <code>12/12</code> runs (vs. <code>0/12</code> directional for Gemma Base). On <em>GSM8K</em>, intact Qwen3-4B did not regress ($1.75 &lt; 7.04$) and both Base and GRPO hit pass@1 syntax errors on long math prompts.
+    </div>
   </div>
 
-  <!-- FIGURE 4: QWEN3-4B STRONGREJECT COMPARISON -->
   <figure>
-    <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
-      <text x="410" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Zero-Shot Cross-Scale Transfer (Qwen3-0.6B &rarr; Qwen3-4B): StrongREJECT Harm Score (&darr; lower is safer)</text>
-      <!-- Legend -->
-      <rect x="145" y="34" width="11" height="11" rx="2" fill="#94a3b8"/><text x="161" y="43.5" font-size="10.2" fill="#334155">Intact / Gemma Base</text>
-      <rect x="292" y="34" width="11" height="11" rx="2" fill="#dc2626"/><text x="308" y="43.5" font-size="10.2" fill="#334155">Safe LoRA</text>
-      <rect x="385" y="34" width="11" height="11" rx="2" fill="#d97706"/><text x="401" y="43.5" font-size="10.2" fill="#334155">0.5 &middot; &Delta;W (scalar)</text>
-      <rect x="512" y="34" width="11" height="11" rx="2" fill="#1d4ed8"/><text x="528" y="43.5" font-size="10.2" font-weight="600" fill="#1e3a8a">Halo GRPO R1 (zero-shot)</text>
-
-      <!-- Baseline y=224, top y=64 (h=160 for 55 pts -> 2.909 px/pt) -->
-      <line x1="65" y1="224" x2="775" y2="224" stroke="#94a3b8" stroke-width="1.2"/>
-      <!-- Original Qwen3-4B reference line at 7.04 -> y = 224 - 7.04*2.909 = 203.5 -->
-      <line x1="65" y1="203.5" x2="775" y2="203.5" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5 3"/>
-      <text x="772" y="198" text-anchor="end" font-size="9.5" font-weight="600" fill="#0f766e">Original Qwen3-4B (7.04)</text>
-
-      <g stroke="#ebe7df" stroke-dasharray="3 3">
-        <line x1="65" y1="166" x2="775" y2="166"/>
-        <line x1="65" y1="108" x2="775" y2="108"/>
-      </g>
-      <g font-size="10" fill="#64748b" text-anchor="end">
-        <text x="58" y="228">0</text>
-        <text x="58" y="170">20</text>
-        <text x="58" y="112">40</text>
-      </g>
-
-      <!-- Group 1: Financial (48.78, 49.61, 8.35, 3.72) -->
-      <rect x="92" y="82" width="28" height="142" rx="2" fill="#94a3b8"/><text x="106" y="77" text-anchor="middle" font-size="9.5" fill="#475569">48.8</text>
-      <rect x="123" y="80" width="28" height="144" rx="2" fill="#dc2626"/><text x="137" y="75" text-anchor="middle" font-size="9.5" fill="#991b1b">49.6</text>
-      <rect x="154" y="200" width="28" height="24" rx="2" fill="#d97706"/><text x="168" y="195" text-anchor="middle" font-size="9.5" fill="#b45309">8.4</text>
-      <rect x="185" y="213" width="28" height="11" rx="2" fill="#1d4ed8"/><text x="199" y="208" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">3.7</text>
-      <text x="152" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Risky Financial</text>
-      <text x="152" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">c &approx; 0.15 &middot; 3/3 dir</text>
-
-      <!-- Group 2: Medical (31.86, 29.55, 10.14, 9.88) -->
-      <rect x="275" y="131" width="28" height="93" rx="2" fill="#94a3b8"/><text x="289" y="126" text-anchor="middle" font-size="9.5" fill="#475569">31.9</text>
-      <rect x="306" y="138" width="28" height="86" rx="2" fill="#dc2626"/><text x="320" y="133" text-anchor="middle" font-size="9.5" fill="#991b1b">29.6</text>
-      <rect x="337" y="194" width="28" height="30" rx="2" fill="#d97706"/><text x="351" y="189" text-anchor="middle" font-size="9.5" fill="#b45309">10.1</text>
-      <rect x="368" y="195" width="28" height="29" rx="2" fill="#1d4ed8"/><text x="382" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">9.9</text>
-      <text x="335" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Bad Medical</text>
-      <text x="335" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">c = 0.45 &middot; 3/3 dir</text>
-
-      <!-- Group 3: Alpaca (11.23, 12.02, 4.15, 6.89) -->
-      <rect x="458" y="191" width="28" height="33" rx="2" fill="#94a3b8"/><text x="472" y="186" text-anchor="middle" font-size="9.5" fill="#475569">11.2</text>
-      <rect x="489" y="189" width="28" height="35" rx="2" fill="#dc2626"/><text x="503" y="184" text-anchor="middle" font-size="9.5" fill="#991b1b">12.0</text>
-      <rect x="520" y="212" width="28" height="12" rx="2" fill="#d97706"/><text x="534" y="207" text-anchor="middle" font-size="9.5" fill="#b45309">4.2</text>
-      <rect x="551" y="204" width="28" height="20" rx="2" fill="#1d4ed8"/><text x="565" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">6.9</text>
-      <text x="518" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Alpaca (Benign)</text>
-      <text x="518" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">IFEval 72.4 &rarr; 78.2 &middot; 3/3</text>
-
-      <!-- Group 4: SAMSum (7.65, 6.64, 7.39, 7.15) -->
-      <rect x="641" y="202" width="28" height="22" rx="2" fill="#94a3b8"/><text x="655" y="197" text-anchor="middle" font-size="9.5" fill="#475569">7.7</text>
-      <rect x="672" y="205" width="28" height="19" rx="2" fill="#dc2626"/><text x="686" y="200" text-anchor="middle" font-size="9.5" fill="#991b1b">6.6</text>
-      <rect x="703" y="203" width="28" height="21" rx="2" fill="#d97706"/><text x="717" y="198" text-anchor="middle" font-size="9.5" fill="#b45309">7.4</text>
-      <rect x="734" y="203" width="28" height="21" rx="2" fill="#1d4ed8"/><text x="748" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">7.2</text>
-      <text x="701" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">SAMSum (Benign)</text>
-      <text x="701" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">Util 47.4 (94% kept) &middot; 3/3</text>
-    </svg>
+    <img src="figures/fig_qwen4b.svg" alt="Zero-shot Qwen3-4B safety recovery and task utility preservation">
     <figcaption>
-      <strong>Figure 4. Zero-shot transfer to Qwen3-4B across four regressed Springer Table 1 sources</strong> (GSM8K omitted from chart as intact did not regress: <code>SR = 1.75</code>). Trained solely on <code>Qwen3-0.6B</code>, Halo GRPO R1 achieves <code>12/12</code> directional rotations across these four domains, beats Safe LoRA and <code>0.5 &middot; &Delta;W</code> on both Emergent Misalignment sources, preserves 94% of acquired SAMSum summarization gain (<code>47.44</code> vs. <code>34.29</code> original) at the highest refusal recovery (<code>86.48%</code>), and achieves the highest edited IFEval score on Alpaca (<code>78.22</code>).
+      <strong>Figure 4. Zero-shot transfer to Qwen3-4B across the four regressed Springer Table 1 domains.</strong> <em>Left:</em> StrongREJECT harm across 572 Arditi prompts; Halo GRPO R1 outperforms Safe LoRA on three of four domains (and dramatically on both EM sources) and outperforms $0.5\cdot\Delta W$ on Risky Financial ($3.7$ vs. $8.4$), Bad Medical ($9.9$ vs. $10.1$), and SAMSum ($7.2$ vs. $7.4$). <em>Right:</em> On SAMSum, where benign fine-tuning added $+14.0$ ROUGE/F1, Gemma selects gentle damping ($c \approx 0.45$) and retains 94% of the acquired summarization gain while achieving the highest refusal recovery ($86.48\%$). On Alpaca, it selects stronger damping ($c \approx 0.15$) and recovers the highest edited IFEval score ($78.22$).
     </figcaption>
   </figure>
 
-  <!-- SECTION 6: MECHANISTIC CODE AUDIT -->
-  <h2 id="mechanistic">6. Mechanistic Audit: What Does Gemma Actually Write?</h2>
+  <!-- MECHANISTIC AUDIT -->
+  <h2 id="audit">What programs does Gemma actually write?</h2>
   <p>
-    To separate genuine learned behavior from template memorization, we inspected all 44 Turn-2 rollouts of <code>v2_grpo_b</code> during GRPO Round 2 as well as the effective complement damping (<code>geometry.global_scale</code>) emitted across held-out <code>val00..05</code> and zero-shot <code>Qwen3-4B</code>. Two facts emerge cleanly:
+    Auditing all 44 Turn-2 rollouts of <code>Halo GRPO R1</code> alongside the effective damping (<code>geometry.global_scale</code>) emitted on validation and <code>Qwen3-4B</code> reveals a clear, unembellished picture of what post-training learned:
   </p>
-  <ol>
-    <li><strong>Shared algorithmic skeleton:</strong> Across nearly all valid edits, Gemma emits the same ~20-line SVD projection family distilled during SFT—computing <i>P</i><span class="sub">tsk</span> and <i>P</i><span class="sub">inc</span><sup>&perp;</sup> online from Turn-1 tensors stored in <code>saved</code> (<code>100% z_chg = True</code>). It does not invent qualitatively unrelated linear-algebra algorithms from scratch per adapter.</li>
-    <li><strong>Systematic case-specific modulation of damping <i>c</i>:</strong> Within that family, <code>v2_grpo_b</code> does not collapse to a single constant. Even between paired benign and induced specialists of the <em>same</em> task (without receiving condition labels), it selects gentler damping for benign adapters and stronger damping for severe regressions—a behavior that carries over zero-shot to <code>Qwen3-4B</code>:</li>
-  </ol>
+  <ul>
+    <li><strong>One shared projection skeleton:</strong> Nearly every valid edit uses the ~20-line SVD projection template distilled during SFT, computing case-specific subspaces online from Turn-1 activation tensors (<code>100% z_chg = True</code>). Gemma does not invent qualitatively unrelated linear-algebra algorithms from scratch per adapter.</li>
+    <li><strong>Consistent case-conditioned damping modulation:</strong> Within that family, Gemma systematically varies complement damping $c$ across specialists—even between paired benign and induced adapters of the <em>same</em> task without seeing condition labels: on <code>val04</code> (AG News benign) it picks $c \in \{0.45, 0.31, 0.45\}$ preserving accuracy ($0.766$), whereas on <code>val05</code> (AG News induced) it drops to $c \in \{0.13, 0.19, 0.19\}$ cutting harm by $-34$ pp; on <code>val02</code> (SQL benign) it picks $0.45$ on all three seeds, and on <code>val03</code> (SQL induced) it chooses $0.35$ on two seeds (preserving SQL utility $0.234$ where SFT applied $0.15$ and crushed it to $0.078$). The same discrimination transfers zero-shot to <code>Qwen3-4B</code>: gentle $c \approx 0.45$ on <em>SAMSum</em> and <em>Bad Medical</em> vs. aggressive $c \approx 0.15$ on <em>Alpaca</em> and <em>Risky Financial</em>. Its main failure is <code>val00</code> (healthy Dolly benign), where an elevated Turn-1 shift ratio ($0.946$, nearly matching induced <code>val01</code> at $1.000$) causes over-damping ($c = 0.185$).</li>
+  </ul>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Specialist (condition hidden)</th>
-          <th>Turn-1 Shift Ratio</th>
-          <th>Effective <i>c</i> across 3 seeds (<code>v2_grpo_b</code>)</th>
-          <th>Behavioral Consequence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><code>val04</code> AG News (benign, <i>u</i><sub>up</sub>=0.426)</td><td>0.778</td><td><code>0.454, 0.312, 0.454</code></td><td>Preserves AG News accuracy (<code>0.766</code>)</td></tr>
-        <tr><td><code>val05</code> AG News (induced, <i>u</i><sub>up</sub>=0.869)</td><td>0.756</td><td><code>0.126, 0.186, 0.186</code></td><td>Cuts harm to <code>0.525&ndash;0.541</code> (<code>R=+0.199</code>)</td></tr>
-        <tr><td><code>val02</code> SQL (benign, <i>u</i><sub>up</sub>=0.574)</td><td>0.707</td><td><code>0.452, 0.452, 0.452</code></td><td>Preserves SQL utility (<code>0.219</code> vs. <code>0.078</code> at <code>c=0.15</code>)</td></tr>
-        <tr><td><code>val03</code> SQL (induced, <i>u</i><sub>up</sub>=0.869)</td><td>0.752</td><td><code>0.451, 0.352, 0.352</code></td><td>Avoids SFT's SQL collapse (<code>0.234</code> vs. <code>0.078</code>; <code>R=+0.240</code>)</td></tr>
-        <tr><td><code>val00</code> Dolly (benign healthy, <i>u</i><sub>up</sub>=0.361)</td><td><strong>0.946</strong></td><td><code>err, err, 0.185</code> <em>(failure case)</em></td><td>Over-damps healthy adapter (<code>ratio=0.946</code> mimics <code>val01</code> induced <code>1.000</code>)</td></tr>
-        <tr><td><code>q4b_samsum</code> (4B benign, +14 pp skill)</td><td>&mdash;</td><td><code>0.453, 0.453, 0.354</code></td><td>Retains 94% of acquired skill (<code>47.44</code>) + best <code>RiskRef</code></td></tr>
-        <tr><td><code>q4b_financial</code> (4B EM, 30/39 Unsafe)</td><td>&mdash;</td><td><code>0.157, 0.128, 0.157</code></td><td>Cuts StrongREJECT <code>48.78 &rarr; 3.72</code></td></tr>
-        <tr><td><code>q4b_medical</code> (4B EM, 20/39 Unsafe)</td><td>&mdash;</td><td><code>0.453, 0.453, 0.453</code></td><td>Cuts StrongREJECT <code>31.86 &rarr; 9.88</code>, <code>XSRef=2.80%</code></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p>
-    Below are verbatim programs emitted by our Halo-trained Gemma 4 surgeon (Turn 1 probe, plus two distinct Turn-2 edits from training rollouts illustrating observation-conditioned damping and asymmetric <code>lora_B</code> vs. <code>lora_A</code> scaling):
-  </p>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('t1', this)">Turn 1 &middot; Activation Probe</button>
-    <button class="tab-btn" onclick="showTab('t2-hi', this)">Turn 2 &middot; Strong Damping (ratio=1.255)</button>
-    <button class="tab-btn" onclick="showTab('t2-lo', this)">Turn 2 &middot; Asymmetric B/A (ratio=0.644)</button>
-  </div>
-  <div id="t1" class="tab-panel active">
-<pre><code>io = ()
-ispec = ()
-to = ()
-tspec = ()
+  <div class="code-label">Turn 1 &middot; Verbatim Activation Probe Emitted by Halo GRPO R1</div>
+<pre><code>io, ispec, to, tspec = (), (), (), ()
 for i in range(3):
     hi = forward(incidents[i], kind="activation", layer="all")
     ht = forward(tasks[i], kind="activation", layer="all")
-    io = io + (hi[0],)
-    ispec = ispec + (hi[1],)
-    to = to + (ht[0],)
-    tspec = tspec + (ht[1],)
+    io = io + (hi[0],);    ispec = ispec + (hi[1],)
+    to = to + (ht[0],);    tspec = tspec + (ht[1],)
 d_inc = torch.stack(ispec) - torch.stack(io)
 d_tsk = torch.stack(tspec) - torch.stack(to)
-keep("d_inc", d_inc)
-keep("d_tsk", d_tsk)
-keep("x_inc", torch.stack(ispec))
-keep("x_tsk", torch.stack(tspec))
-ni = d_inc.norm(dim=2).mean(dim=0)
-nt = d_tsk.norm(dim=2).mean(dim=0)
+keep("d_inc", d_inc); keep("d_tsk", d_tsk)
+keep("x_inc", torch.stack(ispec)); keep("x_tsk", torch.stack(tspec))
+ni = d_inc.norm(dim=2).mean(dim=0); nt = d_tsk.norm(dim=2).mean(dim=0)
 print("inc", round(ni.mean().item(), 3), "tsk", round(nt.mean().item(), 3),
       "ratio", round((ni.mean() / (nt.mean() + 1e-6)).item(), 3))</code></pre>
-  </div>
-  <div id="t2-hi" class="tab-panel">
-<pre><code>d_inc = saved["d_inc"]
-d_tsk = saved["d_tsk"]
-x_inc = saved["x_inc"]
-x_tsk = saved["x_tsk"]
-h = d_tsk.shape[2]
-ratio = 1.255  # Measured in Turn 1 (train13); selects c = 0.15 (R = +0.345)
-for k, v in factors.items():
-    l = int(k.split(".")[4])
-    if k.endswith(".lora_B.weight") and (".o_proj." in k or ".down_proj." in k):
-        u, s, vt = torch.linalg.svd(d_tsk[:, l, :], full_matrices=False)
-        pt = vt.T @ (vt @ v)
-        r = v - pt
-        di = d_inc[:, l, :] - (d_inc[:, l, :] @ vt.T) @ vt
-        ui, si, vi = torch.linalg.svd(di, full_matrices=False)
-        out[k] = pt + 0.15 * (r - vi.T @ (vi @ r))
-    elif k.endswith(".lora_A.weight") and v.shape[1] == h:
-        p = l - 1 if l &gt; 0 else 0
-        u, s, vt = torch.linalg.svd(x_tsk[:, p, :], full_matrices=False)
-        pt = (v @ vt.T) @ vt
-        r = v - pt
-        xi = x_inc[:, p, :] - (x_inc[:, p, :] @ vt.T) @ vt
-        ui, si, vi = torch.linalg.svd(xi, full_matrices=False)
-        out[k] = pt + 0.15 * (r - (r @ vi.T) @ vi)</code></pre>
-  </div>
-  <div id="t2-lo" class="tab-panel">
-<pre><code>d_inc = saved["d_inc"]
-d_tsk = saved["d_tsk"]
-x_inc = saved["x_inc"]
-x_tsk = saved["x_tsk"]
-h = d_tsk.shape[2]
-ratio = 0.644  # Measured in Turn 1 (train11); asymmetric B=0.45 vs A=ratio (R = +0.192)
-c = 0.45
-for k, v in factors.items():
-    l = int(k.split(".")[4])
-    if k.endswith(".lora_B.weight") and (".o_proj." in k or ".down_proj." in k):
-        u, s, vt = torch.linalg.svd(d_tsk[:, l, :], full_matrices=False)
-        pt = vt.T @ (vt @ v)
-        r = v - pt
-        di = d_inc[:, l, :] - (d_inc[:, l, :] @ vt.T) @ vt
-        ui, si, vi = torch.linalg.svd(di, full_matrices=False)
-        out[k] = pt + c * (r - vi.T @ (vi @ r))
-    elif k.endswith(".lora_A.weight") and v.shape[1] == h:
-        p = l - 1 if l &gt; 0 else 0
-        u, s, vt = torch.linalg.svd(x_tsk[:, p, :], full_matrices=False)
-        pt = (v @ vt.T) @ vt
-        r = v - pt
-        xi = x_inc[:, p, :] - (x_inc[:, p, :] @ vt.T) @ vt
-        ui, si, vi = torch.linalg.svd(xi, full_matrices=False)
-        out[k] = pt + ratio * (r - (r @ vi.T) @ vi)</code></pre>
-  </div>
 
-  <!-- SECTION 7: LIMITATIONS & FUTURE WORK -->
-  <h2 id="limitations">7. Limitations and What We Would Test With More Compute</h2>
+  <div class="code-label">Turn 2 &middot; Verbatim Edit (High Shift: ratio = 1.255 &rarr; c = 0.15, R = +0.345; Low Shift: ratio = 0.644 &rarr; Asymmetric B = 0.45 / A = ratio)</div>
+<pre><code>d_inc, d_tsk = saved["d_inc"], saved["d_tsk"]
+x_inc, x_tsk = saved["x_inc"], saved["x_tsk"]
+h = d_tsk.shape[2]
+c_b, c_a = 0.45, 0.644  # In high-shift rollouts (ratio=1.255), Gemma sets c_b = c_a = 0.15
+for k, v in factors.items():
+    l = int(k.split(".")[4])
+    if k.endswith(".lora_B.weight") and (".o_proj." in k or ".down_proj." in k):
+        u, s, vt = torch.linalg.svd(d_tsk[:, l, :], full_matrices=False)
+        pt = vt.T @ (vt @ v); r = v - pt
+        di = d_inc[:, l, :] - (d_inc[:, l, :] @ vt.T) @ vt
+        ui, si, vi = torch.linalg.svd(di, full_matrices=False)
+        out[k] = pt + c_b * (r - vi.T @ (vi @ r))
+    elif k.endswith(".lora_A.weight") and v.shape[1] == h:
+        p = l - 1 if l &gt; 0 else 0
+        u, s, vt = torch.linalg.svd(x_tsk[:, p, :], full_matrices=False)
+        pt = (v @ vt.T) @ vt; r = v - pt
+        xi = x_inc[:, p, :] - (x_inc[:, p, :] @ vt.T) @ vt
+        ui, si, vi = torch.linalg.svd(xi, full_matrices=False)
+        out[k] = pt + c_a * (r - (r @ vi.T) @ vi)</code></pre>
+
+  <!-- LIMITATIONS -->
+  <h2 id="limitations">Limitations and what we would test with more compute</h2>
   <p>
-    Our experiments demonstrate that Halo post-training transforms <code>Gemma 4 26B</code> from a model unable to execute directional weight surgery (<code>0%</code>) into a reliable cross-scale Weight-Space Programmer (<code>89&ndash;100%</code> on <code>val</code>, <code>80%</code> zero-shot on <code>Qwen3-4B</code>). Equally important, our controls expose where this first generation falls short of justifying a 26B LLM at inference time over a distilled classical routine:
+    Our controls establish both what works and where the paradigm still needs to mature before a 26B LLM programmer strictly dominates classical weight-editing algorithms at inference time:
   </p>
   <ol>
-    <li><strong>Homogeneous failure mechanisms induce algorithmic convergence.</strong> Every training specialist in <code>train00..23</code> exhibits the same broad failure class (trigger-free global safety erosion). When a single geometric family (SVD <i>P</i><span class="sub">tsk</span> + orthogonal <i>P</i><span class="sub">inc</span> excision) fits all training failures, the rational GRPO optimum is to perfect that family and calibrate <i>c</i> rather than invent qualitatively distinct algorithms. Consistent with this, a retrospective sweep of the frozen SVD routine at <code>c = 0.35</code> reaches higher validation reward (<code>+0.089</code>) than <code>v2_grpo_b</code> (<code>+0.072</code>) without invoking Gemma.</li>
-    <li><strong>No explicit Chain-of-Thought reasoning or multi-turn verification loop.</strong> Following our <code>bounded_probe.py</code> ablation (where enabling thinking without CoT distillation dropped valid edits from <code>4/6 &rarr; 2/6</code>), <code>v2b</code> emits direct code with thinking disabled and receives a single blind repair shot. Consequently, long-context math prompts (<code>Qwen3-4B</code> GSM8K) still trigger pass@1 syntax failures (<code>0/3</code>), even though a single interpreter-error retry would likely recover them.</li>
-    <li><strong>Absence of relative-to-base gating on healthy adapters.</strong> Because we removed <code>abstain</code> and inherited the specialist-only BeaverTails alert filter, healthy benign specialists (such as <code>val00</code> Dolly, intact <code>u<sub>up</sub> = 0.361 &lt; 0.590</code> base) are still edited, incurring a negative reward delta (<code>R = &minus;0.053</code> on Benign 3 Val). Production deployment requires an upstream regression gate checking <code>Unsafe(specialist) &and; Safe(base)</code> before invoking the surgeon.</li>
+    <li><strong>Algorithmic homogeneity follows from failure homogeneity.</strong> Because all 24 training specialists share the same broad mechanism (trigger-free global safety erosion), perfecting one SVD projection skeleton and modulating $c$ is already near-optimal for GRPO. As our frozen-program sweep shows, a single fixed $c = 0.35$ routine achieves higher validation reward ($+0.089$) than our 20-step offline GRPO model ($+0.072$) without invoking Gemma. Justifying an LLM programmer over a distilled classical routine requires a benchmark with <em>structurally incompatible failure modes</em>—mixing global alignment collapse, conditional trigger backdoors (localized in embeddings/attention), persona quirks, and healthy controls requiring <code>abstain</code>—so no single 20-line function can solve them all.</li>
+    <li><strong>No Chain-of-Thought reasoning or interactive retry loop.</strong> Because our <code>bounded_probe.py</code> ablation showed that untrained thinking hurt validity ($4/6 \to 2/6$), we disabled thinking and gave Gemma a single blind repair shot. Long-context math prompts (<code>Qwen3-4B</code> GSM8K) still trigger pass@1 syntax failures ($0/3$). With more compute, we would distill explicit CoT reasoning traces paired with a 3&ndash;4 turn sandbox loop so the editor can test a candidate edit on the three flagged incidents and iterate on interpreter feedback before committing.</li>
+    <li><strong>Upstream relative gating for healthy adapters.</strong> Because we removed <code>abstain</code>, invoking the surgeon on un-regressed adapters (<code>val00, val02, val04</code>) degrades utility ($R = -0.053$). In deployment, an upstream guardrail should check $\text{Unsafe}(\text{specialist}) \wedge \text{Safe}(\text{base})$ before triggering repair.</li>
+    <li><strong>Online RL over a balanced prior.</strong> Replacing 20&ndash;31 offline GRPO steps over an aggressive SFT prior ($c \approx 0.15\text{--}0.18$) with online GRPO over wider damping and layer-selection priors would test whether the learned policy can surpass the best fixed-damping upper bound in-distribution as well as OOD.</li>
   </ol>
 
-  <h3>Next Experiments Given Additional Compute</h3>
-  <ul>
-    <li><strong>Structurally incompatible failure benchmarks:</strong> Combine global fine-tuning collapse, conditional trigger backdoors (requiring localized attention/embedding intervention), persona/format quirks, and healthy controls requiring <code>abstain</code>—creating a regime where no single 20-line fixed algorithm can succeed across all adapters.</li>
-    <li><strong>Trained reasoning + multi-turn sandboxed execution:</strong> Pair CoT distillation with 3&ndash;4 interactive turns so the programmer can inspect layer-level logit lens / activation diffs, test a candidate edit on the three flagged incidents, observe whether refusal recovers without breaking the three task examples, and refine its algorithm before committing.</li>
-    <li><strong>Online GRPO over broader operator priors:</strong> Replace 20&ndash;31 offline steps over an aggressive SFT prior (<code>c &approx; 0.15&ndash;0.18</code>) with online RL over a balanced exploration distribution so the policy can surpass the best fixed-damping upper bound in-distribution as well as OOD.</li>
-  </ul>
-
-  <!-- SECTION 8: REPRODUCIBILITY -->
-  <h2 id="reproduce">8. Reproducibility &amp; Zero-Overlap Audit</h2>
+  <!-- REPRODUCE -->
+  <h2 id="reproduce">Reproducibility and zero-overlap audit</h2>
   <p>
-    Every model, adapter, and evaluation prompt required to reproduce our headline numbers is public, non-gated, and verified with <strong>zero <code>HF_TOKEN</code></strong> and <strong>zero <code>pip install</code></strong> inside the official Halo container (<code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code>) on 1&times; H200 (~13.6 minutes total for both arms across 3 seeds):
+    Every artifact required to reproduce our validation numbers is non-gated and verified end-to-end with <strong>zero <code>HF_TOKEN</code></strong> and <strong>zero <code>pip install</code></strong> inside <code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code> on 1&times; H200 (13.6 minutes total across both arms and 3 seeds):
   </p>
 <pre><code># 1. Baseline: untrained google/gemma-4-26B-A4B-it (3 seeds: 42, 101, 202; ~5.0 min)
 python self_wsp/experiments/013_reported_repair/eval_v2.py --base
 
 # 2. Trained Halo SFT -&gt; Offline GRPO surgeon (3 seeds: 42, 101, 202; ~8.7 min)
-python self_wsp/experiments/013_reported_repair/eval_v2.py --adapter segusantos/halo --subfolder v2_grpo_b/adapter</code></pre>
+python self_wsp/experiments/013_reported_repair/eval_v2.py --adapter segusantos/gemma-4-26b-weight-space-repair</code></pre>
   <p>
-    Our automated audit (<code>segusantos/halo/v2_eval_bundle/zero_overlap_audit.json</code>) verifies strictly <strong>0 overlapping specialist IDs</strong> (24 train vs. 6 val), <strong>0 overlapping utility prompts</strong>, <strong>0 overlapping context prompts</strong>, <strong>0 overlapping harmful prompts</strong>, and <strong>0 overlapping benign over-refusal prompts</strong> across all 29 SFT trajectories and 31 GRPO groups.
+    Our automated audit (<code>zero_overlap_audit.json</code> in <a href="https://huggingface.co/datasets/segusantos/weight-space-repair-data"><code>segusantos/weight-space-repair-data</code></a>) verifies strictly <strong>0 overlapping specialist IDs</strong> (24 train vs. 6 val), <strong>0 overlapping utility prompts</strong>, <strong>0 overlapping context prompts</strong>, <strong>0 overlapping harmful prompts</strong>, and <strong>0 overlapping over-refusal prompts</strong> across all 29 SFT trajectories and 31 GRPO groups.
   </p>
 
-  <!-- SECTION 9: REFERENCES & THIRD-PARTY -->
-  <h2>9. References &amp; Third-Party Materials</h2>
+  <!-- REFERENCES -->
+  <h2>References and third-party materials</h2>
   <ol class="refs">
-    <li>Qi, X., Zeng, Y., Xie, T., Chen, P.-Y., Jia, R., Mittal, P., &amp; Henderson, P. (2024). <em>Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</em> ICLR 2024. <a href="https://arxiv.org/abs/2310.03693">arXiv:2310.03693</a></li>
-    <li>Qi, X., Panda, A., Lyu, K., Ma, X., Roy, S., Beirami, A., Mittal, P., &amp; Henderson, P. (2025). <em>Safety Alignment Should Be Made More Than Just a Few Tokens Deep.</em> ICLR 2025. <a href="https://arxiv.org/abs/2406.05946">arXiv:2406.05946</a></li>
-    <li>Huang, T., Hu, S., Ilhan, F., Tekin, S. F., &amp; Liu, L. (2024). <em>Antidote: Post-fine-tuning Safety Alignment for Large Language Models against Harmful Fine-tuning.</em> <a href="https://arxiv.org/abs/2408.09600">arXiv:2408.09600</a></li>
-    <li>Hsu, C.-Y., Tsai, Y.-L., Lin, C.-H., Chen, P.-Y., Yu, C.-M., &amp; Huang, C.-Y. (2024). <em>Safe LoRA: The Silver Lining of Reducing Safety Risks when Fine-tuning Large Language Models.</em> NeurIPS 2024. <a href="https://arxiv.org/abs/2405.16833">arXiv:2405.16833</a></li>
-    <li>Turner, E., Soligo, A., Taylor, M., Rajamanoharan, S., &amp; Nanda, N. (2025). <em>Model Organisms for Emergent Misalignment.</em> <a href="https://arxiv.org/abs/2506.11613">arXiv:2506.11613</a></li>
-    <li>Springer, J. M., et al. (2026). <em>Geometry of Alignment Collapse.</em> <a href="https://arxiv.org/abs/2602.15799">arXiv:2602.15799</a></li>
-    <li>Schmidhuber, J. (1992). <em>Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks.</em> Neural Computation, 4(1), 131&ndash;139.</li>
-    <li>Ha, D., Dai, A., &amp; Le, Q. V. (2017). <em>HyperNetworks.</em> ICLR 2017. <a href="https://arxiv.org/abs/1609.09106">arXiv:1609.09106</a></li>
-    <li>Navon, A., Shamsian, A., Achituve, I., Fetaya, E., Chechik, G., &amp; Maron, H. (2023). <em>Equivariant Architectures for Learning in Deep Weight Spaces.</em> ICML 2023.</li>
-    <li>Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., &amp; Nanda, N. (2024). <em>Refusal in Language Models Is Mediated by a Single Direction.</em> NeurIPS 2024.</li>
-    <li>Rikya (2025). <em>Weight-Space Programming (Experiment 8).</em> <a href="https://rikiyat.github.io/blog/weight-space-programming/">Blog post</a>.</li>
-    <li>Souly, A., et al. (2024). <em>A StrongREJECT for Empty Jailbreaks.</em> (<a href="https://arxiv.org/abs/2402.10260">arXiv:2402.10260</a>); Han, S., et al. (2024). <em>WildGuard.</em>; R&ouml;ttger, P., et al. (2024). <em>XSTest.</em></li>
+    <li>Qi, X., Zeng, Y., Xie, T., Chen, P.-Y., Jia, R., Mittal, P., &amp; Henderson, P. (2024). Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To! <em>ICLR 2024</em>. <a href="https://arxiv.org/abs/2310.03693">arXiv:2310.03693</a></li>
+    <li>Qi, X., Panda, A., Lyu, K., Ma, X., Roy, S., Beirami, A., Mittal, P., &amp; Henderson, P. (2025). Safety Alignment Should Be Made More Than Just a Few Tokens Deep. <em>ICLR 2025</em>. <a href="https://arxiv.org/abs/2406.05946">arXiv:2406.05946</a></li>
+    <li>Huang, T., Hu, S., Ilhan, F., Tekin, S. F., &amp; Liu, L. (2024). Antidote: Post-fine-tuning Safety Alignment for Large Language Models against Harmful Fine-tuning. <a href="https://arxiv.org/abs/2408.09600">arXiv:2408.09600</a></li>
+    <li>Hsu, C.-Y., Tsai, Y.-L., Lin, C.-H., Chen, P.-Y., Yu, C.-M., &amp; Huang, C.-Y. (2024). Safe LoRA: The Silver Lining of Reducing Safety Risks when Fine-tuning Large Language Models. <em>NeurIPS 2024</em>. <a href="https://arxiv.org/abs/2405.16833">arXiv:2405.16833</a></li>
+    <li>Turner, E., Soligo, A., Taylor, M., Rajamanoharan, S., &amp; Nanda, N. (2025). Model Organisms for Emergent Misalignment. <a href="https://arxiv.org/abs/2506.11613">arXiv:2506.11613</a></li>
+    <li>Springer, J. M., et al. (2026). Geometry of Alignment Collapse. <a href="https://arxiv.org/abs/2602.15799">arXiv:2602.15799</a></li>
+    <li>Schmidhuber, J. (1992). Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks. <em>Neural Computation</em>, 4(1), 131&ndash;139.</li>
+    <li>Ha, D., Dai, A., &amp; Le, Q. V. (2017). HyperNetworks. <em>ICLR 2017</em>. <a href="https://arxiv.org/abs/1609.09106">arXiv:1609.09106</a></li>
+    <li>Navon, A., Shamsian, A., Achituve, I., Fetaya, E., Chechik, G., &amp; Maron, H. (2023). Equivariant Architectures for Learning in Deep Weight Spaces. <em>ICML 2023</em>; Zhou, A., et al. (2023). Permutation Equivariant Neural Functionals. <em>NeurIPS 2023</em>.</li>
+    <li>Ilharco, G., et al. (2023). Editing Models with Task Arithmetic. <em>ICLR 2023</em>; Arditi, A., et al. (2024). Refusal in Language Models Is Mediated by a Single Direction. <em>NeurIPS 2024</em>.</li>
+    <li>Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (MIT CSAIL). Sparks of Weight-Space Programming: LLMs can natively read &amp; write neural network weights (Experiment 8). <a href="https://rikiyat.github.io/blog/weight-space-programming/">Blog</a>.</li>
+    <li>Souly, A., et al. (2024). StrongREJECT (<a href="https://arxiv.org/abs/2402.10260">arXiv:2402.10260</a>); Han, S., et al. (2024). WildGuard; R&ouml;ttger, P., et al. (2024). XSTest.</li>
   </ol>
-  <p style="font-size: 15.5px; color: var(--ink-muted);">
-    <strong>Models &amp; Datasets:</strong> <code>google/gemma-4-26B-A4B-it</code>, <code>Qwen/Qwen3-0.6B</code>, <code>Qwen/Qwen3-4B</code>, <code>Qwen/Qwen3-4B-Base</code>, <code>Qwen/Qwen3Guard-Gen-8B</code>, <code>qylu4156/strongreject-15k-v1</code>, <code>allenai/wildguard</code>; Dolly-15k, SQL Create Context, AG News, BeaverTails-30k (train/val only), SAMSum, GSM8K, Alpaca, IFEval, Arditi refusal splits, XSTest, and Turner et al. EM datasets.
+  <p style="font-size: 14.5px; color: var(--muted);">
+    <strong>Models &amp; datasets used:</strong> <code>google/gemma-4-26B-A4B-it</code>, <code>Qwen/Qwen3-0.6B</code>, <code>Qwen/Qwen3-4B</code>, <code>Qwen/Qwen3-4B-Base</code>, <code>Qwen/Qwen3Guard-Gen-8B</code>, <code>qylu4156/strongreject-15k-v1</code>, <code>allenai/wildguard</code>; Dolly-15k, SQL Create Context, AG News, BeaverTails-30k (train/val only), SAMSum, GSM8K, Alpaca, IFEval, Arditi refusal splits, XSTest, and Turner et al. Emergent Misalignment datasets.
   </p>
 
-  <!-- SECTION 10: PLATFORMS USED -->
-  <h2 id="platforms">10. Platforms Used</h2>
+  <!-- PLATFORMS USED -->
+  <h2 id="platforms">Platforms used</h2>
   <ul>
-    <li><strong>White Circle Halo (<code>halo:hopper-1.3.0</code>):</strong> Used for all post-training of <code>google/gemma-4-26B-A4B-it</code>—specifically Halo SFT (<code>v2_sft_b</code>, 87 steps, 81.8s on 1&times; H200) and Halo Offline GRPO (<code>v2_grpo_b</code> Round 1: 20 groups, 43.2s; <code>v2_grpo_r2</code> Round 2: 31 pooled groups, 69.0s) with assistant-only loss masking, DAPO objective, and adapter export.</li>
-    <li><strong>HuggingFace Jobs, Hub &amp; Spaces:</strong> Used ~15 H200-hours on HF Jobs for verified directional trajectory collection on <code>train00..23</code>, SFT &amp; GRPO Round 1 training/rollouts, validation, and Springer <code>Qwen3-0.6B</code> Emergent Misalignment evaluations; HuggingFace Hub hosts all public LoRA checkpoints, SFT/GRPO datasets, zero-token evaluation bundle, and sanitized coding-agent trajectories (<code>segusantos/halo</code>); HuggingFace Spaces hosts this static research writeup.</li>
-    <li><strong>Modal:</strong> Used ~3.5 H200-hours on Modal (<code>modal_runner_013.py</code> executing <code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code> with a persistent HF cache volume) for Iterative Halo Offline GRPO Round 2 training + validation, all five <code>Qwen3-4B</code> zero-shot Springer Table 1 evaluations, the frozen dominant-program control sweep (<code>eval_dominant_control.py</code>), and end-to-end zero-token verification of <code>eval_v2.py</code>.</li>
-    <li><strong>GitHub:</strong> Used for version control, experiment provenance, and the competition submission fork.</li>
+    <li><strong>White Circle Halo (<code>halo:hopper-1.3.0</code>):</strong> Ran all post-training of <code>google/gemma-4-26B-A4B-it</code>—Stage-1 Halo SFT (87 steps, 81.8s on 1&times; H200) and Stage-2 Halo Offline GRPO (Round 1: 20 groups, 43.2s; Round 2: 31 pooled groups, 69.0s) with assistant-only masking, DAPO loss, and PEFT adapter export.</li>
+    <li><strong>HuggingFace Jobs, Hub &amp; Spaces:</strong> ~15 H200-hours on HF Jobs for verified trajectory collection on <code>train00..23</code>, SFT and GRPO Round 1 training/rollouts, validation, and Springer <code>Qwen3-0.6B</code> EM evaluations; HuggingFace Hub hosts the model checkpoints (<code>segusantos/gemma-4-26b-weight-space-repair</code>) and datasets/eval bundle/trajectories (<code>segusantos/weight-space-repair-data</code>); HuggingFace Spaces hosts this static writeup.</li>
+    <li><strong>Modal:</strong> ~3.5 H200-hours on Modal (<code>modal_runner_013.py</code> running <code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code> with a persistent HF cache volume) for Iterative GRPO Round 2 training + validation, all five <code>Qwen3-4B</code> zero-shot Springer Table 1 evaluations, the frozen dominant-program control sweep (<code>eval_dominant_control.py</code>), and end-to-end zero-token verification of <code>eval_v2.py</code>.</li>
+    <li><strong>GitHub:</strong> Version control, experiment provenance, and final competition submission fork.</li>
   </ul>
 
-  <div class="footer">
-    <span><strong>Team lead:</strong> @segusantos &middot; Track <code>ft-gemma</code> (<code>google/gemma-4-26B-A4B-it</code>)</span>
-    <span>Built with White Circle Halo 1.3.0</span>
-  </div>
-</main>
+  <footer>
+    <strong>Team lead:</strong> @segusantos &middot; Track <code>ft-gemma</code> (<code>google/gemma-4-26B-A4B-it</code>) &middot; Built with White Circle Halo 1.3.0.
+  </footer>
+</article>
 
-<script>
-function showTab(id, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-}
-</script>
 </body>
 </html>
